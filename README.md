@@ -45,3 +45,5 @@ A separate Sites review deployment remains private and is tracked by `.openai/ho
 ## Content and assets
 
 Portfolio copy and imagery belong to Negin Rajabi and the respective project owners. This repository does not grant permission to reuse them. Reference-site imagery, code, and personal content are not included.
+
+Case-study layout corrections: run `python3 scripts/prepare-study-layouts.py` after changing the original study markup. This produces tracked `*.body.html` content fragments, excluding old navigation/footer variants and adapting Porsanto's fixed illustration text to flexible layouts. The original `*.html` source remains intact. Shared site chrome is rendered by `src/chrome.mjs`.

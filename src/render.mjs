@@ -1,5 +1,6 @@
 import { copy, projects, cv, email } from './content.mjs';
 import { renderCaseStudy } from './case-study.mjs';
+import { renderSiteChrome } from './chrome.mjs';
 
 export function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -17,14 +18,15 @@ const chevron = svg('<path d="m7 10 5 5 5-5"/>');
 export function renderPage({ lang = 'en', project = null, root = './' } = {}) {
   if (!copy[lang]) throw new Error(`Unsupported language: ${lang}`);
   if (project && !projects.includes(project)) throw new Error('Unknown project');
-  if (project) return renderCaseStudy({ project, lang, root });
+  const chrome = renderSiteChrome({lang,root,project});
+  if (project) return renderCaseStudy({ project, lang, root, chrome });
   const t = copy[lang];
   const home = `${root}${lang}/`;
   const cvUrl = `${root}${cv}`;
   const otherLang = lang === 'en' ? 'fa' : 'en';
   const projectUrl = item => `${home}work/${item.slug}/`;
   const image = (file, alt, extra = '') => `<img src="${root}assets/${file}" alt="${escapeHtml(alt)}" ${extra}>`;
-  const socialLinks = `<a class="social-link" href="https://www.linkedin.com/in/neginrajabi/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">${linkedIn}</a><a class="social-link" href="https://www.instagram.com/rbuixd/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${instagram}</a><a class="social-link" href="https://t.me/rajabi_10" target="_blank" rel="noopener noreferrer" aria-label="Telegram">${telegram}</a>`;
+  const socialLinks = `<a class="social-link" href="https://www.linkedin.com/in/neginrajabi/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">${linkedIn}</a><a class="social-link" href="https://www.instagram.com/rbuixd/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${instagram}</a><a class="social-link" href="https://t.me/Rbrb_10" target="_blank" rel="noopener noreferrer" aria-label="Telegram">${telegram}</a>`;
   const cards = projects.map(item => `<article class="project ${item.tone}">
     <a class="project-card" href="${projectUrl(item)}" aria-label="${escapeHtml(`${t.projectLink}: ${item.name}`)}">
       <div class="project-copy"><h3 dir="ltr">${item.name}</h3><p>${item[lang].description}</p><span class="project-focus">${item[lang].focus}</span><span class="button project-cta">${t.projectLink}${arrow}</span></div>
@@ -49,14 +51,14 @@ export function renderPage({ lang = 'en', project = null, root = './' } = {}) {
 
   return `<!doctype html>
 <html lang="${lang}" dir="${lang === 'fa' ? 'rtl' : 'ltr'}">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#002941">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#001b2c">
   <title>${escapeHtml(project ? `${project.name} — ${t.name}` : t.title)}</title><meta name="description" content="${escapeHtml(project ? project[lang].description : t.description)}"><meta property="og:title" content="${escapeHtml(project ? `${project.name} — ${t.name}` : t.title)}"><meta property="og:description" content="${escapeHtml(project ? project[lang].description : t.description)}"><meta property="og:type" content="website"><meta property="og:locale" content="${lang === 'fa' ? 'fa_IR' : 'en_US'}">
   <link rel="canonical" href="https://neginrajabi.com/${lang}/"><link rel="alternate" hreflang="en" href="https://neginrajabi.com/en/"><link rel="alternate" hreflang="fa" href="https://neginrajabi.com/fa/"><meta property="og:image" content="https://neginrajabi.com/assets/negin.png">
   <link rel="icon" href="${root}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${root}styles.css"><script src="${root}theme.js"></script><script src="${root}app.js" defer></script>
 </head>
 <body id="top"><a class="skip-link" href="#main">${t.skip}</a><div class="ambient-light" aria-hidden="true"></div>
-  <header class="site-header"><a class="wordmark" href="${home}" aria-label="${t.name}">${image('monogram.png', '', 'width="512" height="512"')}</a><div class="header-right"><nav aria-label="${lang === 'fa' ? 'منوی اصلی' : 'Main navigation'}"><a href="${home}#work">${t.work}</a><a href="${home}#experience">${t.experience}</a><a href="${home}#contact">${t.contact}</a></nav><div class="header-tools"><a class="language" lang="${otherLang}" hreflang="${otherLang}" href="${root}${otherLang}/${project ? `work/${project.slug}/` : ''}" aria-label="${t.switchLabel}">${t.switchText}</a><button class="motion-toggle icon-button" type="button" aria-label="${t.pauseMotion}" data-pause-label="${t.pauseMotion}" data-resume-label="${t.resumeMotion}" aria-pressed="false">${pause}</button><button class="theme-toggle icon-button" type="button" aria-label="${t.theme}">${sun}</button></div></div></header>
+  ${chrome.header}
   ${main}
-  <footer class="contact-section wrap" id="contact"><div class="footer-identity"><p>${t.name}</p><span>${t.role}</span></div><div class="contact-top"><h2>${t.contactTitle}</h2><p>${t.contactText}</p></div><div class="contact-links"><a class="email-link" href="mailto:${email}"><span dir="ltr">${email}</span>${arrow}</a><div class="footer-socials">${socialLinks}<a class="button cv-link" href="${cvUrl}" download="Negin-Rajabi-CV.pdf">${t.resume}${documentIcon}</a></div></div><div class="footer-bottom"><span>© ${new Date().getUTCFullYear()} ${t.rights}</span><a href="#top">${t.backTop}</a></div></footer>
+  ${chrome.footer}
 </body></html>`;
 }

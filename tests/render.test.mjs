@@ -24,7 +24,10 @@ test('all four local studies preserve their complete original text and native la
       const originalLang = project.slug === 'coursera' ? 'en' : 'fa';
       const translated = lang !== originalLang;
       const translations = translated ? JSON.parse(readFileSync(new URL(`../src/case-studies/${project.slug}.${lang}.json`, import.meta.url))) : {};
+      const content = readFileSync(new URL(`../src/case-studies/${project.slug}.body.html`, import.meta.url), 'utf8');
+      const retained = new Set([...content.matchAll(/__TEXT_([a-f0-9]+)__/g)].map(match => match[1]));
       for (const [key, original] of Object.entries(texts)) {
+        if (!retained.has(key)) continue;
         const text = translations[key] ?? original;
         if (text === 'Rbuixd@gmail.com') continue;
         assert.ok(html.includes(escapeHtml(text)), `Missing study text in ${project.slug}: ${text.slice(0,80)}`);
@@ -59,4 +62,21 @@ test('new CV is served locally and current roles replace outdated homepage histo
 test('content is escaped for HTML attributes and unsupported languages are rejected', () => {
   assert.equal(escapeHtml('<script>"&'), '&lt;script&gt;&quot;&amp;');
   assert.throws(() => renderPage({ lang: 'de' }), /Unsupported language/);
+});
+
+test('study pages share the homepage header and footer, with local breadcrumbs and current Telegram', () => {
+  for (const lang of ['en','fa']) for (const project of projects) {
+    const html=renderPage({lang,project,root:'../../../'});
+    assert.equal((html.match(/<header /g)||[]).length,1);
+    assert.equal((html.match(/<footer /g)||[]).length,1);
+    assert.ok(html.includes('class="study-breadcrumb wrap"'));
+    assert.ok(html.includes('t.me/Rbrb_10'));
+    assert.ok(!html.includes('t.me/rajabi_10'));
+    assert.ok(!html.includes('case-toolbar'));
+    assert.ok(!html.includes('neginrajabi.framer.website/blog'));
+    if(lang==='en') assert.ok(!/Tir 1403|Mehr 1403|Azar 1403|Khordad 1403/.test(html));
+  }
+  const story=renderPage({project:projects.find(p=>p.slug==='porsanto'),root:'../../../'});
+  assert.ok(story.includes('data-story-scroll'));
+  assert.equal((story.match(/class="research-quote"/g)||[]).length,3);
 });

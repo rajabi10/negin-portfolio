@@ -25,3 +25,10 @@ Budget and controls: no motion dependencies; bounded CSS transitions and native 
 Translations replace text in the preserved source structure. English uses Lato and left-to-right paragraphs; Persian uses Vazirmatn and right-to-left paragraphs where a counterpart was needed. Source artwork, diagrams, and typography specimens remain untouched.
 
 The case-study navigation bar uses the new brand palette and persisted theme. Study-specific palettes remain the original designs as the user requested. A paused or reduced-motion page always shows fully readable text; loops have static alternatives.
+
+## November 7 review corrections
+The latest user feedback supersedes the earlier soft-blue foreground/background pairing: use opaque deep navy #001b2c with near-white text in dark mode, and a neutral #f5f7f8 light surface. Reserve soft blue #b6dfed for hover fills and feedback; coral keeps interactive strokes and animation accents. Remove the ambient blue wash and greatly reduce grain.
+
+All case studies share the homepage header, footer, theme and motion controls. Source navigation, duplicated breadcrumbs, and Framer footer variants are excluded by scripts/prepare-study-layouts.py; original sources remain available. Study-specific screenshots and diagrams are retained. Porsanto's original Story Part was inspected in Framer: section-in-view scroll transform X 0 to -1190. Its coded equivalent uses a horizontal scene rail driven by vertical scroll on desktop; touch scrolling, arrow buttons, keyboard, pause, and reduced-motion provide alternatives. Original character art accompanies flexible copy rather than fixed speech bubbles. Interview quotes and credit-allocation explanations use normal document flow to accommodate English expansion. English timeline labels use Gregorian months and years.
+
+Telegram: https://t.me/Rbrb_10 on every page.
