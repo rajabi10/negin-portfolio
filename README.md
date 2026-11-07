@@ -30,7 +30,7 @@ Full case study bodies have not been migrated yet. Overview pages clearly link t
 
 ## Hosting
 
-Deploy the generated `dist/` folder to any static host. Paths are relative so the build also works under a GitHub Pages repository path. GitHub Actions validates every push and pull request; hosting is not enabled automatically. Connecting neginrajabi.com and adding final canonical/hreflang/social-image URLs should happen after the deployment destination is confirmed. No domain settings have been changed.
+Deploy the generated `dist/` folder to any static host. Paths are relative so the build also works under a GitHub Pages repository path. GitHub Actions validates every push and pull request. Pushes to main also publish a preview at https://rajabi10.github.io/negin-portfolio/. Connecting neginrajabi.com and adding final canonical/hreflang/social-image URLs should happen after the deployment destination is confirmed. No domain settings have been changed.
 
 ## Content and assets
 
