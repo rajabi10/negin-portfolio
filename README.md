@@ -22,7 +22,7 @@ Open http://127.0.0.1:43187. Set `PORT` to use another port. Run `npm test` for 
 - `scripts/`: static build and local preview server.
 - `tests/`: rendering and bilingual route checks.
 
-The build produces an English entry page, `/en/` and `/fa/` homepages, and all four complete case studies in each language. Language switching preserves the selected project. Homepage theme and motion preferences persist when browser storage is available.
+The build produces 15 pages: an English entry page, `/en/` and `/fa/` homepages, all four complete studies in each language, and the four original `/work/...` URLs in their original language. Language switching preserves the selected project. Homepage theme and motion preferences persist when browser storage is available.
 
 ## Migration status
 
@@ -36,7 +36,11 @@ Career history, skills, education, contact email, and the downloadable PDF use N
 
 ## Hosting
 
-The GitHub repository is private, per Negin’s preference. GitHub Actions validates pushes and pull requests; the obsolete Pages deployment workflow was removed. The alternative preview host is Sites, configured in `.openai/hosting.json`. It uses a separate deployment checkout and source remote, keeping the GitHub repository private. Deploy the generated `dist/` folder to any static host if changing providers later. Connecting neginrajabi.com and adding final canonical/hreflang/social-image URLs remain launch steps. No domain settings have been changed.
+The GitHub repository is private, per Negin’s preference. GitHub Actions validates pushes and pull requests; the obsolete Pages deployment workflow was removed. Production targets Negin’s Parspack cPanel hosting for neginrajabi.com, with `public_html` as the document root. Canonical, hreflang, and social image URLs use that domain.
+
+Deploy the contents of `dist/` into the web root after backing up existing files. `deployment/cpanel.htaccess` replaces the previous root-only Framer redirect after the upload is extracted. Leave existing subdomain directories, email, and SSL challenge files intact. The ignored `output/negin-portfolio-static.zip` contains the portable build, without Git metadata or private source history.
+
+A separate Sites review deployment remains private and is tracked by `.openai/hosting.json`; it is not the production host. No DNS changes are required for the existing Parspack document root.
 
 ## Content and assets
 

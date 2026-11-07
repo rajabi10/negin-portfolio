@@ -9,7 +9,7 @@ web
 Rebuild Negin Rajabi’s Framer portfolio as code, update it, and support English and Persian. The user requested a public GitHub repository and an initial implementation.
 
 ## Capabilities and Constraints
-Responsive portfolio, language switching with RTL Persian, original project assets, experience, CV and contact links. All four complete case studies must be hosted locally with the original designs, images, text, and section order. Keep the GitHub repository private. The user chose an alternative host after Pages became unavailable; the preview uses Sites. Domain cutover remains a later step.
+Responsive portfolio, language switching with RTL Persian, original project assets, experience, CV and contact links. All four complete case studies must be hosted locally with the original designs, images, text, and section order. Keep the GitHub repository private. The user selected their own Parspack cPanel host for neginrajabi.com, rather than making the Sites review deployment public. Preserve the n8n subdomain and mail configuration during deployment.
 
 ## Brand Commitments
 Negin Rajabi’s original Framer portfolio is the visual authority after the user's correction. Restore its green #aafc81 availability label and animated indicator, scroll cue, Lato typography, dark panels, and micro-interactions. Preserve case-study designs. Do not copy Ali’s personal content, metrics, or imagery.

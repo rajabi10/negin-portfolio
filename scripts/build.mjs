@@ -17,4 +17,9 @@ for (const lang of ['en', 'fa']) {
     await writeFile(`${directory}/index.html`, renderPage({ lang, project, root: '../../../' }));
   }
 }
-console.log('Built 11 static pages in dist/');
+for (const project of projects) {
+  const directory = `${output}/work/${project.slug}`;
+  await mkdir(directory, { recursive: true });
+  await writeFile(`${directory}/index.html`, renderPage({ lang: project.slug === 'coursera' ? 'en' : 'fa', project, root: '../../' }));
+}
+console.log('Built 15 static pages in dist/');
