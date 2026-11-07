@@ -7,13 +7,13 @@ export const projects = [
     fa: { category: 'تجربه یادگیری', title: 'همراه یادگیرنده، تا پایان مسیر.', description: 'بررسی نقش یادآوری‌های شخصی‌سازی‌شده و بازی‌وارسازی در کمک به تکمیل دوره‌های کورسرا.', focus: 'پژوهش تجربه کاربر · طراحی تعامل', context: 'مطالعه موردی طراحی رابط و تجربه کاربر با تمرکز بر افزایش تکمیل دوره‌ها، با استفاده از یادآوری‌های شخصی‌سازی‌شده و عناصر بازی‌وارسازی.' }
   },
   {
-    slug: 'porsanto', name: 'Porsanto', image: 'porsanto.png', tone: 'violet',
+    slug: 'porsanto', name: 'Porsanto', image: 'porsanto-screen.png', tone: 'violet',
     source: 'https://neginrajabi.framer.website/work/porsanto',
     en: { category: 'B2B · Financial workflows', title: 'Clarity in every payout.', description: 'A platform that helps marketing supervisors manage marketer payouts with clarity, control, and ease.', focus: 'Product design · Dashboard design', context: 'A user-first platform for marketing supervisors to manage payouts to marketers. The design goal is to make financial workflows clear, controllable, and easier to use.' },
     fa: { category: 'کسب‌وکار · فرایندهای مالی', title: 'شفافیت در هر پرداخت.', description: 'پلتفرمی برای مدیریت شفاف و آسان پرداخت‌های بازاریابان، با کنترل بیشتر برای سرپرستان بازاریابی.', focus: 'طراحی محصول · طراحی داشبورد', context: 'پلتفرمی با رویکرد کاربرمحور برای مدیریت پرداخت به بازاریابان توسط سرپرستان بازاریابی. هدف طراحی، ایجاد فرایندی شفاف، قابل‌کنترل و ساده برای پرداخت‌هاست.' }
   },
   {
-    slug: 'hesabdari', name: 'Hesab.Link', image: 'hesab.png', tone: 'mint',
+    slug: 'hesabdari', name: 'Hesab.Link', image: 'hesab-screen.png', tone: 'mint',
     source: 'https://neginrajabi.framer.website/work/hesabdari',
     en: { category: 'Personal & business finance', title: 'Making room for simpler accounting.', description: 'A streamlined accounting experience for individuals and small businesses.', focus: 'UX design · Interface design', context: 'A user-focused accounting platform for personal and small business finances. The goal is to simplify the experience of managing everyday accounts.' },
     fa: { category: 'حسابداری شخصی و کسب‌وکار', title: 'حسابداری، ساده‌تر از همیشه.', description: 'تجربه‌ای ساده و روان برای حسابداری شخصی و کسب‌وکارهای کوچک.', focus: 'طراحی تجربه کاربر · طراحی رابط', context: 'پلتفرم حسابداری کاربرمحور برای امور مالی شخصی و کسب‌وکارهای کوچک، با هدف ساده‌تر کردن مدیریت حساب‌های روزمره.' }
