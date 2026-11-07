@@ -37,7 +37,7 @@ export function renderPage({ lang = 'en', project = null, root = './' } = {}) {
       <div class="hero-copy"><p class="availability motion-loop"><span aria-hidden="true"></span>${t.available}</p>
         <figure class="portrait">${image('negin.png', t.photoAlt, 'width="946" height="1024" fetchpriority="high"')}</figure>
         <h1 id="hero-title">${t.greeting} <span>${t.name}</span></h1>
-        <p class="role">${t.role}</p><p class="hero-intro">${t.intro}</p><p class="hero-bio">${t.bio}</p>
+        <p class="hero-bio"><span class="hero-intro">${t.intro}</span> ${t.bio}</p>
         <div class="hero-actions">${socialLinks}<a class="button cv-link" href="${cvUrl}" download="Negin-Rajabi-CV.pdf">${t.resume}${documentIcon}</a></div>
       </div>
       <a class="scroll-cue motion-loop" href="#work" aria-label="${t.scrollLabel}"><span class="scroll-track" aria-hidden="true"><span></span></span><span>${t.scroll}</span></a>
@@ -49,7 +49,7 @@ export function renderPage({ lang = 'en', project = null, root = './' } = {}) {
 
   return `<!doctype html>
 <html lang="${lang}" dir="${lang === 'fa' ? 'rtl' : 'ltr'}">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#050608">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#002941">
   <title>${escapeHtml(project ? `${project.name} — ${t.name}` : t.title)}</title><meta name="description" content="${escapeHtml(project ? project[lang].description : t.description)}"><meta property="og:title" content="${escapeHtml(project ? `${project.name} — ${t.name}` : t.title)}"><meta property="og:description" content="${escapeHtml(project ? project[lang].description : t.description)}"><meta property="og:type" content="website"><meta property="og:locale" content="${lang === 'fa' ? 'fa_IR' : 'en_US'}">
   <link rel="icon" href="${root}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${root}styles.css"><script src="${root}theme.js"></script><script src="${root}app.js" defer></script>
 </head>

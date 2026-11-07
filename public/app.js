@@ -5,6 +5,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function syncThemeButton() {
   themeToggle.setAttribute('aria-pressed', String(html.dataset.theme === 'light'));
+  document.querySelector('meta[name="theme-color"]').content = html.dataset.theme === 'light' ? '#b6dfed' : '#002941';
 }
 syncThemeButton();
 themeToggle.addEventListener('click', () => {

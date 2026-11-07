@@ -2,25 +2,29 @@
   "porsanto": {
     "uniqueTextNodes": 154,
     "images": 23,
-    "markupBytes": 317404,
+    "svgDefinitions": 30,
+    "markupBytes": 534473,
     "cssBytes": 199888
   },
   "hesabdari": {
     "uniqueTextNodes": 101,
     "images": 17,
-    "markupBytes": 251205,
+    "svgDefinitions": 9,
+    "markupBytes": 291507,
     "cssBytes": 178363
   },
   "goldtravel": {
     "uniqueTextNodes": 62,
     "images": 10,
-    "markupBytes": 187770,
+    "svgDefinitions": 35,
+    "markupBytes": 230758,
     "cssBytes": 165973
   },
   "coursera": {
     "uniqueTextNodes": 178,
     "images": 27,
-    "markupBytes": 311964,
+    "svgDefinitions": 10,
+    "markupBytes": 364554,
     "cssBytes": 187838
   },
   "localAssets": 192

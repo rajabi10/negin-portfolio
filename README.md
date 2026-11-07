@@ -1,6 +1,6 @@
 # Negin Rajabi — Portfolio
 
-A bilingual English/Persian product design portfolio using Negin’s original Framer design system.
+A bilingual English/Persian product design portfolio using Negin’s original Framer design system with her soft-blue (#b6dfed), navy (#002941), and coral (#fd6e6e) palette.
 
 ## Run locally
 
@@ -36,7 +36,7 @@ Career history, skills, education, contact email, and the downloadable PDF use N
 
 ## Hosting
 
-Deploy the generated `dist/` folder to any static host. Paths are relative so the build also works under a GitHub Pages repository path. GitHub Actions validates every push and pull request. Pushes to main also publish a preview at https://rajabi10.github.io/negin-portfolio/. Connecting neginrajabi.com and adding final canonical/hreflang/social-image URLs should happen after the deployment destination is confirmed. No domain settings have been changed.
+The GitHub repository is private, per Negin’s preference. GitHub Actions validates pushes and pull requests; the obsolete Pages deployment workflow was removed. The alternative preview host is Sites, configured in `.openai/hosting.json`. It uses a separate deployment checkout and source remote, keeping the GitHub repository private. Deploy the generated `dist/` folder to any static host if changing providers later. Connecting neginrajabi.com and adding final canonical/hreflang/social-image URLs remain launch steps. No domain settings have been changed.
 
 ## Content and assets
 

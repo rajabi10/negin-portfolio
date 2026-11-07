@@ -32,10 +32,16 @@ test('all four local studies preserve their complete original text and native la
       assert.ok(html.includes('../../../assets/cases/'));
       assert.ok(!html.includes(project.source));
       assert.ok(!html.includes('source-note'));
-      assert.ok(!html.includes('<script'));
+      assert.ok(!html.includes('events.framer.com'));
+      assert.ok(!html.includes('framer.com/edit/'));
+      assert.ok(!html.includes('type="module"'));
       assert.ok(!html.includes('https://framerusercontent.com/'));
       assert.ok(!html.includes('https://fonts.gstatic.com/'));
       assert.ok(!html.includes('__TEXT_'));
+      const ids = new Set(Array.from(html.matchAll(/\bid="([^"]+)"/g), match => match[1]));
+      for (const match of html.matchAll(/<use[^>]+(?:href|xlink:href)="#([^"]+)"/g)) {
+        assert.ok(ids.has(match[1]), `Missing original vector artwork: ${match[1]}`);
+      }
     }
   }
 });

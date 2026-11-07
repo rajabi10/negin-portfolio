@@ -7,10 +7,11 @@ Negin’s original Framer design system is the visual authority. The user reject
 ENERGY 2 / RHYTHM 2 / MOTION 2. Restore the compact portrait, single-line introduction, outlined monogram, circular social buttons, pill CV action, and full-width project panels. Case study content and responsive compositions are preserved from the originals, rather than restyled using a shared summary template.
 
 ## Tokens
-- Background: #050608; panel: #0f151f; text: #d1dae0; secondary: #a1abb5.
-- Green: #aafc81, sampled directly from the original availability label and dot. Used for availability, active states, and the scroll indicator.
-- Blue: #b5e1ff, sampled from original button glow treatments. Soft ambient blue light and the original grain asset reproduce the original material.
-- Light theme: cool #f3f6f7, text #1c2b36, accessible green #34731e.
+- User-supplied palette: soft blue #b6dfed, midnight navy #002941, coral orange #fd6e6e.
+- Dark theme: navy background, soft blue foreground; light theme reverses that pairing. Secondary surfaces and text derive from navy/soft blue. The primary pair measures 10.6:1 contrast.
+- Coral carries hover strokes, interactive fills, focus feedback, and scroll motion. Coral fills use navy text (5.48:1). On the soft-blue light surface, small link text stays navy with coral underlining rather than using low-contrast coral text.
+- Green #aafc81 remains the explicitly requested availability status. The light theme uses #28651c for readable status text. Its pulse stroke uses coral.
+- The source grain and ambient blue light retain the Framer material; grain is reduced in light mode.
 - English homepage: Lato, the original site's typeface. Original case-study fonts remain self-hosted with their native styles.
 - Persian: Vazirmatn, selected for native Persian shaping and comfortable paragraph reading.
 - Content max: 1040px; mobile gutters: 20px; section space: 40–80px.
@@ -22,3 +23,5 @@ Focal motion: the original availability pulse and traveling scroll stroke connec
 Budget and controls: no motion dependencies; bounded CSS transitions and native events. Persistent pause control, reduced-motion handling, and offscreen/hidden-page suspension stop nonessential loops. All content remains visible without JavaScript. Original case-study pages are standalone static documents and do not run Framer runtime or tracking scripts.
 
 Translations replace text in the preserved source structure. English uses Lato and left-to-right paragraphs; Persian uses Vazirmatn and right-to-left paragraphs where a counterpart was needed. Source artwork, diagrams, and typography specimens remain untouched.
+
+The case-study navigation bar uses the new brand palette and persisted theme. Study-specific palettes remain the original designs as the user requested. A paused or reduced-motion page always shows fully readable text; loops have static alternatives.

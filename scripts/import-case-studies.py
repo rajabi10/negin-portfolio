@@ -100,8 +100,10 @@ for slug in ['porsanto', 'hesabdari', 'goldtravel', 'coursera']:
     styles = [''.join(c for c in node.children if isinstance(c, str)) for node in nodes if node.tag == 'style']
     text_nodes = {}
     images = set()
-    def serialize(node):
+    def serialize(node, artwork=False):
         if isinstance(node, str):
+            if artwork:
+                return escape(node)
             if not node.strip():
                 return node
             key = sha256(node.strip().encode()).hexdigest()[:16]
@@ -130,13 +132,16 @@ for slug in ['porsanto', 'hesabdari', 'goldtravel', 'coursera']:
         if node.tag == 'img':
             attrs['loading'] = 'lazy'
         rendered_attrs = ''.join(' ' + key + ('' if value is None else '="' + escape(value, quote=True) + '"') for key, value in attrs.items())
-        return '<' + node.tag + rendered_attrs + '>' + ('' if node.tag in VOID else ''.join(serialize(child) for child in node.children) + '</' + node.tag + '>')
+        return '<' + node.tag + rendered_attrs + '>' + ('' if node.tag in VOID else ''.join(serialize(child, artwork or node.tag == 'svg') for child in node.children) + '</' + node.tag + '>')
     markup = serialize(main)
+    main_ids = {node.attrs.get('id') for node in walk(main)}
+    definitions = [node for node in nodes if node.tag == 'svg' and node.attrs.get('id', '').startswith('svg') and node.attrs.get('id') not in main_ids]
+    markup += '<div aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">' + ''.join(serialize(node, artwork=True) for node in definitions) + '</div>'
     css = rewrite_css('\n'.join(styles))
     (out / f'{slug}.html').write_text(markup)
     (out / f'{slug}.css').write_text(css)
     (out / f'{slug}.text.json').write_text(json.dumps(text_nodes, ensure_ascii=False, indent=2) + '\n')
-    report[slug] = {'uniqueTextNodes': len(text_nodes), 'images': len(images), 'markupBytes': len(markup.encode()), 'cssBytes': len(css.encode())}
+    report[slug] = {'uniqueTextNodes': len(text_nodes), 'images': len(images), 'svgDefinitions': len(definitions), 'markupBytes': len(markup.encode()), 'cssBytes': len(css.encode())}
 
 asset_dir = ROOT / 'public/assets/cases'
 asset_dir.mkdir(parents=True, exist_ok=True)
