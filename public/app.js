@@ -1,11 +1,55 @@
-const toggle = document.querySelector('.theme-toggle');
+const html = document.documentElement;
+const themeToggle = document.querySelector('.theme-toggle');
+const motionToggle = document.querySelector('.motion-toggle');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 function syncThemeButton() {
-  toggle.setAttribute('aria-pressed', String(document.documentElement.dataset.theme === 'light'));
+  themeToggle.setAttribute('aria-pressed', String(html.dataset.theme === 'light'));
 }
 syncThemeButton();
-toggle.addEventListener('click', () => {
-  const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-  document.documentElement.dataset.theme = theme;
-  try { localStorage.setItem('portfolio-theme', theme); } catch { /* The page still works without storage. */ }
+themeToggle.addEventListener('click', () => {
+  const theme = html.dataset.theme === 'light' ? 'dark' : 'light';
+  html.dataset.theme = theme;
+  try { localStorage.setItem('portfolio-theme', theme); } catch { /* Storage is optional. */ }
   syncThemeButton();
 });
+
+let motionPaused = false;
+try { motionPaused = localStorage.getItem('portfolio-motion') === 'paused'; } catch { /* Storage is optional. */ }
+function syncMotion() {
+  const paused = motionPaused || reducedMotion.matches;
+  html.dataset.motion = paused || document.hidden ? 'paused' : 'running';
+  motionToggle.setAttribute('aria-pressed', String(paused));
+  motionToggle.setAttribute('aria-label', paused ? motionToggle.dataset.resumeLabel : motionToggle.dataset.pauseLabel);
+  motionToggle.disabled = reducedMotion.matches;
+}
+syncMotion();
+motionToggle.addEventListener('click', () => {
+  motionPaused = !motionPaused;
+  try { localStorage.setItem('portfolio-motion', motionPaused ? 'paused' : 'running'); } catch { /* Storage is optional. */ }
+  syncMotion();
+});
+document.addEventListener('visibilitychange', syncMotion);
+reducedMotion.addEventListener('change', syncMotion);
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => entry.target.classList.toggle('motion-offscreen', !entry.isIntersecting));
+  });
+  document.querySelectorAll('.motion-loop').forEach(element => observer.observe(element));
+}
+
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('pointermove', event => {
+      if (motionPaused || reducedMotion.matches) return;
+      const bounds = card.getBoundingClientRect();
+      card.style.setProperty('--spot-x', `${((event.clientX - bounds.left) / bounds.width) * 100}%`);
+      card.style.setProperty('--spot-y', `${((event.clientY - bounds.top) / bounds.height) * 100}%`);
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.removeProperty('--spot-x');
+      card.style.removeProperty('--spot-y');
+    });
+  });
+}

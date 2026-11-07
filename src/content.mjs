@@ -1,4 +1,5 @@
-export const cv = 'https://drive.google.com/uc?export=download&id=1oruNAgNQ88s7lg57a6Zjx3sD5x2a9RQV';
+export const cv = 'assets/negin-rajabi-cv.pdf';
+export const email = 'negin171378@gmail.com';
 export const projects = [
   {
     slug: 'coursera', name: 'Coursera', image: 'coursera-screen.png', tone: 'blue',
@@ -28,37 +29,51 @@ export const projects = [
 
 export const copy = {
   en: {
-    name: 'Negin Rajabi', first: 'Negin', last: 'Rajabi.', role: 'UI/UX designer with a front-end foundation.',
-    title: 'Negin Rajabi — UI/UX Designer', description: 'UI/UX designer working across financial products, B2B platforms, and digital experiences. Explore selected work by Negin Rajabi.',
+    name: 'Negin Rajabi', greeting: "Hi, I’m", role: 'Product Designer',
+    title: 'Negin Rajabi — Product Designer', description: 'Product designer focused on complex B2B platforms, operations CRMs, payment orchestration, and reusable design systems.',
     work: 'Work', about: 'About', experience: 'Experience', contact: 'Contact', resume: 'Download CV', skip: 'Skip to content',
-    available: 'Open to new projects', intro: 'I turn complex workflows into thoughtful, approachable digital experiences.',
-    bio: 'From financial tools to learning platforms, I connect user needs with the details that make a product feel right.', viewWork: 'View selected work',
+    available: 'Open to New Projects', intro: 'I’m a product designer focused on complex B2B platforms, from operations CRMs to payment orchestration.',
+    bio: 'With a front-end development background and end-to-end design ownership, I translate complex business rules into clear workflows, build reusable design systems, and connect product decisions with implementation.', viewWork: 'View selected work',
+    scroll: 'Scroll', scrollLabel: 'Scroll to selected work', pauseMotion: 'Pause animations', resumeMotion: 'Resume animations',
     photoAlt: 'Portrait of Negin Rajabi', photoNote: 'Thoughtful design. Practical thinking.', selected: 'Selected work', selectedIntro: 'Different products. One focus: making things work better for people.',
     projectLink: 'Explore project', projectAlt: 'interface design preview', upcoming: 'More work in progress', upcomingText: 'Nikigram and Talacity — case studies coming soon.',
-    aboutTitle: 'A designer who speaks developer.', aboutLead: 'Good design starts with understanding. Great products take collaboration.',
-    aboutBody: 'I’m a UI/UX designer with a background in front-end development and a Master’s degree in Computer Systems Architecture from K. N. Toosi University of Technology. My work spans B2B and B2C products, including e-commerce, financial applications, CRM systems, and digital services.',
+    aboutTitle: 'About me', aboutLead: 'From product scope to implementation QA.',
+    aboutBody: 'I combine a front-end development background with end-to-end product design. My work centers on translating complex business rules into clear workflows, building reusable design systems, and aligning stakeholders and engineers around product decisions.',
     personal: 'Away from the screen, you’ll often find me on a basketball court or exploring new ideas in technology and design.',
-    skills: ['User experience', 'Interface design', 'Interaction design', 'Design systems', 'Front-end development'],
-    experienceTitle: 'Where I’ve been', designer: 'UI/UX Designer', developer: 'Front-End Developer',
-    jobs: [['Nexa Pixel Studio', 'Apr 2025 — Present'], ['Parseh Rayaneh Toos', 'Feb 2024 — Apr 2025'], ['Freelance', 'Apr 2022 — Feb 2024'], ['3Gaam', 'Jun 2020 — Dec 2021']],
+    skills: ['Figma', 'Design systems & tokens', 'Prototyping', 'User research', 'Usability testing', 'Rive', 'HTML / CSS / JavaScript', 'Framer', 'Git & GitHub'],
+    educationTitle: 'Education', education: [['MSc, Computer Systems Architecture', 'K. N. Toosi University of Technology', '2021 — 2024'], ['BS, Computer Engineering', 'K. N. Toosi University of Technology', '2017 — 2021']],
+    experienceTitle: 'Experience',
+    jobs: [
+      { company: 'Flooring Surgeons', dates: 'Jan 2026 — Present', role: 'Product Designer', mode: 'Part-time · Remote · UK', details: ['Own end-to-end product design for Aloope, a 48+ screen operations CRM, the fitting website, and its admin panel.', 'Define connected workflows across orders, purchasing, inventory, delivery, and fitting, including payment, refund, permission, and notification rules.', 'Build and maintain a shadcn/ui design system; design management dashboards and KPI reporting, maintain product specifications, and review staging builds.'] },
+      { company: 'Ronexer', dates: 'Nov 2025 — Present', role: 'UI/UX Designer', mode: 'Full-time · Remote · Dubai, UAE', details: ['Design the admin and merchant experience for a payment orchestration platform, spanning transaction monitoring, routing, reconciliation, and financial reporting.', 'Translate financial rules into flows for transaction matching, pricing, contract versioning, billing, and disputes.', 'Partner with product and engineering on transaction states, validation, edge cases, and interaction specifications.'] },
+      { company: 'Parseh Rayaneh Toos', dates: 'Feb 2024 — Mar 2025', role: 'UI/UX Designer', mode: 'Tehran, Iran', details: ['Redesigned onboarding, booking, and dashboards for B2B/B2C financial and CRM products using usability findings and analytics.', 'Led user interviews and usability testing, translating feedback and behavioral data into design priorities.'] },
+      { company: 'Freelance', dates: 'Jun 2020 — Feb 2022', role: 'Front-end Developer', mode: 'Various clients', details: ['Redesigned flows for test preparation and learning tools; conducted daily design QA and usability checks to identify interface inconsistencies.'] }
+    ],
     contactTitle: 'Have something in mind?', contactText: 'Let’s talk about your product, your team, or your next idea.', email: 'Say hello', backTop: 'Back to top', rights: 'Negin Rajabi',
     switchLabel: 'مشاهده نسخه فارسی', switchText: 'فارسی', theme: 'Switch color theme', back: 'All selected work', overview: 'Project overview',
     sourceLink: 'Read the original case study', sourceNote: 'The full case study currently lives on my Framer portfolio. Its complete content is being migrated.', next: 'Next project',
   },
   fa: {
-    name: 'نگین رجبی', first: 'نگین', last: 'رجبی.', role: 'طراح رابط و تجربه کاربر، با پیشینه توسعه فرانت‌اند.',
-    title: 'نگین رجبی — طراح رابط و تجربه کاربر', description: 'طراح رابط و تجربه کاربر در حوزه محصولات مالی، پلتفرم‌های کسب‌وکار و تجربه‌های دیجیتال. نمونه‌کارهای نگین رجبی را ببینید.',
+    name: 'نگین رجبی', greeting: 'سلام، من', role: 'طراح محصول',
+    title: 'نگین رجبی — طراح محصول', description: 'طراح محصول با تمرکز بر پلتفرم‌های پیچیده کسب‌وکاری، سیستم‌های عملیاتی، ارکستریشن پرداخت و دیزاین سیستم‌های قابل استفاده مجدد.',
     work: 'نمونه‌کارها', about: 'درباره من', experience: 'تجربه کاری', contact: 'ارتباط', resume: 'دریافت رزومه', skip: 'رفتن به محتوای اصلی',
     available: 'آماده همکاری در پروژه‌های جدید', intro: 'فرایندهای پیچیده را به تجربه‌های دیجیتال ساده و سنجیده تبدیل می‌کنم.',
-    bio: 'از ابزارهای مالی تا پلتفرم‌های یادگیری، نیاز کاربران را به جزئیاتی پیوند می‌دهم که استفاده از محصول را دلپذیر می‌کنند.', viewWork: 'دیدن نمونه‌کارها',
+    bio: 'با پیشینه توسعه فرانت‌اند و مسئولیت طراحی از تعریف دامنه محصول تا کنترل کیفیت پیاده‌سازی، قواعد پیچیده کسب‌وکار را به جریان‌های روشن تبدیل می‌کنم، دیزاین سیستم می‌سازم و تصمیم‌های محصول را به پیاده‌سازی پیوند می‌دهم.', viewWork: 'دیدن نمونه‌کارها',
+    scroll: 'پایین‌تر', scrollLabel: 'رفتن به نمونه‌کارها', pauseMotion: 'توقف انیمیشن‌ها', resumeMotion: 'ادامه انیمیشن‌ها',
     photoAlt: 'تصویر نگین رجبی', photoNote: 'طراحی سنجیده. نگاه کاربردی.', selected: 'منتخب کارها', selectedIntro: 'محصولات متفاوت، با یک هدف: تجربه‌ای بهتر برای آدم‌ها.',
     projectLink: 'درباره پروژه', projectAlt: 'پیش‌نمایش طراحی رابط', upcoming: 'کارهای بیشتر در راه‌اند', upcomingText: 'مطالعات موردی نیکی‌گرام و طلاسیتی به‌زودی اضافه می‌شوند.',
-    aboutTitle: 'طراحی که زبان توسعه را می‌فهمد.', aboutLead: 'طراحی خوب از شناخت شروع می‌شود؛ محصول خوب، از همکاری.',
-    aboutBody: 'من طراح رابط و تجربه کاربر با پیشینه توسعه فرانت‌اند و کارشناسی ارشد معماری سیستم‌های کامپیوتری از دانشگاه صنعتی خواجه نصیرالدین طوسی هستم. تجربه من شامل محصولات کسب‌وکاری و مصرف‌کننده، فروشگاه‌های آنلاین، اپلیکیشن‌های مالی، سیستم‌های مدیریت ارتباط با مشتری و خدمات دیجیتال است.',
+    aboutTitle: 'درباره من', aboutLead: 'از تعریف دامنه محصول تا کنترل کیفیت پیاده‌سازی.',
+    aboutBody: 'پیشینه توسعه فرانت‌اند را با طراحی محصول از ابتدا تا انتها ترکیب می‌کنم. تمرکز کار من تبدیل قواعد پیچیده کسب‌وکار به جریان‌های روشن، ساخت دیزاین سیستم‌های قابل استفاده مجدد و هم‌راستا کردن ذی‌نفعان و مهندسان در تصمیم‌های محصول است.',
     personal: 'دور از صفحه‌نمایش، معمولاً در زمین بسکتبال هستم یا ایده‌های تازه در دنیای فناوری و طراحی را دنبال می‌کنم.',
-    skills: ['تجربه کاربر', 'رابط کاربری', 'طراحی تعامل', 'دیزاین سیستم', 'توسعه فرانت‌اند'],
-    experienceTitle: 'مسیر حرفه‌ای من', designer: 'طراح رابط و تجربه کاربر', developer: 'توسعه‌دهنده فرانت‌اند',
-    jobs: [['نکسا پیکسل استودیو', 'آوریل ۲۰۲۵ — اکنون'], ['پارسه رایانه توس', 'فوریه ۲۰۲۴ — آوریل ۲۰۲۵'], ['فریلنسر', 'آوریل ۲۰۲۲ — فوریه ۲۰۲۴'], ['۳گام', 'ژوئن ۲۰۲۰ — دسامبر ۲۰۲۱']],
+    skills: ['فیگما', 'دیزاین سیستم و توکن‌ها', 'پروتوتایپ', 'پژوهش کاربر', 'تست کاربردپذیری', 'Rive', 'HTML / CSS / JavaScript', 'فرامر', 'Git و GitHub'],
+    educationTitle: 'تحصیلات', education: [['کارشناسی ارشد معماری سیستم‌های کامپیوتری', 'دانشگاه صنعتی خواجه نصیرالدین طوسی', '۲۰۲۱ — ۲۰۲۴'], ['کارشناسی مهندسی کامپیوتر', 'دانشگاه صنعتی خواجه نصیرالدین طوسی', '۲۰۱۷ — ۲۰۲۱']],
+    experienceTitle: 'تجربه کاری',
+    jobs: [
+      { company: 'Flooring Surgeons', dates: 'ژانویه ۲۰۲۶ — اکنون', role: 'طراح محصول', mode: 'پاره‌وقت · دورکاری · بریتانیا', details: ['مسئول طراحی کامل Aloope، یک CRM عملیاتی با بیش از ۴۸ صفحه، وب‌سایت خدمات نصب و پنل مدیریت آن.', 'تعریف جریان‌های به‌هم‌پیوسته سفارش، خرید، انبار، تحویل و نصب، شامل قواعد پرداخت، بازپرداخت، دسترسی و اعلان‌ها.', 'ساخت و نگهداری دیزاین سیستم مبتنی بر shadcn/ui، طراحی داشبوردهای مدیریتی و گزارش شاخص‌ها، مستندسازی محصول و بررسی نسخه‌های آزمایشی.'] },
+      { company: 'Ronexer', dates: 'نوامبر ۲۰۲۵ — اکنون', role: 'طراح رابط و تجربه کاربر', mode: 'تمام‌وقت · دورکاری · دبی، امارات', details: ['طراحی تجربه مدیران و پذیرندگان در پلتفرم ارکستریشن پرداخت، از پایش و مسیریابی تراکنش‌ها تا مغایرت‌گیری و گزارش مالی.', 'تبدیل قواعد مالی به جریان‌های تطبیق تراکنش، قیمت‌گذاری، نسخه‌بندی قرارداد، صورتحساب و مدیریت اختلافات.', 'همکاری با تیم محصول و مهندسی در تعریف وضعیت تراکنش، اعتبارسنجی، حالت‌های مرزی و مشخصات تعامل.'] },
+      { company: 'پارسه رایانه توس', dates: 'فوریه ۲۰۲۴ — مارس ۲۰۲۵', role: 'طراح رابط و تجربه کاربر', mode: 'تهران، ایران', details: ['بازطراحی ورود کاربران، رزرو و داشبورد محصولات مالی و CRM برای کسب‌وکارها و مصرف‌کنندگان بر پایه یافته‌های کاربردپذیری و تحلیل داده.', 'انجام مصاحبه با کاربران و تست کاربردپذیری و تبدیل بازخوردها و داده‌های رفتاری به اولویت‌های طراحی.'] },
+      { company: 'فریلنسر', dates: 'ژوئن ۲۰۲۰ — فوریه ۲۰۲۲', role: 'توسعه‌دهنده فرانت‌اند', mode: 'مشتریان مختلف', details: ['بازطراحی جریان‌های ابزارهای یادگیری و آمادگی آزمون، همراه با کنترل کیفیت روزانه طراحی و بررسی کاربردپذیری برای شناسایی ناهماهنگی‌های رابط.'] }
+    ],
     contactTitle: 'ایده‌ای در ذهن دارید؟', contactText: 'درباره محصول، تیم یا ایده بعدی شما گفت‌وگو کنیم.', email: 'شروع گفت‌وگو', backTop: 'بازگشت به بالا', rights: 'نگین رجبی',
     switchLabel: 'View English version', switchText: 'English', theme: 'تغییر رنگ صفحه', back: 'همه نمونه‌کارها', overview: 'درباره پروژه',
     sourceLink: 'خواندن مطالعه موردی اصلی', sourceNote: 'مطالعه موردی کامل فعلاً در پورتفولیوی فرامر من قرار دارد. محتوای کامل آن در حال انتقال است.', next: 'پروژه بعدی',

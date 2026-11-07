@@ -1,6 +1,6 @@
 # Negin Rajabi — Portfolio
 
-A bilingual English/Persian UI/UX portfolio rebuilt from Negin’s existing Framer portfolio, with visual direction informed by alinazari.tech.
+A bilingual English/Persian product design portfolio using Negin’s original Framer design system.
 
 ## Run locally
 
@@ -10,23 +10,29 @@ Requires Node.js 22 or newer. There are no third-party runtime or build dependen
 npm run dev
 ```
 
-Open http://127.0.0.1:4173. Run `npm test` for rendering and localization checks; `npm run build` generates the static site in `dist/`.
+Open http://127.0.0.1:43187. Set `PORT` to use another port. Run `npm test` for content-preservation and localization checks; `npm run build` generates the static site in `dist/`.
 
 ## Structure
 
 - `src/content.mjs`: English and Persian copy, project records, source links.
 - `src/render.mjs`: shared page templates.
+- `src/case-study.mjs`: standalone case-study rendering and locale selection.
+- `src/case-studies/`: preserved responsive markup, original CSS, complete source text, and translations keyed to source text hashes.
 - `public/`: styles, theme controls, and assets from Negin’s public portfolio.
 - `scripts/`: static build and local preview server.
 - `tests/`: rendering and bilingual route checks.
 
-The build produces an English entry page, `/en/` and `/fa/` homepages, and four project overview pages in each language. Language switching preserves the selected project. The theme preference persists when browser storage is available.
+The build produces an English entry page, `/en/` and `/fa/` homepages, and all four complete case studies in each language. Language switching preserves the selected project. Homepage theme and motion preferences persist when browser storage is available.
 
 ## Migration status
 
-Implemented: responsive homepage, RTL Persian layout, English/Persian copy, original portrait and project artwork, work overview pages, experience, social links, CV link, and light/dark themes.
+Implemented: original green availability pulse, animated scroll cue, Lato typography, monogram, grain texture, blue light, round social controls, full-width project panels, hover/focus feedback, motion pause control, reduced-motion support, bilingual homepage, and full native case studies.
 
-Full case study bodies have not been migrated yet. Overview pages clearly link to the existing Framer studies. The Persian text is a first translation for Negin’s review. Employment dates follow the current public homepage and need confirmation before launch. Nikigram and Talacity remain marked as upcoming. The existing blog has not been migrated.
+All four case studies preserve the original responsive compositions and original-language text. Counterpart translations use the same structure; original artwork and embedded diagram labels remain unchanged. All study images and fonts are local, and Framer runtime/tracking scripts are removed. The small navigation bar adds local portfolio, CV, and language links. Tests check every source or translated text node, including sections near the end of each study.
+
+Career history, skills, education, contact email, and the downloadable PDF use Negin’s new supplied CV. Translations are drafts for Negin’s review. Nikigram and Talacity remain upcoming. The blog has not been migrated.
+
+`scripts/import-case-studies.py` is the one-time source migration helper. It reads downloaded HTML from ignored `source/framer/`, preserves layout styles and text nodes, rewrites local routes, and downloads local assets. Re-running it intentionally refreshes the originals; translation files should be checked against any changed source hashes afterward. Normal builds do not use Python, the network, or Framer.
 
 ## Hosting
 

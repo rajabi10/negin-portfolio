@@ -1,0 +1,27 @@
+{
+  "porsanto": {
+    "uniqueTextNodes": 154,
+    "images": 23,
+    "markupBytes": 317404,
+    "cssBytes": 199888
+  },
+  "hesabdari": {
+    "uniqueTextNodes": 101,
+    "images": 17,
+    "markupBytes": 251205,
+    "cssBytes": 178363
+  },
+  "goldtravel": {
+    "uniqueTextNodes": 62,
+    "images": 10,
+    "markupBytes": 187770,
+    "cssBytes": 165973
+  },
+  "coursera": {
+    "uniqueTextNodes": 178,
+    "images": 27,
+    "markupBytes": 311964,
+    "cssBytes": 187838
+  },
+  "localAssets": 192
+}

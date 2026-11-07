@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { resolve, sep, extname } from 'node:path';
 
 const root = fileURLToPath(new URL('../dist/', import.meta.url));
-const types = { '.html':'text/html; charset=utf-8', '.css':'text/css', '.js':'text/javascript', '.png':'image/png', '.svg':'image/svg+xml', '.ttf':'font/ttf', '.woff2':'font/woff2' };
+const port = Number(process.env.PORT || 43187);
+const types = { '.html':'text/html; charset=utf-8', '.css':'text/css', '.js':'text/javascript', '.png':'image/png', '.svg':'image/svg+xml', '.ttf':'font/ttf', '.woff2':'font/woff2', '.pdf':'application/pdf', '.webp':'image/webp' };
 createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
@@ -18,4 +19,4 @@ createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': types[extname(target)] || 'application/octet-stream', 'Cache-Control':'no-cache' });
     res.end(await readFile(target));
   } catch { res.writeHead(404, { 'Content-Type':'text/plain' }).end('Page not found'); }
-}).listen(4173, '127.0.0.1', () => console.log('Portfolio: http://127.0.0.1:4173'));
+}).listen(port, '127.0.0.1', () => console.log(`Portfolio: http://127.0.0.1:${port}`));
