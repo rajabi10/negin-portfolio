@@ -2,6 +2,12 @@ export const cv = 'assets/negin-rajabi-cv.pdf';
 export const email = 'negin171378@gmail.com';
 export const projects = [
   {
+    slug: 'bimehbazar', name: 'Bimeh Bazar', image: 'bimehbazar-screen.png', tone: 'sand',
+    source: 'https://dev.animaapp.com/chat/ut3xZu28',
+    en: { category: 'Insurtech · E-commerce', title: 'Clearer offers, more confident purchases.', description: 'Redesigning Bimeh Bazar’s insurance Offer page to reduce drop-off and make cash and installment purchases clearer.', focus: 'UX research · UI design', context: 'A team design challenge for Bimeh Bazar: research and redesign of the Offer page in the third-party car insurance flow, where conversion was low and many users abandoned their purchase.' },
+    fa: { category: 'بیمه آنلاین · تجارت الکترونیک', title: 'پیشنهادهای روشن‌تر، خریدی مطمئن‌تر.', description: 'بازطراحی صفحه پیشنهادهای بیمه‌بازار برای کاهش ریزش کاربران و شفاف‌تر کردن خرید نقدی و قسطی.', focus: 'پژوهش تجربه کاربر · طراحی رابط', context: 'چالش طراحی تیمی برای بیمه‌بازار: پژوهش و بازطراحی صفحه پیشنهادها در مسیر خرید بیمه شخص ثالث، جایی که نرخ تبدیل پایین بود و بسیاری از کاربران خرید را رها می‌کردند.' }
+  },
+  {
     slug: 'coursera', name: 'Coursera', image: 'coursera-screen.png', tone: 'blue',
     source: 'https://neginrajabi.framer.website/work/coursera',
     en: { category: 'Learning experience', title: 'Helping learners keep going.', description: 'Exploring how personalized nudges and gamification can support course completion on Coursera.', focus: 'UX research · Interaction design', context: 'A UI/UX case study focused on increasing course completion through personalized nudges and gamification elements.' },
@@ -24,13 +30,8 @@ export const projects = [
     source: 'https://neginrajabi.framer.website/work/goldtravel',
     en: { category: 'B2B · Travel', title: 'A clearer journey to the next booking.', description: 'A hotel and flight booking platform built around the needs of travel businesses.', focus: 'Product design · Booking experience', context: 'Gold Travel is a B2B platform offering worldwide hotels and flights to travel businesses. The product brings travel sourcing and booking into one experience.' },
     fa: { category: 'کسب‌وکار · گردشگری', title: 'مسیری روشن‌تر تا رزرو بعدی.', description: 'پلتفرم رزرو هتل و پرواز، متناسب با نیازهای کسب‌وکارهای گردشگری.', focus: 'طراحی محصول · تجربه رزرو', context: 'گلد تراول پلتفرمی برای کسب‌وکارهای گردشگری است که هتل‌ها و پروازهای سراسر جهان را ارائه می‌کند و فرایند تأمین خدمات سفر و رزرو را در یک تجربه گرد هم می‌آورد.' }
-  },
-  {
-    slug: 'bimehbazar', name: 'Bimeh Bazar', image: 'bimehbazar-screen.png', tone: 'sand',
-    source: 'https://dev.animaapp.com/chat/ut3xZu28',
-    en: { category: 'Insurtech · E-commerce', title: 'Clearer offers, more confident purchases.', description: 'Redesigning Bimeh Bazar’s insurance Offer page to reduce drop-off and make cash and installment purchases clearer.', focus: 'UX research · UI design', context: 'A team design challenge for Bimeh Bazar: research and redesign of the Offer page in the third-party car insurance flow, where conversion was low and many users abandoned their purchase.' },
-    fa: { category: 'بیمه آنلاین · تجارت الکترونیک', title: 'پیشنهادهای روشن‌تر، خریدی مطمئن‌تر.', description: 'بازطراحی صفحه پیشنهادهای بیمه‌بازار برای کاهش ریزش کاربران و شفاف‌تر کردن خرید نقدی و قسطی.', focus: 'پژوهش تجربه کاربر · طراحی رابط', context: 'چالش طراحی تیمی برای بیمه‌بازار: پژوهش و بازطراحی صفحه پیشنهادها در مسیر خرید بیمه شخص ثالث، جایی که نرخ تبدیل پایین بود و بسیاری از کاربران خرید را رها می‌کردند.' }
   }
+
 ];
 
 export const copy = {
@@ -42,7 +43,7 @@ export const copy = {
     bio: 'With a front-end development background and end-to-end design ownership, I translate complex business rules into clear workflows, build reusable design systems, and connect product decisions with implementation.', viewWork: 'View selected work',
     scroll: 'Scroll', scrollLabel: 'Scroll to selected work', pauseMotion: 'Pause animations', resumeMotion: 'Resume animations',
     photoAlt: 'Portrait of Negin Rajabi', photoNote: 'Thoughtful design. Practical thinking.', selected: 'Selected work', selectedIntro: 'Different products. One focus: making things work better for people.',
-    projectLink: 'Explore project', projectAlt: 'interface design preview', upcoming: 'More work in progress', upcomingText: 'Nikigram and Talacity — case studies coming soon.',
+    projectLink: 'Explore project', projectAlt: 'interface design preview',
     aboutTitle: 'About me', aboutLead: 'From product scope to implementation QA.',
     aboutBody: 'I combine a front-end development background with end-to-end product design. My work centers on translating complex business rules into clear workflows, building reusable design systems, and aligning stakeholders and engineers around product decisions.',
     personal: 'Away from the screen, you’ll often find me on a basketball court or exploring new ideas in technology and design.',
@@ -67,7 +68,7 @@ export const copy = {
     bio: 'با پیشینه توسعه فرانت‌اند و مسئولیت طراحی از تعریف دامنه محصول تا کنترل کیفیت پیاده‌سازی، قواعد پیچیده کسب‌وکار را به جریان‌های روشن تبدیل می‌کنم، دیزاین سیستم می‌سازم و تصمیم‌های محصول را به پیاده‌سازی پیوند می‌دهم.', viewWork: 'دیدن نمونه‌کارها',
     scroll: 'پایین‌تر', scrollLabel: 'رفتن به نمونه‌کارها', pauseMotion: 'توقف انیمیشن‌ها', resumeMotion: 'ادامه انیمیشن‌ها',
     photoAlt: 'تصویر نگین رجبی', photoNote: 'طراحی سنجیده. نگاه کاربردی.', selected: 'منتخب کارها', selectedIntro: 'محصولات متفاوت، با یک هدف: تجربه‌ای بهتر برای آدم‌ها.',
-    projectLink: 'درباره پروژه', projectAlt: 'پیش‌نمایش طراحی رابط', upcoming: 'کارهای بیشتر در راه‌اند', upcomingText: 'مطالعات موردی نیکی‌گرام و طلاسیتی به‌زودی اضافه می‌شوند.',
+    projectLink: 'درباره پروژه', projectAlt: 'پیش‌نمایش طراحی رابط',
     aboutTitle: 'درباره من', aboutLead: 'از تعریف دامنه محصول تا کنترل کیفیت پیاده‌سازی.',
     aboutBody: 'پیشینه توسعه فرانت‌اند را با طراحی محصول از ابتدا تا انتها ترکیب می‌کنم. تمرکز کار من تبدیل قواعد پیچیده کسب‌وکار به جریان‌های روشن، ساخت دیزاین سیستم‌های قابل استفاده مجدد و هم‌راستا کردن ذی‌نفعان و مهندسان در تصمیم‌های محصول است.',
     personal: 'دور از صفحه‌نمایش، معمولاً در زمین بسکتبال هستم یا ایده‌های تازه در دنیای فناوری و طراحی را دنبال می‌کنم.',
