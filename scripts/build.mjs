@@ -22,4 +22,4 @@ for (const project of projects) {
   await mkdir(directory, { recursive: true });
   await writeFile(`${directory}/index.html`, renderPage({ lang: project.slug === 'coursera' ? 'en' : 'fa', project, root: '../../' }));
 }
-console.log('Built 15 static pages in dist/');
+console.log(`Built ${1 + 2 * (1 + projects.length) + projects.length} static pages in dist/`);

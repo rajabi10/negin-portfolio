@@ -24,6 +24,12 @@ export const projects = [
     source: 'https://neginrajabi.framer.website/work/goldtravel',
     en: { category: 'B2B · Travel', title: 'A clearer journey to the next booking.', description: 'A hotel and flight booking platform built around the needs of travel businesses.', focus: 'Product design · Booking experience', context: 'Gold Travel is a B2B platform offering worldwide hotels and flights to travel businesses. The product brings travel sourcing and booking into one experience.' },
     fa: { category: 'کسب‌وکار · گردشگری', title: 'مسیری روشن‌تر تا رزرو بعدی.', description: 'پلتفرم رزرو هتل و پرواز، متناسب با نیازهای کسب‌وکارهای گردشگری.', focus: 'طراحی محصول · تجربه رزرو', context: 'گلد تراول پلتفرمی برای کسب‌وکارهای گردشگری است که هتل‌ها و پروازهای سراسر جهان را ارائه می‌کند و فرایند تأمین خدمات سفر و رزرو را در یک تجربه گرد هم می‌آورد.' }
+  },
+  {
+    slug: 'bimehbazar', name: 'Bimeh Bazar', image: 'bimehbazar-screen.png', tone: 'sand',
+    source: 'https://dev.animaapp.com/chat/ut3xZu28',
+    en: { category: 'Insurtech · E-commerce', title: 'Clearer offers, more confident purchases.', description: 'Redesigning Bimeh Bazar’s insurance Offer page to reduce drop-off and make cash and installment purchases clearer.', focus: 'UX research · UI design', context: 'A team design challenge for Bimeh Bazar: research and redesign of the Offer page in the third-party car insurance flow, where conversion was low and many users abandoned their purchase.' },
+    fa: { category: 'بیمه آنلاین · تجارت الکترونیک', title: 'پیشنهادهای روشن‌تر، خریدی مطمئن‌تر.', description: 'بازطراحی صفحه پیشنهادهای بیمه‌بازار برای کاهش ریزش کاربران و شفاف‌تر کردن خرید نقدی و قسطی.', focus: 'پژوهش تجربه کاربر · طراحی رابط', context: 'چالش طراحی تیمی برای بیمه‌بازار: پژوهش و بازطراحی صفحه پیشنهادها در مسیر خرید بیمه شخص ثالث، جایی که نرخ تبدیل پایین بود و بسیاری از کاربران خرید را رها می‌کردند.' }
   }
 ];
 

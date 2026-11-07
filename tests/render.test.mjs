@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { renderPage, escapeHtml } from '../src/render.mjs';
 import { projects, copy } from '../src/content.mjs';
 import { readFileSync } from 'node:fs';
+import { studySourceLanguage } from '../src/case-study.mjs';
 
 test('English and Persian render complete, crawlable content with matching project routes', () => {
   for (const lang of ['en', 'fa']) {
@@ -14,14 +15,14 @@ test('English and Persian render complete, crawlable content with matching proje
     assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
   }
 });
-test('all four local studies preserve their complete original text and native language navigation', () => {
+test('all local studies preserve their complete original text and native language navigation', () => {
   for (const lang of ['en', 'fa']) {
     for (const project of projects) {
       const html = renderPage({ lang, project, root: '../../../' });
       const other = lang === 'en' ? 'fa' : 'en';
       assert.ok(html.includes(`../../../${other}/work/${project.slug}/`));
       const texts = JSON.parse(readFileSync(new URL(`../src/case-studies/${project.slug}.text.json`, import.meta.url)));
-      const originalLang = project.slug === 'coursera' ? 'en' : 'fa';
+      const originalLang = studySourceLanguage(project.slug);
       const translated = lang !== originalLang;
       const translations = translated ? JSON.parse(readFileSync(new URL(`../src/case-studies/${project.slug}.${lang}.json`, import.meta.url))) : {};
       const content = readFileSync(new URL(`../src/case-studies/${project.slug}.body.html`, import.meta.url), 'utf8');
@@ -102,4 +103,20 @@ test('review corrections keep motion out of the header and summarize allocation 
   assert.ok(gold.includes('Spacing'));
   assert.ok(gold.includes('GOLD TRAVEL'));
   assert.ok(!gold.includes('>GOLD tRAVEL<'));
+});
+
+test('Bimeh Bazar study is local, bilingual and keeps its team credits', () => {
+  const project = projects.find(p => p.slug === 'bimehbazar');
+  assert.ok(project);
+  for (const lang of ['en', 'fa']) {
+    const html = renderPage({ lang, project, root: '../../../' });
+    assert.ok(html.includes('../../../assets/cases/bimehbazar/cover.webp'));
+    assert.ok(!html.includes('animaapp.com'));
+    assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
+    for (const name of ['Negin Rajabi', 'Mahsa Qarebaqi', 'Zahra Sangtarash', 'Sahel Maleki', 'Ava Sadeghian']) assert.ok(html.includes(name));
+  }
+  assert.ok(renderPage({ lang: 'fa', project, root: '../../../' }).includes('بیمه‌بازار'));
+  const home = renderPage({ lang: 'en', root: '../' });
+  assert.ok(home.includes('../en/work/bimehbazar/'));
+  assert.ok(home.includes('bimehbazar-screen.png'));
 });

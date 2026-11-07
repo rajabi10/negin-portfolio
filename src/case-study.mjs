@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { studyCopy } from './study-copy.mjs';
 
 const cache = new Map();
-const sourceLanguages = { porsanto: 'fa', hesabdari: 'fa', goldtravel: 'fa', coursera: 'en' };
+const sourceLanguages = { porsanto: 'fa', hesabdari: 'fa', goldtravel: 'fa', coursera: 'en', bimehbazar: 'en' };
 function source(slug) {
   if (!Object.hasOwn(sourceLanguages, slug)) throw new Error('Unknown case study');
   if (!cache.has(slug)) {
@@ -13,6 +13,8 @@ function source(slug) {
   return cache.get(slug);
 }
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+
+export const studySourceLanguage = slug => sourceLanguages[slug];
 
 export function renderCaseStudy({ project, lang, root, chrome }) {
   const { markup, css, texts, translations } = source(project.slug);

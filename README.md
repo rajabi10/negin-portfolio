@@ -22,13 +22,15 @@ Open http://127.0.0.1:43187. Set `PORT` to use another port. Run `npm test` for 
 - `scripts/`: static build and local preview server.
 - `tests/`: rendering and bilingual route checks.
 
-The build produces 15 pages: an English entry page, `/en/` and `/fa/` homepages, all four complete studies in each language, and the four original `/work/...` URLs in their original language. Language switching preserves the selected project. Homepage theme and motion preferences persist when browser storage is available.
+The build produces 18 pages: an English entry page, `/en/` and `/fa/` homepages, all five studies in each language, and the five `/work/...` URLs in their original language. Language switching preserves the selected project. Homepage theme and motion preferences persist when browser storage is available.
 
 ## Migration status
 
 Implemented: original green availability pulse, animated scroll cue, Lato typography, monogram, grain texture, blue light, round social controls, full-width project panels, hover/focus feedback, motion pause control, reduced-motion support, bilingual homepage, and full native case studies.
 
-All four case studies preserve the original responsive compositions and original-language text. Counterpart translations use the same structure; original artwork and embedded diagram labels remain unchanged. All study images and fonts are local, and Framer runtime/tracking scripts are removed. The small navigation bar adds local portfolio, CV, and language links. Tests check every source or translated text node, including sections near the end of each study.
+The four Framer case studies preserve the original responsive compositions and original-language text. Counterpart translations use the same structure; original artwork and embedded diagram labels remain unchanged. All study images and fonts are local, and Framer runtime/tracking scripts are removed. The small navigation bar adds local portfolio, CV, and language links. Tests check every source or translated text node, including sections near the end of each study.
+
+The Bimeh Bazar study (`src/case-studies/bimehbazar.*`) was rebuilt natively from the team's Anima/Figma export: a responsive page with English source text and a Persian translation. Its artwork was trimmed, placed on a light background and converted to WebP in `public/assets/cases/bimehbazar/`; text inside the original artwork stays in English.
 
 Career history, skills, education, contact email, and the downloadable PDF use Negin’s new supplied CV. Translations are drafts for Negin’s review. Nikigram and Talacity remain upcoming. The blog has not been migrated.
 
