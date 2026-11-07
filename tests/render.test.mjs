@@ -80,3 +80,26 @@ test('study pages share the homepage header and footer, with local breadcrumbs a
   assert.ok(story.includes('data-story-scroll'));
   assert.equal((story.match(/class="research-quote"/g)||[]).length,3);
 });
+
+test('review corrections keep motion out of the header and summarize allocation without losing approval rules', () => {
+  for (const lang of ['en','fa']) {
+    const p=renderPage({lang,project:projects.find(p=>p.slug==='porsanto'),root:'../../../'});
+    const header=p.match(/<header[\s\S]*?<\/header>/)[0];
+    assert.ok(!header.includes('motion-toggle'));
+    assert.ok(p.includes('class="allocation-copy"'));
+    assert.ok(!/__ALLOCATION_|__MATRIX_|__STUDY_CLOSING__|__GOLD_TEAM__/.test(p));
+    if(lang==='en') {
+      assert.ok(p.includes('Thanks for watching'));
+      assert.ok(p.includes('one-time code'));
+      assert.ok(p.includes('non-withdrawable'));
+      assert.ok(p.includes('weights (1–10)'));
+    }
+    const h=renderPage({lang,project:projects.find(p=>p.slug==='hesabdari'),root:'../../../'});
+    assert.ok(!h.includes('Thank you for your time'));
+  }
+  const gold=renderPage({lang:'en',project:projects.find(p=>p.slug==='goldtravel'),root:'../../../'});
+  assert.ok(gold.includes('Mahsa Motarjemi and Negin Rajabi'));
+  assert.ok(gold.includes('Spacing'));
+  assert.ok(gold.includes('GOLD TRAVEL'));
+  assert.ok(!gold.includes('>GOLD tRAVEL<'));
+});

@@ -27,3 +27,4 @@ html[data-motion=paused] .scroll-track>span{animation:none;inset:auto 0 0}
 :root[data-theme=light]{--bg:#f5f7f8;--surface:#e9eef1;--text:#002941;--muted:#3d5668;--line:#a9bac5;--button:#f5f7f8;--button-text:#002941;--accent-text:#002941}
 body:before{opacity:.018}.ambient-light{display:none}.project-card:before{opacity:0}.project-card:hover:before{opacity:.12}.site-header nav a:hover,.language:hover{color:var(--accent-text)}
 .social-link:hover,.social-link:focus-visible,.cv-link:hover,.cv-link:focus-visible,.project-card:hover .project-cta,.project-card:focus-visible .project-cta{background:var(--soft);color:var(--navy);border-color:var(--coral)}
+.footer-bottom .motion-toggle{margin-inline-start:auto}

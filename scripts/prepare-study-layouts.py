@@ -31,6 +31,8 @@ def serialize(n):
     content=''.join(serialize(c) for c in n.children)
     return f'<{n.tag}{attrs}>'+content+(f'</{n.tag}>' if n.tag not in VOID else '') if n.tag else content
 def find(n,name):return next(x for x in walk(n) if x.attrs.get('data-framer-name')==name)
+def by_class(n,cls):return next(x for x in walk(n) if cls in x.attrs.get('class','').split())
+def mark(n,cls):n.attrs['class']=n.attrs.get('class','')+' '+cls
 def text_nodes(n):return [x for x in walk(n) if x.tag=='p']
 def plain_copy(n):
     # Keep inline emphasis, while letting the translated paragraph size itself.
@@ -57,11 +59,10 @@ for slug in ['porsanto','hesabdari','goldtravel','coursera']:
         story.attrs={'class':'story-scroll','data-story-scroll':'','tabindex':'0','aria-label':'__STORY_LABEL__'}
         story.children=[Node('div',[('class','story-stage')],[Node('div',[('class','story-rail')],scenes),Node('div',[('class','story-controls')],[Node('button',[('type','button'),('data-story-prev',''),('aria-label','__PREV_LABEL__')],['←']),Node('span',[('class','story-count'),('aria-live','polite')],['1 / 2']),Node('button',[('type','button'),('data-story-next',''),('aria-label','__NEXT_LABEL__')],['→'])])])]
         allocation=next(x for x in walk(canvas) if 'framer-1sq12w7' in x.attrs.get('class',''))
-        allocation_copy=[plain_copy(p) for p in text_nodes(allocation)]
         screenshot=next(x for x in walk(allocation) if x.tag=='img')
         screenshot.attrs={k:v for k,v in screenshot.attrs.items() if k not in ['style','class']}
         allocation.attrs['class']+=' allocation-section'
-        allocation.children=[Node('div',[('class','allocation-copy')],allocation_copy),Node('figure',[('class','allocation-image')],[screenshot])]
+        allocation.children=[Node('div',[('class','allocation-copy')],['__ALLOCATION_SUMMARY__']),Node('figure',[('class','allocation-image')],[screenshot])]
         persons=find(canvas,'Persons')
         quotes=[]
         for child in persons.children:
@@ -71,4 +72,44 @@ for slug in ['porsanto','hesabdari','goldtravel','coursera']:
             avatar.attrs={'class':'quote-avatar'}
             quotes.append(Node('figure',[('class','research-quote')],[avatar,Node('blockquote',[],[plain_copy(ps[0])])]))
         persons.attrs={'class':'research-quotes'};persons.children=quotes
+        mark(by_class(canvas,'framer-1d9n3y1'),'study-meta')
+        mark(by_class(canvas,'framer-5s42h0'),'study-meta-details')
+        mark(by_class(canvas,'framer-hkai9j'),'flexible-insights')
+        mark(by_class(canvas,'framer-p8iiev'),'study-persona')
+        for group in by_class(canvas,'framer-1aj3dyo').children:
+            if not isinstance(group,Node):continue
+            for node in walk(group):
+                if node.attrs.get('data-framer-name') in ['۱','۲','۳','۴']:mark(node,'number-badge')
+        chart=by_class(canvas,'framer-rk8vfe')
+        ideas=by_class(chart,'framer-cpd3u4')
+        idea_copy=[plain_copy(text_nodes(c)[0]) for c in ideas.children if isinstance(c,Node) and text_nodes(c)]
+        formula=by_class(chart,'framer-a5yrz8')
+        formula_copy=plain_copy(text_nodes(formula)[0])
+        chart.attrs={'class':'priority-matrix'}
+        chart.children=[Node('div',[('class','priority-heading')],['__MATRIX_HEADING__']),Node('div',[('class','priority-quadrant')],[Node('h3',[],['__LOW_EFFORT__']),Node('ul',[],[Node('li',[],[p]) for p in idea_copy])]),Node('div',[('class','priority-quadrant')],[Node('h3',[],['__HIGH_EFFORT__']),Node('ul',[],[Node('li',[],[formula_copy])])]),Node('p',[('class','priority-low-impact')],['__LOW_IMPACT__'])]
+        ending=by_class(canvas,'framer-ot07it')
+        artwork=next(x for x in walk(ending) if x.attrs.get('data-framer-name')=='Group 1321314862')
+        artwork.attrs={'class':'study-ending-art'}
+        ending.attrs={'class':'study-ending'}
+        ending.children=[Node('p',[],['__STUDY_CLOSING__']),artwork]
+    if slug=='hesabdari':
+        for cls in ['framer-gtqy9l','framer-1yq5y7f','framer-j0s13r']:
+            mark(by_class(canvas,cls),'ink-navy')
+        # Speech bubbles are white SVG artwork rather than CSS-filled panels.
+        mark(by_class(canvas,'framer-14pk35t'),'ink-navy')
+        chips=by_class(canvas,'framer-j5bpxz')
+        chips.children=[Node('div',[('class','study-chip')],[plain_copy(text_nodes(c)[0])]) for c in chips.children if isinstance(c,Node) and text_nodes(c)]
+        chips.attrs={'class':'study-chips'}
+        for node in walk(canvas):
+            if node.attrs.get('data-framer-name')=='Frame 2087327227':mark(node,'outcome-line')
+        ending=by_class(canvas,'framer-1ng2sub')
+        ending.children=[];ending.attrs={'hidden':''}
+    if slug=='coursera':
+        for cls in ['framer-10jgzas','framer-8r0hiq']:mark(by_class(canvas,cls),'ink-black')
+    if slug=='goldtravel':
+        team=by_class(canvas,'framer-u5j0wb')
+        team.attrs={'class':'study-team-names'}
+        team.children=[Node('p',[],['__GOLD_TEAM__'])]
+        mark(by_class(canvas,'framer-1xkcon0'),'study-spacing-title')
+        mark(by_class(canvas,'framer-1meewqn'),'study-brand-title')
     Path(f'src/case-studies/{slug}.body.html').write_text(serialize(doc.root))
