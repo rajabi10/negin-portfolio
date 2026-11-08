@@ -15,6 +15,18 @@ const telegram = svg('<path d="m3 11 18-8-4 18-6-6-4 3 1-6 10-6-7 9"/>');
 const pause = svg('<path class="pause-bars" d="M9 6v12M15 6v12"/><path class="play-triangle" d="m9 5 10 7-10 7Z"/>');
 const chevron = svg('<path d="m7 10 5 5 5-5"/>');
 
+
+function gridPattern(i) {
+  const sq = Array.from({ length: 5 }, (_, k) => {
+    const n = Math.sin((i + 1) * 97 + k * 31) * 10000;
+    const r = n - Math.floor(n);
+    const n2 = Math.sin((i + 1) * 53 + k * 17) * 10000;
+    const r2 = n2 - Math.floor(n2);
+    return [Math.floor(r * 4) + 7, Math.floor(r2 * 6) + 1];
+  });
+  return `<svg class="gc-pattern" aria-hidden="true"><defs><pattern id="gp-${i}" width="20" height="20" patternUnits="userSpaceOnUse" x="-12" y="4"><path d="M.5 20V.5H20" fill="none"/></pattern></defs><rect width="100%" height="100%" stroke-width="0" fill="url(#gp-${i})"/>${sq.map(([x, y]) => `<rect class="gc-lit" stroke-width="0" width="21" height="21" x="${x * 20}" y="${y * 20}"/>`).join('')}</svg>`;
+}
+
 export function renderPage({ lang = 'en', project = null, root = './' } = {}) {
   if (!copy[lang]) throw new Error(`Unsupported language: ${lang}`);
   if (project && !projects.includes(project)) throw new Error('Unknown project');
@@ -48,7 +60,7 @@ export function renderPage({ lang = 'en', project = null, root = './' } = {}) {
     </section>
     <section class="work-section wrap" id="work" aria-labelledby="work-title"><canvas class="dot-grid" data-dot-grid aria-hidden="true"></canvas><div class="section-heading"><h2 id="work-title">${t.selected}</h2><p>${t.selectedIntro}</p></div><div class="project-list">${cards}</div></section>
     <section class="experience-section wrap" id="experience" aria-labelledby="experience-title"><h2 id="experience-title">${t.experienceTitle}</h2><div class="jobs">${t.jobs.map(job=>`<details class="job"><summary><span class="job-role">${job.role}</span><span class="job-company">${job.company}<small>${job.mode}</small></span><span class="job-date">${job.dates}</span><span class="job-expand">${chevron}</span></summary><div class="job-details"><ul>${job.details.map(detail=>`<li>${detail}</li>`).join('')}</ul></div></details>`).join('')}</div></section>
-    <section class="about-section wrap" id="about" aria-labelledby="about-title"><h2 id="about-title">${t.aboutTitle}</h2><div class="about-grid"><div><h3>${t.aboutLead}</h3><p>${t.aboutBody}</p><p>${t.personal}</p><ul class="skills grid-cards">${t.skills.map(skill=>`<li>${skill}</li>`).join('')}</ul></div><div class="education"><h3>${t.educationTitle}</h3>${t.education.map(([degree, university, dates])=>`<div><h4>${degree}</h4><p>${university}</p><span>${dates}</span></div>`).join('')}</div></div></section>
+    <section class="about-section wrap" id="about" aria-labelledby="about-title"><h2 id="about-title">${t.aboutTitle}</h2><div class="about-grid"><div><h3>${t.aboutLead}</h3><p>${t.aboutBody}</p><p>${t.personal}</p><ul class="skills grid-cards">${t.skills.map((skill,i)=>`<li>${gridPattern(i)}<span class="gc-title">${skill}</span></li>`).join('')}</ul></div><div class="education"><h3>${t.educationTitle}</h3>${t.education.map(([degree, university, dates])=>`<div><h4>${degree}</h4><p>${university}</p><span>${dates}</span></div>`).join('')}</div></div></section>
   </main>`;
 
   return `<!doctype html>
@@ -56,7 +68,7 @@ export function renderPage({ lang = 'en', project = null, root = './' } = {}) {
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#001b2c">
   <title>${escapeHtml(project ? `${project.name} — ${t.name}` : t.title)}</title><meta name="description" content="${escapeHtml(project ? project[lang].description : t.description)}"><meta property="og:title" content="${escapeHtml(project ? `${project.name} — ${t.name}` : t.title)}"><meta property="og:description" content="${escapeHtml(project ? project[lang].description : t.description)}"><meta property="og:type" content="website"><meta property="og:locale" content="${lang === 'fa' ? 'fa_IR' : 'en_US'}">
   <link rel="canonical" href="https://neginrajabi.com/${lang}/"><link rel="alternate" hreflang="en" href="https://neginrajabi.com/en/"><link rel="alternate" hreflang="fa" href="https://neginrajabi.com/fa/"><meta property="og:image" content="https://neginrajabi.com/assets/negin.png">
-  <link rel="icon" href="${root}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${root}styles.css?v=20261108-2"><script src="${root}theme.js"></script><script src="${root}app.js?v=20261108-2" defer></script><script src="${root}ink.js?v=proto-1" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"><link rel="icon" href="${root}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${root}styles.css?v=20261108-2"><script src="${root}theme.js"></script><script src="${root}app.js?v=20261108-2" defer></script><script src="${root}ink.js?v=proto-1" defer></script>
 </head>
 <body id="top"><a class="skip-link" href="#main">${t.skip}</a><div class="ambient-light" aria-hidden="true"></div>
   ${chrome.header}

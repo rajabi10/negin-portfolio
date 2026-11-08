@@ -134,30 +134,47 @@
     new MutationObserver(drawGrid).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
   }
 
-  /* ---------- footer: dithered ridgeline, drawn once ---------- */
+  /* ---------- footer: dithered mountain range, drawn once ---------- */
   const foot = document.querySelector('[data-ink-footer]');
   if (foot) {
-    const BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+    const B = [[0,32,8,40,2,34,10,42],[48,16,56,24,50,18,58,26],[12,44,4,36,14,46,6,38],[60,28,52,20,62,30,54,22],[3,35,11,43,1,33,9,41],[51,19,59,27,49,17,57,25],[15,47,7,39,13,45,5,37],[63,31,55,23,61,29,53,21]];
+    const RIDGES = 7, SEED = 23;
     function drawFoot() {
       const s = fit(foot); if (!s) return;
       const { ctx, w, h } = s, t = theme();
       ctx.clearRect(0, 0, w, h);
-      const img = ctx.createImageData(Math.ceil(w), Math.ceil(h));
-      const ink = t.light ? [0, 41, 65] : [182, 223, 237];
-      for (let x = 0; x < img.width; x++) {
-        const y1 = h * (0.25 + ridgeY(x, 23, w) * 0.45);
-        const y2 = h * (0.55 + ridgeY(x + 500, 41, w) * 0.35);
-        for (let y = 0; y < img.height; y++) {
-          let v = 0;
-          if (y > y2) v = 0.5; else if (y > y1) v = 0.25;
-          if (v > 0) {
-            const fade = 1 - (y - y1) / (h - y1) * 0.8;
-            if (v * fade * 16 > BAYER[y % 4][x % 4]) {
-              const i = (y * img.width + x) * 4;
-              img.data[i] = ink[0]; img.data[i + 1] = ink[1]; img.data[i + 2] = ink[2];
-              img.data[i + 3] = t.light ? 150 : 90;
-            }
-          }
+      const W = Math.ceil(w), H = Math.ceil(h);
+      const img = ctx.createImageData(W, H);
+      const bgc = t.light ? [182,223,237] : [0,27,44];
+      const inkc = t.light ? [0,41,65] : [182,223,237];
+      /* precompute each ridge's skyline */
+      const tops = [];
+      for (let r = 0; r < RIDGES; r++) {
+        const row = new Float32Array(W);
+        const base = 0.18 + (r / (RIDGES - 1)) * 0.52;
+        const amp = 0.14 + (r / (RIDGES - 1)) * 0.16;
+        for (let x = 0; x < W; x++) row[x] = H * (base - ridgeY(x + r * 340, SEED + r * 7, w) * amp);
+        tops.push(row);
+      }
+      for (let x = 0; x < W; x++) {
+        for (let y = 0; y < H; y++) {
+          /* nearest (front-most) ridge whose skyline is above this pixel */
+          let shade = 0;
+          for (let r = RIDGES - 1; r >= 0; r--) { if (y > tops[r][x]) { shade = (r + 1) / RIDGES; break; } }
+          if (shade === 0) continue;
+          /* light haze toward each peak */
+          let rTop = 0; for (let r = 0; r < RIDGES; r++) if (y > tops[r][x]) rTop = tops[r][x];
+          const local = Math.min(1, (y - rTop) / (H * 0.5));
+          let v = shade * (0.45 + 0.55 * local);
+          if (t.light) v = 0.08 + v * 0.8; else v = 0.05 + v * 0.55;
+          const dith = (B[y % 8][x % 8] + 0.5) / 64;
+          const lo = Math.floor(v * 6) / 6, hi = Math.min(1, lo + 1 / 6);
+          const m = (v - lo) * 6 > dith ? hi : lo;
+          const i = (y * W + x) * 4;
+          img.data[i]     = bgc[0] + (inkc[0] - bgc[0]) * m;
+          img.data[i + 1] = bgc[1] + (inkc[1] - bgc[1]) * m;
+          img.data[i + 2] = bgc[2] + (inkc[2] - bgc[2]) * m;
+          img.data[i + 3] = 255 * Math.min(1, m * 3);
         }
       }
       ctx.putImageData(img, 0, 0);
