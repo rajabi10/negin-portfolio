@@ -140,6 +140,16 @@
       const r = roles[idx];
       const apply = () => {
         word.textContent = r.role;
+        roleBtn.dataset.rolekey = r.key;
+        const fx = roleBtn.querySelector('.role-fx');
+        if (fx) {
+          fx.innerHTML = '';
+          (r.emoji || []).forEach((e, k) => {
+            const el = document.createElement('i');
+            el.textContent = e; el.style.animationDelay = (k * 70) + 'ms';
+            fx.append(el);
+          });
+        }
         bios.querySelectorAll('.hero-bio2').forEach(b => b.classList.toggle('is-on', b.dataset.bio === r.key));
         live.textContent = r.role + '. ' + r.bio;
         word.classList.remove('is-swapping');

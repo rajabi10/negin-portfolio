@@ -348,3 +348,7 @@ html[lang=en] body{font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-
   .role-hint2{display:block;margin:6px 0 0}
 }
 @media(prefers-reduced-motion:reduce){.hero-bio2,.role-hint2{transition:none}.hero-prep .hero-copy,.hero-prep .hero-visual{opacity:1;transform:none}}
+
+/* --- hero role: colorful per-role treatment and emoji pops restored --- */
+.role-fx{display:block}
+.role-inline:hover{color:inherit}
