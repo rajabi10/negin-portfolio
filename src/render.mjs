@@ -68,7 +68,6 @@ export function renderPage({ lang = 'en', project = null, root = './' } = {}) {
       <div class="about-ed">
         <div class="about-main">
           <p class="about-sentence"><span class="sentence-nowrap">${t.aboutSentencePre}<button type="button" class="role-inline" data-roles="${escapeHtml(JSON.stringify(t.aboutRoles))}" aria-label="${t.rolesLabel}"><span class="role-inline-word">${t.aboutRoles[0].role}</span>${svg('<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/>')}</button></span>${t.aboutSentencePost}</p>
-          <p class="role-hint" data-role-hint>${t.roleHint}</p>
           <div class="about-swap" data-about-swap>
             <p class="about-bio2">${t.aboutRoles[0].bio}</p>
             <p class="about-support">${t.aboutRoles[0].support}</p>
@@ -85,7 +84,7 @@ export function renderPage({ lang = 'en', project = null, root = './' } = {}) {
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#001b2c">
   <title>${escapeHtml(project ? `${project.name} — ${t.name}` : t.title)}</title><meta name="description" content="${escapeHtml(project ? project[lang].description : t.description)}"><meta property="og:title" content="${escapeHtml(project ? `${project.name} — ${t.name}` : t.title)}"><meta property="og:description" content="${escapeHtml(project ? project[lang].description : t.description)}"><meta property="og:type" content="website"><meta property="og:locale" content="${lang === 'fa' ? 'fa_IR' : 'en_US'}">
   <link rel="canonical" href="https://neginrajabi.com/${lang}/"><link rel="alternate" hreflang="en" href="https://neginrajabi.com/en/"><link rel="alternate" hreflang="fa" href="https://neginrajabi.com/fa/"><meta property="og:image" content="https://neginrajabi.com/assets/negin.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"><link rel="icon" href="${root}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${root}styles.css?v=20261108-8"><script src="${root}theme.js"></script><script src="${root}app.js?v=20261108-8" defer></script><script src="${root}ink.js?v=proto-4" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"><link rel="icon" href="${root}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${root}styles.css?v=20261108-9"><script src="${root}theme.js"></script><script src="${root}app.js?v=20261108-9" defer></script><script src="${root}ink.js?v=proto-4" defer></script>
 </head>
 <body id="top"><a class="skip-link" href="#main">${t.skip}</a><div class="ambient-light" aria-hidden="true"></div>
   ${chrome.header}

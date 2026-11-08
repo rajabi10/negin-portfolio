@@ -263,3 +263,9 @@ html[lang=en] body{font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-
 @media(hover:none){.pc-tags li{opacity:1}.pc-tags li:nth-child(1){transform:rotate(-4deg)}.pc-tags li:nth-child(2){transform:rotate(3deg)}.pc-tags li:nth-child(3){transform:rotate(-2deg)}}
 @media(max-width:860px){.pc-tags li{font-size:11.5px;padding:6px 11px}}
 @media(prefers-reduced-motion:reduce){.pc-tags li{transition:none;opacity:1}.pc-tags li:nth-child(1){transform:rotate(-4deg)}.pc-tags li:nth-child(2){transform:rotate(3deg)}.pc-tags li:nth-child(3){transform:rotate(-2deg)}}
+
+/* --- role word: coral marker highlight (Evan-style), no hint --- */
+.role-hint{display:none}
+.role-inline{border-bottom:0;padding:0 3px;background-image:linear-gradient(rgba(253,110,110,.5),rgba(253,110,110,.5));background-repeat:no-repeat;background-position:0 78%;background-size:100% .3em;transition:color .2s,background-size .2s}
+.role-inline:hover{color:var(--text);background-size:100% .45em}
+[data-theme=light] .role-inline{background-image:linear-gradient(rgba(253,110,110,.55),rgba(253,110,110,.55))}
