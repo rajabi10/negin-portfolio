@@ -202,3 +202,50 @@ html[lang=en] body{font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-
   .about-edu2{grid-template-columns:1fr;gap:12px}
 }
 @media(prefers-reduced-motion:reduce){.about-swap,.role-inline-word,.about-swap.is-swapping{transition:none;opacity:1;transform:none}.about-prep .about-ed,.about-prep .about-edu2{opacity:1;transform:none}}
+
+/* --- about refinements: same-line role, clearer affordance, portrait fade --- */
+@media(min-width:861px){.sentence-nowrap{white-space:nowrap}}
+.role-hint{margin:10px 0 0;font-size:13px;color:var(--muted);opacity:.85;transition:opacity .4s}
+.role-hint.is-done{opacity:0}
+.about-visual img{-webkit-mask-image:linear-gradient(#000 74%,transparent 99%);mask-image:linear-gradient(#000 74%,transparent 99%)}
+.about-swap{margin-top:14px}
+
+/* --- image-first project cards (Sanvi glass pocket) --- */
+.project-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.pcard-flag{grid-column:1/-1}
+.project-card2{display:block;color:inherit}
+.pc-visual{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:22px;aspect-ratio:16/10;padding:clamp(16px,3vw,34px)}
+.pcard-flag .pc-visual{aspect-ratio:21/9}
+.pc-visual .gc-pattern{top:0;left:0;margin:0;width:100%;height:60%;opacity:.7}
+.pc-shot{position:absolute;z-index:1;left:50%;top:9%;transform:translateX(-50%);width:min(74%,820px);transition:transform .35s var(--ease)}
+.pcard-flag .pc-shot{width:min(58%,760px)}
+.pc-shot img{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 18px 40px rgba(0,10,18,.35)}
+.pc-pocket{position:absolute;z-index:2;left:0;right:0;bottom:0;height:34%;display:flex;align-items:center;justify-content:center;background:rgba(0,27,44,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(182,223,237,.22)}
+[data-theme=light] .pc-pocket{background:rgba(182,223,237,.45);border-top-color:rgba(0,41,65,.22)}
+.pc-view{opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;background:var(--soft);color:var(--navy);font-weight:600;font-size:14px;padding:10px 20px;border-radius:999px}
+.pc-tags{list-style:none;margin:0;padding:0}
+.pc-tags li{position:absolute;z-index:3;font-size:12.5px;color:var(--muted);opacity:.75;letter-spacing:.01em;transition:opacity .3s,transform .3s;max-width:20%;text-wrap:balance}
+.pc-tags li:nth-child(1){top:14px;inset-inline-start:18px}
+.pc-tags li:nth-child(2){top:14px;inset-inline-end:18px;text-align:end}
+.pc-tags li:nth-child(3){bottom:38%;inset-inline-start:18px}
+.project-card2:hover .pc-shot,.project-card2:focus-visible .pc-shot{transform:translateX(-50%) translateY(-12px) scale(1.02)}
+.project-card2:hover .pc-view,.project-card2:focus-visible .pc-view{opacity:1;transform:none}
+.project-card2:hover .pc-tags li,.project-card2:focus-visible .pc-tags li{opacity:1;color:var(--text)}
+.project-card2:hover .pc-tags li:nth-child(1),.project-card2:focus-visible .pc-tags li:nth-child(1){transform:translateX(calc(var(--rtl,1)*-4px))}
+.project-card2:hover .pc-tags li:nth-child(2),.project-card2:focus-visible .pc-tags li:nth-child(2){transform:translateX(calc(var(--rtl,1)*4px))}
+.project-card2:focus-visible{outline:2px solid var(--coral);outline-offset:4px;border-radius:24px}
+.project-card2 h3{margin:16px 2px 6px;font-size:clamp(19px,2vw,23px);color:var(--text)}
+.project-card2>p{margin:0 2px;font-size:15.5px;line-height:1.6;color:var(--muted)}
+[dir=rtl]{--rtl:-1}
+@media(hover:none){
+  .pc-shot{transform:translateX(-50%) translateY(-10px)}
+  .pc-view{opacity:1;transform:none}
+  .pc-tags li{opacity:1;color:var(--text)}
+}
+@media(max-width:860px){
+  .project-list{grid-template-columns:1fr;gap:22px}
+  .pc-visual,.pcard-flag .pc-visual{aspect-ratio:4/3;padding:14px}
+  .pc-shot,.pcard-flag .pc-shot{width:84%}
+  .pc-tags li{max-width:34%}
+}
+@media(prefers-reduced-motion:reduce){.pc-shot,.pc-view,.pc-tags li{transition:none}.pc-shot{transform:translateX(-50%) translateY(-10px)}.pc-view{opacity:1}.pc-tags li{opacity:1}}

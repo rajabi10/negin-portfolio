@@ -39,12 +39,16 @@ export function renderPage({ lang = 'en', project = null, root = './' } = {}) {
   const projectUrl = item => `${home}work/${item.slug}/`;
   const image = (file, alt, extra = '') => `<img src="${root}assets/${file}" alt="${escapeHtml(alt)}" ${extra}>`;
   const socialLinks = `<a class="social-link" href="https://www.linkedin.com/in/neginrajabi/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">${linkedIn}</a><a class="social-link" href="https://www.instagram.com/rbuixd/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${instagram}</a><a class="social-link" href="https://t.me/Rbrb_10" target="_blank" rel="noopener noreferrer" aria-label="Telegram">${telegram}</a>`;
-  const cards = projects.map(item => `<article class="project ${item.tone}">
-    <a class="project-card" href="${projectUrl(item)}" aria-label="${escapeHtml(`${t.projectLink}: ${item.name}`)}">
-      <div class="project-copy"><h3 dir="ltr">${item.name}</h3><p>${item[lang].description}</p><span class="project-focus">${item[lang].focus}</span><span class="button project-cta">${t.projectLink}${arrow}</span></div>
-      <div class="project-image"><div class="project-glass" aria-hidden="true"><ul class="project-tags">${item[lang].focus.split('·').map(tag=>`<li>${tag.trim()}</li>`).join('')}<li>${item[lang].category.split('·')[0].trim()}</li></ul></div>${image(item.image, `${item.name} — ${t.projectAlt}`, 'width="1600" height="1000" loading="lazy"')}</div>
+  const cards = projects.map((item, i) => {
+    const tags = [...item[lang].focus.split('·').map(x => x.trim()), item[lang].category.split('·')[0].trim()].slice(0, 3);
+    return `<article class="project pcard${i === 0 ? ' pcard-flag' : ''}">
+    <a class="project-card2" href="${projectUrl(item)}" aria-label="${escapeHtml(`${t.projectLink}: ${item.name}`)}">
+      <div class="pc-visual">${gridPattern(30 + i)}<ul class="pc-tags" aria-hidden="true">${tags.map(tag => `<li>${tag}</li>`).join('')}</ul><div class="pc-shot">${image(item.image, `${item.name} — ${t.projectAlt}`, 'width="1600" height="1000" loading="lazy"')}</div><div class="pc-pocket"><span class="pc-view">${t.projectLink}</span></div></div>
+      <h3 dir="ltr">${item.name}</h3>
+      <p>${item[lang].description}</p>
     </a>
-  </article>`).join('');
+  </article>`;
+  }).join('');
 
   const main = `<main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
@@ -63,7 +67,8 @@ export function renderPage({ lang = 'en', project = null, root = './' } = {}) {
       <div class="section-heading"><h2 id="about-title">${t.aboutTitle}</h2></div>
       <div class="about-ed">
         <div class="about-main">
-          <p class="about-sentence">${t.aboutSentencePre}<button type="button" class="role-inline" data-roles="${escapeHtml(JSON.stringify(t.aboutRoles))}" aria-label="${t.rolesLabel}"><span class="role-inline-word">${t.aboutRoles[0].role}</span>${chevron}</button>${t.aboutSentencePost}</p>
+          <p class="about-sentence"><span class="sentence-nowrap">${t.aboutSentencePre}<button type="button" class="role-inline" data-roles="${escapeHtml(JSON.stringify(t.aboutRoles))}" aria-label="${t.rolesLabel}"><span class="role-inline-word">${t.aboutRoles[0].role}</span>${svg('<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/>')}</button></span>${t.aboutSentencePost}</p>
+          <p class="role-hint" data-role-hint>${t.roleHint}</p>
           <div class="about-swap" data-about-swap>
             <p class="about-bio2">${t.aboutRoles[0].bio}</p>
             <p class="about-support">${t.aboutRoles[0].support}</p>
@@ -80,7 +85,7 @@ export function renderPage({ lang = 'en', project = null, root = './' } = {}) {
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#001b2c">
   <title>${escapeHtml(project ? `${project.name} — ${t.name}` : t.title)}</title><meta name="description" content="${escapeHtml(project ? project[lang].description : t.description)}"><meta property="og:title" content="${escapeHtml(project ? `${project.name} — ${t.name}` : t.title)}"><meta property="og:description" content="${escapeHtml(project ? project[lang].description : t.description)}"><meta property="og:type" content="website"><meta property="og:locale" content="${lang === 'fa' ? 'fa_IR' : 'en_US'}">
   <link rel="canonical" href="https://neginrajabi.com/${lang}/"><link rel="alternate" hreflang="en" href="https://neginrajabi.com/en/"><link rel="alternate" hreflang="fa" href="https://neginrajabi.com/fa/"><meta property="og:image" content="https://neginrajabi.com/assets/negin.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"><link rel="icon" href="${root}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${root}styles.css?v=20261108-6"><script src="${root}theme.js"></script><script src="${root}app.js?v=20261108-6" defer></script><script src="${root}ink.js?v=proto-4" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"><link rel="icon" href="${root}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${root}styles.css?v=20261108-7"><script src="${root}theme.js"></script><script src="${root}app.js?v=20261108-7" defer></script><script src="${root}ink.js?v=proto-4" defer></script>
 </head>
 <body id="top"><a class="skip-link" href="#main">${t.skip}</a><div class="ambient-light" aria-hidden="true"></div>
   ${chrome.header}

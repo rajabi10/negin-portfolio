@@ -41,7 +41,7 @@ export const copy = {
     work: 'Work', about: 'About', experience: 'Experience', contact: 'Contact', resume: 'Download CV', skip: 'Skip to content',
     available: 'Open to New Projects', intro: 'I’m a product designer focused on complex B2B platforms, from operations CRMs to payment orchestration.',
     bio: 'With a front-end development background and end-to-end design ownership, I translate complex business rules into clear workflows, build reusable design systems, and connect product decisions with implementation.', viewWork: 'View selected work',
-    aboutSentencePre: 'I’m a ', aboutSentencePost: '.', rolesLabel: 'Switch role',
+    aboutSentencePre: 'I’m a ', aboutSentencePost: '.', rolesLabel: 'Switch role', roleHint: 'Click to discover more',
     aboutRoles: [
       { key: 'design', role: 'product designer', bio: 'I work on complex B2B products — translating business rules into clear workflows, backed by research and reusable design systems.', support: 'Toolkit · Figma · Design systems & tokens · Prototyping · User research · Usability testing' },
       { key: 'code', role: 'designer who codes', bio: 'A front-end background means I build what I design — and keep stakeholders and engineers aligned around product decisions.', support: 'Toolkit · HTML / CSS / JavaScript · Git & GitHub · Framer · Rive' },
@@ -72,7 +72,7 @@ export const copy = {
     work: 'نمونه‌کارها', about: 'درباره من', experience: 'تجربه کاری', contact: 'ارتباط', resume: 'دریافت رزومه', skip: 'رفتن به محتوای اصلی',
     available: 'آماده همکاری در پروژه‌های جدید', intro: 'فرایندهای پیچیده را به تجربه‌های دیجیتال ساده و سنجیده تبدیل می‌کنم.',
     bio: 'با پیشینه توسعه فرانت‌اند و مسئولیت طراحی از تعریف دامنه محصول تا کنترل کیفیت پیاده‌سازی، قواعد پیچیده کسب‌وکار را به جریان‌های روشن تبدیل می‌کنم، دیزاین سیستم می‌سازم و تصمیم‌های محصول را به پیاده‌سازی پیوند می‌دهم.', viewWork: 'دیدن نمونه‌کارها',
-    aboutSentencePre: 'من ', aboutSentencePost: ' هستم.', rolesLabel: 'تغییر نقش',
+    aboutSentencePre: 'من ', aboutSentencePost: ' هستم.', rolesLabel: 'تغییر نقش', roleHint: 'برای دیدن بیشتر کلیک کنید',
     aboutRoles: [
       { key: 'design', role: 'طراح محصول', bio: 'روی محصولات پیچیده B2B کار می‌کنم — تبدیل قواعد کسب‌وکار به جریان‌های روشن، با تکیه بر پژوهش و دیزاین سیستم‌های قابل استفاده مجدد.', support: 'ابزارها · فیگما · دیزاین سیستم و توکن‌ها · پروتوتایپ · پژوهش کاربر · تست کاربردپذیری' },
       { key: 'code', role: 'طراحِ کدنویس', bio: 'پیشینه فرانت‌اند یعنی چیزی را که طراحی می‌کنم می‌سازم و ذی‌نفعان و مهندسان را حول تصمیم‌های محصول هم‌راستا نگه می‌دارم.', support: 'ابزارها · HTML / CSS / JavaScript · Git و GitHub · فرامر · Rive' },

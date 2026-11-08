@@ -198,8 +198,10 @@
     const live = document.createElement('span');
     live.setAttribute('aria-live', 'polite'); live.className = 'ink-live';
     swap.after(live);
+    const hint = document.querySelector('[data-role-hint]');
     roleBtn.addEventListener('click', () => {
       if (roles.length < 2) return;
+      if (hint) hint.classList.add('is-done');
       idx = (idx + 1) % roles.length;
       const r = roles[idx];
       const apply = () => {
