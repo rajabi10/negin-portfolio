@@ -22,6 +22,8 @@ function syncMotion() {
   html.dataset.motion = paused || document.hidden ? 'paused' : 'running';
   motionToggle.setAttribute('aria-pressed', String(paused));
   motionToggle.setAttribute('aria-label', paused ? motionToggle.dataset.resumeLabel : motionToggle.dataset.pauseLabel);
+  const motionLabel = motionToggle.querySelector('.motion-label');
+  if (motionLabel) motionLabel.textContent = paused ? motionToggle.dataset.resumeLabel : motionToggle.dataset.pauseLabel;
   motionToggle.disabled = reducedMotion.matches;
 }
 syncMotion();
