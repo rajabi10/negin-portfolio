@@ -41,11 +41,17 @@ export const copy = {
     work: 'Work', about: 'About', experience: 'Experience', contact: 'Contact', resume: 'Download CV', skip: 'Skip to content',
     available: 'Open to New Projects', intro: 'I’m a product designer focused on complex B2B platforms, from operations CRMs to payment orchestration.',
     bio: 'With a front-end development background and end-to-end design ownership, I translate complex business rules into clear workflows, build reusable design systems, and connect product decisions with implementation.', viewWork: 'View selected work',
-    identities: [
-      { role: 'product designer', intro: 'I’m a product designer focused on complex B2B platforms, from operations CRMs to payment orchestration.', bio: 'With a front-end development background and end-to-end design ownership, I translate complex business rules into clear workflows, build reusable design systems, and connect product decisions with implementation.' },
-      { role: 'designer who codes', intro: 'I build what I design — my front-end background means handoffs arrive as working interfaces, not just mockups.', bio: 'I stay close to the code that ships my designs: clear workflows, reusable design systems, and product decisions connected directly to implementation.' },
-      { role: 'one half of NexaPixel', intro: 'With Mahsa Motarjemi I run NexaPixel, a two-person freelance product team.', bio: 'Together we take projects end to end — research, UI and motion — for clients who want a small team that owns the whole picture.' },
+    aboutRoles: [
+      { key: 'design', chip: 'Product designer', intro: 'I design complex B2B products — translating business rules into clear workflows, backed by research and reusable design systems.' },
+      { key: 'code', chip: 'Designer who codes', intro: 'A front-end background means I build what I design — and keep stakeholders and engineers aligned around product decisions.' },
+      { key: 'beyond', chip: 'Beyond the screen', intro: 'Away from the screen, you’ll often find me on a basketball court or exploring new ideas in technology and design.' },
     ],
+    aboutPanels: {
+      design: { title: 'Product designer', body: 'Complex B2B platforms, from operations CRMs to payment orchestration — research-led decisions and clear workflows.', chips: ['Figma', 'Design systems & tokens', 'Prototyping', 'User research', 'Usability testing'] },
+      code: { title: 'Designer who codes', body: 'I connect product decisions with implementation — from design tokens to the code that ships them.', chips: ['HTML / CSS / JavaScript', 'Git & GitHub', 'Framer', 'Rive'] },
+      beyond: { title: 'Beyond the screen', body: 'Away from the screen, you’ll often find me on a basketball court or exploring new ideas in technology and design.' },
+    },
+    rolesLabel: 'Sides of my work',
     scroll: 'Scroll', scrollLabel: 'Scroll to selected work', pauseMotion: 'Pause animations', resumeMotion: 'Resume animations',
     photoAlt: 'Portrait of Negin Rajabi', photoNote: 'Thoughtful design. Practical thinking.', selected: 'Selected work', selectedIntro: 'Different products. One focus: making things work better for people.',
     projectLink: 'Explore project', projectAlt: 'interface design preview',
@@ -71,11 +77,17 @@ export const copy = {
     work: 'نمونه‌کارها', about: 'درباره من', experience: 'تجربه کاری', contact: 'ارتباط', resume: 'دریافت رزومه', skip: 'رفتن به محتوای اصلی',
     available: 'آماده همکاری در پروژه‌های جدید', intro: 'فرایندهای پیچیده را به تجربه‌های دیجیتال ساده و سنجیده تبدیل می‌کنم.',
     bio: 'با پیشینه توسعه فرانت‌اند و مسئولیت طراحی از تعریف دامنه محصول تا کنترل کیفیت پیاده‌سازی، قواعد پیچیده کسب‌وکار را به جریان‌های روشن تبدیل می‌کنم، دیزاین سیستم می‌سازم و تصمیم‌های محصول را به پیاده‌سازی پیوند می‌دهم.', viewWork: 'دیدن نمونه‌کارها',
-    identities: [
-      { role: 'طراح محصول', intro: 'فرایندهای پیچیده را به تجربه‌های دیجیتال ساده و سنجیده تبدیل می‌کنم.', bio: 'با پیشینه توسعه فرانت‌اند و مسئولیت طراحی از تعریف دامنه محصول تا کنترل کیفیت پیاده‌سازی، قواعد پیچیده کسب‌وکار را به جریان‌های روشن تبدیل می‌کنم.' },
-      { role: 'طراحی که کد می‌زند', intro: 'چیزی را که طراحی می‌کنم خودم می‌سازم؛ خروجی من رابط کاربریِ قابل‌اجراست، نه فقط ماکاپ.', bio: 'به کدی که طراحی‌هایم را اجرا می‌کند نزدیک می‌مانم: جریان‌های روشن، دیزاین سیستم‌های قابل‌استفاده مجدد و پیوند مستقیم تصمیم‌های محصول با پیاده‌سازی.' },
-      { role: 'نیمی از نکساپیکسل', intro: 'همراه مهسا مترجمی تیم دونفره نکساپیکسل را اداره می‌کنم.', bio: 'پروژه‌های فریلنس محصول را از پژوهش تا رابط کاربری و موشن، به‌صورت کامل و دونفره پیش می‌بریم.' },
+    aboutRoles: [
+      { key: 'design', chip: 'طراح محصول', intro: 'محصولات پیچیده B2B طراحی می‌کنم — تبدیل قواعد کسب‌وکار به جریان‌های روشن، با تکیه بر پژوهش و دیزاین سیستم‌ها.' },
+      { key: 'code', chip: 'طراحی که کد می‌زند', intro: 'پیشینه فرانت‌اند یعنی چیزی را که طراحی می‌کنم می‌سازم و ذی‌نفعان و مهندسان را حول تصمیم‌های محصول هم‌راستا نگه می‌دارم.' },
+      { key: 'beyond', chip: 'فراتر از صفحه', intro: 'دور از صفحه‌نمایش، معمولاً در زمین بسکتبال هستم یا ایده‌های تازه در دنیای فناوری و طراحی را دنبال می‌کنم.' },
     ],
+    aboutPanels: {
+      design: { title: 'طراح محصول', body: 'پلتفرم‌های پیچیده B2B، از CRM عملیاتی تا هماهنگی پرداخت — تصمیم‌های مبتنی بر پژوهش و جریان‌های روشن.', chips: ['فیگما', 'دیزاین سیستم و توکن‌ها', 'پروتوتایپ', 'پژوهش کاربر', 'تست کاربردپذیری'] },
+      code: { title: 'طراحی که کد می‌زند', body: 'تصمیم‌های محصول را به پیاده‌سازی پیوند می‌دهم — از توکن‌های دیزاین تا کدی که آن‌ها را اجرا می‌کند.', chips: ['HTML / CSS / JavaScript', 'Git و GitHub', 'فرامر', 'Rive'] },
+      beyond: { title: 'فراتر از صفحه', body: 'دور از صفحه‌نمایش، معمولاً در زمین بسکتبال هستم یا ایده‌های تازه در دنیای فناوری و طراحی را دنبال می‌کنم.' },
+    },
+    rolesLabel: 'جنبه‌های کار من',
     scroll: 'پایین‌تر', scrollLabel: 'رفتن به نمونه‌کارها', pauseMotion: 'توقف انیمیشن‌ها', resumeMotion: 'ادامه انیمیشن‌ها',
     photoAlt: 'تصویر نگین رجبی', photoNote: 'طراحی سنجیده. نگاه کاربردی.', selected: 'منتخب کارها', selectedIntro: 'محصولات متفاوت، با یک هدف: تجربه‌ای بهتر برای آدم‌ها.',
     projectLink: 'درباره پروژه', projectAlt: 'پیش‌نمایش طراحی رابط',

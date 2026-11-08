@@ -52,15 +52,26 @@ export function renderPage({ lang = 'en', project = null, root = './' } = {}) {
       <div class="hero-copy"><p class="availability motion-loop"><span aria-hidden="true"></span>${t.available}</p>
         <figure class="portrait">${image('negin.png', t.photoAlt, 'width="946" height="1024" fetchpriority="high"')}</figure>
         <h1 id="hero-title">${t.greeting} <span>${t.name}</span></h1>
-        <p class="hero-role">${lang === 'fa' ? 'من ' : ''}<button type="button" class="role-switch" data-identities="${escapeHtml(JSON.stringify(t.identities))}" aria-label="${lang === 'fa' ? 'تغییر نقش' : 'Switch role'}"><span class="role-word">${t.identities[0].role}</span></button>${lang === 'fa' ? ' هستم' : ''}</p>
-        <p class="hero-bio" data-role-bio aria-live="polite"><span class="hero-intro">${t.intro}</span> ${t.bio}</p>
+        <p class="hero-bio"><span class="hero-intro">${t.intro}</span> ${t.bio}</p>
         <div class="hero-actions">${socialLinks}<a class="button cv-link liquid" href="${cvUrl}" download="Negin-Rajabi-CV.pdf"><span class="liquid-sheen" aria-hidden="true"></span>${t.resume}${documentIcon}</a></div>
       </div>
       <a class="scroll-cue motion-loop" href="#work" aria-label="${t.scrollLabel}"><span class="scroll-track" aria-hidden="true"><span></span></span><span>${t.scroll}</span></a>
     </section>
     <section class="work-section wrap" id="work" aria-labelledby="work-title"><canvas class="dot-grid" data-dot-grid aria-hidden="true"></canvas><div class="section-heading"><h2 id="work-title">${t.selected}</h2><p>${t.selectedIntro}</p></div><div class="project-list">${cards}</div></section>
     <section class="experience-section wrap" id="experience" aria-labelledby="experience-title"><h2 id="experience-title">${t.experienceTitle}</h2><div class="jobs">${t.jobs.map(job=>`<details class="job"><summary><span class="job-role">${job.role}</span><span class="job-company">${job.company}<small>${job.mode}</small></span><span class="job-date">${job.dates}</span><span class="job-expand">${chevron}</span></summary><div class="job-details"><ul>${job.details.map(detail=>`<li>${detail}</li>`).join('')}</ul></div></details>`).join('')}</div></section>
-    <section class="about-section wrap" id="about" aria-labelledby="about-title"><h2 id="about-title">${t.aboutTitle}</h2><div class="about-grid"><div><h3>${t.aboutLead}</h3><p>${t.aboutBody}</p><p>${t.personal}</p><ul class="skills grid-cards">${t.skills.map((skill,i)=>`<li>${gridPattern(i)}<span class="gc-title">${skill}</span></li>`).join('')}</ul></div><div class="education"><h3>${t.educationTitle}</h3>${t.education.map(([degree, university, dates])=>`<div><h4>${degree}</h4><p>${university}</p><span>${dates}</span></div>`).join('')}</div></div></section>
+    <section class="about-section wrap" id="about" aria-labelledby="about-title" data-about>
+      <div class="section-heading"><h2 id="about-title">${t.aboutTitle}</h2><p>${t.aboutLead}</p></div>
+      <div class="about-grid2">
+        <div class="about-panel ap-intro">
+          <div class="about-chips" role="group" aria-label="${t.rolesLabel}">${t.aboutRoles.map((r,i)=>`<button type="button" class="about-chip${i===0?' is-on':''}" data-role="${r.key}" data-intro="${escapeHtml(r.intro)}" aria-pressed="${i===0}">${r.chip}</button>`).join('')}</div>
+          <p class="about-intro" data-about-intro>${t.aboutRoles[0].intro}</p>
+        </div>
+        <article class="about-panel ap-beyond" data-panel="beyond">${gridPattern(10)}<h3>${t.aboutPanels.beyond.title}</h3><p>${t.aboutPanels.beyond.body}</p></article>
+        <article class="about-panel ap-design is-active" data-panel="design">${gridPattern(11)}<h3>${t.aboutPanels.design.title}</h3><p>${t.aboutPanels.design.body}</p><ul class="about-skill-chips">${t.aboutPanels.design.chips.map(c=>`<li>${c}</li>`).join('')}</ul></article>
+        <article class="about-panel ap-code" data-panel="code">${gridPattern(12)}<h3>${t.aboutPanels.code.title}</h3><p>${t.aboutPanels.code.body}</p><ul class="about-skill-chips">${t.aboutPanels.code.chips.map(c=>`<li>${c}</li>`).join('')}</ul></article>
+        <div class="about-panel ap-edu"><h3>${t.educationTitle}</h3><div class="ap-edu-items">${t.education.map(([degree, university, dates])=>`<div><h4>${degree}</h4><p>${university}</p><span>${dates}</span></div>`).join('')}</div></div>
+      </div>
+    </section>
   </main>`;
 
   return `<!doctype html>
@@ -68,7 +79,7 @@ export function renderPage({ lang = 'en', project = null, root = './' } = {}) {
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#001b2c">
   <title>${escapeHtml(project ? `${project.name} — ${t.name}` : t.title)}</title><meta name="description" content="${escapeHtml(project ? project[lang].description : t.description)}"><meta property="og:title" content="${escapeHtml(project ? `${project.name} — ${t.name}` : t.title)}"><meta property="og:description" content="${escapeHtml(project ? project[lang].description : t.description)}"><meta property="og:type" content="website"><meta property="og:locale" content="${lang === 'fa' ? 'fa_IR' : 'en_US'}">
   <link rel="canonical" href="https://neginrajabi.com/${lang}/"><link rel="alternate" hreflang="en" href="https://neginrajabi.com/en/"><link rel="alternate" hreflang="fa" href="https://neginrajabi.com/fa/"><meta property="og:image" content="https://neginrajabi.com/assets/negin.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"><link rel="icon" href="${root}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${root}styles.css?v=20261108-3"><script src="${root}theme.js"></script><script src="${root}app.js?v=20261108-3" defer></script><script src="${root}ink.js?v=proto-2" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"><link rel="icon" href="${root}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${root}styles.css?v=20261108-4"><script src="${root}theme.js"></script><script src="${root}app.js?v=20261108-4" defer></script><script src="${root}ink.js?v=proto-3" defer></script>
 </head>
 <body id="top"><a class="skip-link" href="#main">${t.skip}</a><div class="ambient-light" aria-hidden="true"></div>
   ${chrome.header}

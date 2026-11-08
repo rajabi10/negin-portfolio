@@ -184,27 +184,41 @@
     new MutationObserver(drawFoot).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
   }
 
-  /* ---------- identity switcher ---------- */
-  const roleBtn = document.querySelector('.role-switch');
-  const bioEl = document.querySelector('[data-role-bio]');
-  if (roleBtn && bioEl) {
-    let ids = [];
-    try { ids = JSON.parse(roleBtn.dataset.identities); } catch (e) { ids = []; }
-    let i = 0;
-    const word = roleBtn.querySelector('.role-word');
-    roleBtn.addEventListener('click', () => {
-      if (!ids.length) return;
-      i = (i + 1) % ids.length;
-      const apply = () => {
-        word.textContent = ids[i].role;
-        bioEl.innerHTML = '<span class="hero-intro"></span> ';
-        bioEl.querySelector('.hero-intro').textContent = ids[i].intro;
-        bioEl.append(document.createTextNode(ids[i].bio));
-        roleBtn.classList.remove('is-swapping'); bioEl.classList.remove('is-swapping');
-      };
+  /* ---------- about: role selector + one authored entrance ---------- */
+  const about = document.querySelector('[data-about]');
+  if (about) {
+    const chips = Array.from(about.querySelectorAll('.about-chip'));
+    const intro = about.querySelector('[data-about-intro]');
+    const live = document.createElement('span');
+    live.setAttribute('aria-live', 'polite'); live.className = 'pe-hidden ink-live';
+    about.append(live);
+    function select(chip) {
+      chips.forEach(c => { c.classList.toggle('is-on', c === chip); c.setAttribute('aria-pressed', String(c === chip)); });
+      about.querySelectorAll('.about-panel[data-panel]').forEach(pn =>
+        pn.classList.toggle('is-active', pn.dataset.panel === chip.dataset.role));
+      const apply = () => { intro.textContent = chip.dataset.intro; live.textContent = chip.dataset.intro; intro.classList.remove('is-swapping'); };
       if (still()) { apply(); return; }
-      roleBtn.classList.add('is-swapping'); bioEl.classList.add('is-swapping');
+      intro.classList.add('is-swapping');
       setTimeout(apply, 150);
+    }
+    chips.forEach((chip, i) => {
+      chip.addEventListener('click', () => select(chip));
+      chip.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const dir = (e.key === 'ArrowRight') === (document.dir !== 'rtl') ? 1 : -1;
+          const next = chips[(i + dir + chips.length) % chips.length];
+          next.focus(); select(next);
+        }
+      });
     });
+    /* entrance: only when motion is allowed, and only via JS so no-JS pages stay visible */
+    if (!still() && 'IntersectionObserver' in window) {
+      about.classList.add('about-prep');
+      const io = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) { about.classList.add('about-in'); io.disconnect(); }
+      }, { threshold: 0.15 });
+      io.observe(about);
+    }
   }
 })();
