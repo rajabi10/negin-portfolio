@@ -184,41 +184,45 @@
     new MutationObserver(drawFoot).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
   }
 
-  /* ---------- about: role selector + one authored entrance ---------- */
-  const about = document.querySelector('[data-about]');
-  if (about) {
-    const chips = Array.from(about.querySelectorAll('.about-chip'));
-    const intro = about.querySelector('[data-about-intro]');
+  /* ---------- about: inline role cycling one visible biography ---------- */
+  const roleBtn = document.querySelector('.role-inline');
+  const swap = document.querySelector('[data-about-swap]');
+  if (roleBtn && swap) {
+    let roles = [];
+    try { roles = JSON.parse(roleBtn.dataset.roles); } catch (e) { roles = []; }
+    let idx = 0;
+    const word = roleBtn.querySelector('.role-inline-word');
+    const bio = swap.querySelector('.about-bio2');
+    const support = swap.querySelector('.about-support');
+    const visual = document.querySelector('[data-about-visual]');
     const live = document.createElement('span');
-    live.setAttribute('aria-live', 'polite'); live.className = 'pe-hidden ink-live';
-    about.append(live);
-    function select(chip) {
-      chips.forEach(c => { c.classList.toggle('is-on', c === chip); c.setAttribute('aria-pressed', String(c === chip)); });
-      about.querySelectorAll('.about-panel[data-panel]').forEach(pn =>
-        pn.classList.toggle('is-active', pn.dataset.panel === chip.dataset.role));
-      const apply = () => { intro.textContent = chip.dataset.intro; live.textContent = chip.dataset.intro; intro.classList.remove('is-swapping'); };
+    live.setAttribute('aria-live', 'polite'); live.className = 'ink-live';
+    swap.after(live);
+    roleBtn.addEventListener('click', () => {
+      if (roles.length < 2) return;
+      idx = (idx + 1) % roles.length;
+      const r = roles[idx];
+      const apply = () => {
+        word.textContent = r.role;
+        bio.textContent = r.bio;
+        support.textContent = r.support;
+        live.textContent = r.role + '. ' + r.bio;
+        swap.classList.remove('is-swapping'); word.classList.remove('is-swapping');
+        if (visual) visual.classList.remove('is-swapping');
+      };
       if (still()) { apply(); return; }
-      intro.classList.add('is-swapping');
+      swap.classList.add('is-swapping'); word.classList.add('is-swapping');
+      if (visual) visual.classList.add('is-swapping');
       setTimeout(apply, 150);
-    }
-    chips.forEach((chip, i) => {
-      chip.addEventListener('click', () => select(chip));
-      chip.addEventListener('keydown', e => {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-          e.preventDefault();
-          const dir = (e.key === 'ArrowRight') === (document.dir !== 'rtl') ? 1 : -1;
-          const next = chips[(i + dir + chips.length) % chips.length];
-          next.focus(); select(next);
-        }
-      });
     });
-    /* entrance: only when motion is allowed, and only via JS so no-JS pages stay visible */
-    if (!still() && 'IntersectionObserver' in window) {
-      about.classList.add('about-prep');
-      const io = new IntersectionObserver(entries => {
-        if (entries.some(e => e.isIntersecting)) { about.classList.add('about-in'); io.disconnect(); }
-      }, { threshold: 0.15 });
-      io.observe(about);
-    }
+  }
+  /* one authored entrance for the about section */
+  const about = document.querySelector('[data-about]');
+  if (about && !still() && 'IntersectionObserver' in window) {
+    about.classList.add('about-prep');
+    const io = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) { about.classList.add('about-in'); io.disconnect(); }
+    }, { threshold: 0.15 });
+    io.observe(about);
   }
 })();
