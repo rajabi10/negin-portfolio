@@ -51,32 +51,18 @@ export function renderPage({ lang = 'en', project = null, root = './' } = {}) {
   }).join('');
 
   const main = `<main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <canvas class="ink-hero" data-ink-hero aria-hidden="true"></canvas>
+    <section class="hero wrap hero2" aria-labelledby="hero-title">
       <div class="hero-copy"><p class="availability motion-loop"><span aria-hidden="true"></span>${t.available}</p>
-        <figure class="portrait">${image('negin.png', t.photoAlt, 'width="946" height="1024" fetchpriority="high"')}</figure>
-        <h1 id="hero-title">${t.greeting} <span>${t.name}</span></h1>
-        <p class="hero-bio"><span class="hero-intro">${t.intro}</span> ${t.bio}</p>
-        <div class="hero-actions">${socialLinks}<a class="button cv-link liquid" href="${cvUrl}" download="Negin-Rajabi-CV.pdf"><span class="liquid-sheen" aria-hidden="true"></span>${t.resume}${documentIcon}</a></div>
+        <h1 id="hero-title">${t.name}</h1>
+        <p class="about-sentence hero-sentence"><span class="sentence-nowrap">${t.aboutSentencePre}<button type="button" class="role-inline" data-roles="${escapeHtml(JSON.stringify(t.aboutRoles))}" aria-label="${t.rolesLabel}"><span class="role-inline-word">${t.aboutRoles[0].role}</span>${svg('<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/>')}</button></span>${t.aboutSentencePost}<span class="role-hint2" data-role-hint>${t.heroHint}</span></p>
+        <div class="hero-bios" data-hero-bios>${t.aboutRoles.map((r,i)=>`<p class="hero-bio2${i===0?' is-on':''}" data-bio="${r.key}">${r.bio}</p>`).join('')}</div>
+        <div class="hero-actions2"><a class="button cta-primary" href="#work">${t.viewWork}</a><a class="button cv-link2" href="${cvUrl}" download="Negin-Rajabi-CV.pdf">${t.resume}${documentIcon}</a></div>
+        <div class="hero-socials">${socialLinks}</div>
       </div>
-      <a class="scroll-cue motion-loop" href="#work" aria-label="${t.scrollLabel}"><span class="scroll-track" aria-hidden="true"><span></span></span><span>${t.scroll}</span></a>
+      <figure class="hero-visual">${image('negin.png', t.photoAlt, 'width="946" height="1024" fetchpriority="high"')}</figure>
     </section>
     <section class="work-section wrap" id="work" aria-labelledby="work-title"><canvas class="dot-grid" data-dot-grid aria-hidden="true"></canvas><div class="section-heading"><h2 id="work-title">${t.selected}</h2><p>${t.selectedIntro}</p></div><div class="project-list">${cards}</div></section>
-    <section class="experience-section wrap" id="experience" aria-labelledby="experience-title"><h2 id="experience-title">${t.experienceTitle}</h2><div class="jobs">${t.jobs.map(job=>`<details class="job"><summary><span class="job-head"><span class="job-role">${job.role}</span><span class="job-company">${job.company}</span><small class="job-meta">${job.mode}</small></span><span class="job-date">${job.dates}</span><span class="job-expand" aria-hidden="true">${chevron}</span></summary><div class="job-details"><ul>${job.details.map(detail=>`<li>${detail}</li>`).join('')}</ul></div></details>`).join('')}</div></section>
-    <section class="about-section wrap" id="about" aria-labelledby="about-title" data-about>
-      <div class="section-heading"><h2 id="about-title">${t.aboutTitle}</h2></div>
-      <div class="about-ed">
-        <div class="about-main">
-          <p class="about-sentence"><span class="sentence-nowrap">${t.aboutSentencePre}<button type="button" class="role-inline" data-rolekey="design" data-roles="${escapeHtml(JSON.stringify(t.aboutRoles))}" aria-label="${t.rolesLabel}"><span class="role-fx" aria-hidden="true">${t.aboutRoles[0].emoji.map((e,k)=>`<i style="animation-delay:${k*70}ms">${e}</i>`).join('')}</span><span class="role-inline-word">${t.aboutRoles[0].role}</span>${svg('<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/>')}</button></span>${t.aboutSentencePost}</p>
-          <div class="about-swap" data-about-swap>
-            <p class="about-bio2">${t.aboutRoles[0].bio}</p>
-            <p class="about-support">${t.aboutRoles[0].support}</p>
-          </div>
-        </div>
-        <figure class="about-visual" data-about-visual>${gridPattern(20)}${image('negin.png', t.photoAlt, 'width="946" height="1024" loading="lazy"')}</figure>
-      </div>
-      <div class="about-edu2"><h3>${t.educationTitle}</h3><ul>${t.education.map(([degree, university, dates])=>`<li><span class="edu-degree">${degree}</span><span class="edu-uni">${university}</span><span class="edu-dates">${dates}</span></li>`).join('')}</ul></div>
-    </section>
+    <section class="experience-section wrap" id="experience" aria-labelledby="experience-title"><h2 id="experience-title">${t.experienceTitle}</h2><div class="jobs">${t.jobs.map(job=>`<details class="job"><summary><span class="job-head"><span class="job-role">${job.role}</span><span class="job-company">${job.company}</span><small class="job-meta">${job.mode}</small></span><span class="job-date">${job.dates}</span><span class="job-expand" aria-hidden="true">${chevron}</span></summary><div class="job-details"><ul>${job.details.map(detail=>`<li>${detail}</li>`).join('')}</ul></div></details>`).join('')}</div><div class="exp-extras"><div class="about-edu2"><h3>${t.educationTitle}</h3><ul>${t.education.map(([degree, university, dates])=>`<li><span class="edu-degree">${degree}</span><span class="edu-uni">${university}</span><span class="edu-dates">${dates}</span></li>`).join('')}</ul></div><div class="exp-toolkit"><h3>${t.toolkitLabel}</h3><p>${t.toolkitDesign}</p><p>${t.toolkitCode}</p></div></div></section>
   </main>`;
 
   return `<!doctype html>
@@ -84,7 +70,7 @@ export function renderPage({ lang = 'en', project = null, root = './' } = {}) {
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#001b2c">
   <title>${escapeHtml(project ? `${project.name} — ${t.name}` : t.title)}</title><meta name="description" content="${escapeHtml(project ? project[lang].description : t.description)}"><meta property="og:title" content="${escapeHtml(project ? `${project.name} — ${t.name}` : t.title)}"><meta property="og:description" content="${escapeHtml(project ? project[lang].description : t.description)}"><meta property="og:type" content="website"><meta property="og:locale" content="${lang === 'fa' ? 'fa_IR' : 'en_US'}">
   <link rel="canonical" href="https://neginrajabi.com/${lang}/"><link rel="alternate" hreflang="en" href="https://neginrajabi.com/en/"><link rel="alternate" hreflang="fa" href="https://neginrajabi.com/fa/"><meta property="og:image" content="https://neginrajabi.com/assets/negin.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"><link rel="icon" href="${root}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${root}styles.css?v=20261108-11"><script src="${root}theme.js"></script><script src="${root}app.js?v=20261108-11" defer></script><script src="${root}ink.js?v=proto-5" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"><link rel="icon" href="${root}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${root}styles.css?v=20261108-12"><script src="${root}theme.js"></script><script src="${root}app.js?v=20261108-12" defer></script><script src="${root}ink.js?v=proto-6" defer></script>
 </head>
 <body id="top"><a class="skip-link" href="#main">${t.skip}</a><div class="ambient-light" aria-hidden="true"></div>
   ${chrome.header}

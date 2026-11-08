@@ -42,69 +42,6 @@
     return { ctx, w: r.width, h: r.height };
   }
 
-  /* ---------- hero: ink ridges, painted in once ---------- */
-  const hero = document.querySelector('[data-ink-hero]');
-  if (hero) {
-    const SEED = 7, LAYERS = 4;
-    let progress = still() ? 1 : 0, raf = 0, scrollShift = 0;
-    function drawHero() {
-      const s = fit(hero); if (!s) return;
-      const { ctx, w, h } = s, t = theme();
-      ctx.clearRect(0, 0, w, h);
-      const horizon = h * 0.58;
-      /* sun: sinks slightly as the page is scrolled */
-      const sunX = w * 0.72, sunY = horizon - h * 0.18 + scrollShift * h * 0.22;
-      const glow = ctx.createRadialGradient(sunX, sunY, 4, sunX, sunY, h * 0.2);
-      glow.addColorStop(0, 'rgba(253,110,110,.5)'); glow.addColorStop(1, 'rgba(253,110,110,0)');
-      ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = t.coral;
-      ctx.beginPath(); ctx.arc(sunX, sunY, Math.max(10, h * 0.03), 0, Math.PI * 2); ctx.fill();
-      /* ridges, far to near; each paints left-to-right, far first */
-      for (let L = 0; L < LAYERS; L++) {
-        const depth = L / (LAYERS - 1);
-        const phase = Math.min(1, Math.max(0, progress * (LAYERS + 1) - L));
-        if (phase <= 0) continue;
-        const reach = w * phase;
-        const base = horizon + depth * (h - horizon) * 0.55 - (1 - depth) * h * 0.12;
-        const amp = h * (0.10 + 0.13 * depth);
-        const par = scrollShift * depth * h * 0.06;
-        ctx.beginPath(); ctx.moveTo(0, h);
-        for (let x = 0; x <= reach; x += 3) {
-          ctx.lineTo(x, base - ridgeY(x + L * 180, SEED + L, w) * amp + par);
-        }
-        ctx.lineTo(reach, h); ctx.closePath();
-        /* ink thins toward the foot of each ridge */
-        const g = ctx.createLinearGradient(0, base - amp, 0, h);
-        const inkCol = t.light ? mix('#002941', '#b6dfed', depth * 0.45) : mix('#001b2c', '#002941', 0.2 + depth * 0.5);
-        g.addColorStop(0, inkCol);
-        g.addColorStop(1, t.light ? 'rgba(182,223,237,0)' : 'rgba(0,27,44,0)');
-        ctx.fillStyle = g; ctx.globalAlpha = 0.55 + depth * 0.45; ctx.fill(); ctx.globalAlpha = 1;
-      }
-      /* mist drifting between the ridges */
-      const mist = ctx.createLinearGradient(0, horizon - h * 0.08, 0, horizon + h * 0.22);
-      const mc = t.light ? '255,255,255' : '182,223,237';
-      mist.addColorStop(0, `rgba(${mc},0)`); mist.addColorStop(0.5, `rgba(${mc},${t.light ? 0.35 : 0.08})`); mist.addColorStop(1, `rgba(${mc},0)`);
-      ctx.fillStyle = mist; ctx.fillRect(0, horizon - h * 0.08, w, h * 0.3);
-    }
-    function paintIn(ts0) {
-      function step(ts) {
-        progress = Math.min(1, (ts - ts0) / 2400);
-        drawHero();
-        if (progress < 1 && !still()) raf = requestAnimationFrame(step);
-      }
-      raf = requestAnimationFrame(step);
-    }
-    drawHero();
-    if (!still()) requestAnimationFrame(ts => paintIn(ts));
-    addEventListener('scroll', () => {
-      const next = Math.min(1, scrollY / innerHeight);
-      if (Math.abs(next - scrollShift) > 0.004 && progress >= 1) { scrollShift = next; if (!raf || progress >= 1) requestAnimationFrame(drawHero); }
-      scrollShift = next;
-    }, { passive: true });
-    new ResizeObserver(() => drawHero()).observe(hero);
-    new MutationObserver(() => drawHero()).observe(html, { attributes: true, attributeFilter: ['data-theme', 'data-motion'] });
-  }
-
   /* ---------- work section: dot grid answering the pointer ---------- */
   const grid = document.querySelector('[data-dot-grid]');
   if (grid) {
@@ -184,37 +121,27 @@
     new MutationObserver(drawFoot).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
   }
 
-  /* ---------- about: inline role cycling one visible biography ---------- */
+  /* ---------- hero: inline role cycling one visible biography ---------- */
   const roleBtn = document.querySelector('.role-inline');
-  const swap = document.querySelector('[data-about-swap]');
-  if (roleBtn && swap) {
+  const bios = document.querySelector('[data-hero-bios]');
+  if (roleBtn && bios) {
     let roles = [];
     try { roles = JSON.parse(roleBtn.dataset.roles); } catch (e) { roles = []; }
     let idx = 0;
     const word = roleBtn.querySelector('.role-inline-word');
-    const bio = swap.querySelector('.about-bio2');
-    const support = swap.querySelector('.about-support');
-    const visual = document.querySelector('[data-about-visual]');
+    const hint = document.querySelector('[data-role-hint]');
     const live = document.createElement('span');
     live.setAttribute('aria-live', 'polite'); live.className = 'ink-live';
-    swap.after(live);
-    const fx = roleBtn.querySelector('.role-fx');
+    bios.after(live);
     roleBtn.addEventListener('click', () => {
       if (roles.length < 2) return;
+      if (hint) hint.classList.add('is-done');
       idx = (idx + 1) % roles.length;
       const r = roles[idx];
       const apply = () => {
         word.textContent = r.role;
-        roleBtn.dataset.rolekey = r.key;
-        if (fx) {
-          fx.innerHTML = '';
-          (r.emoji || []).forEach((e, k) => {
-            const i = document.createElement('i');
-            i.textContent = e; i.style.animationDelay = (k * 70) + 'ms';
-            fx.append(i);
-          });
-        }
-        live.textContent = r.role;
+        bios.querySelectorAll('.hero-bio2').forEach(b => b.classList.toggle('is-on', b.dataset.bio === r.key));
+        live.textContent = r.role + '. ' + r.bio;
         word.classList.remove('is-swapping');
       };
       if (still()) { apply(); return; }
@@ -222,13 +149,10 @@
       setTimeout(apply, 150);
     });
   }
-  /* one authored entrance for the about section */
-  const about = document.querySelector('[data-about]');
-  if (about && !still() && 'IntersectionObserver' in window) {
-    about.classList.add('about-prep');
-    const io = new IntersectionObserver(entries => {
-      if (entries.some(e => e.isIntersecting)) { about.classList.add('about-in'); io.disconnect(); }
-    }, { threshold: 0.15 });
-    io.observe(about);
+  /* one short hero entrance */
+  const hero2 = document.querySelector('.hero2');
+  if (hero2 && !still()) {
+    hero2.classList.add('hero-prep');
+    requestAnimationFrame(() => requestAnimationFrame(() => hero2.classList.add('hero-in')));
   }
 })();

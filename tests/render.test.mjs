@@ -9,7 +9,8 @@ test('English and Persian render complete, crawlable content with matching proje
   for (const lang of ['en', 'fa']) {
     const html = renderPage({ lang, root: '../' });
     assert.ok(html.includes(`lang="${lang}" dir="${lang === 'fa' ? 'rtl' : 'ltr'}"`));
-    assert.ok(html.includes(copy[lang].intro));
+    assert.ok(html.includes(copy[lang].aboutRoles[0].bio));
+    assert.ok(html.includes('class="role-inline"'));
     for (const project of projects) assert.ok(html.includes(`../${lang}/work/${project.slug}/`));
     assert.ok(!html.includes('undefined'));
     assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
@@ -56,7 +57,7 @@ test('new CV is served locally and current roles replace outdated homepage histo
   assert.ok(html.includes('Flooring Surgeons'));
   assert.ok(html.includes('Ronexer'));
   assert.ok(!html.includes('Nexa Pixel Studio'));
-  assert.ok(html.includes('class="scroll-cue motion-loop"'));
+  assert.ok(html.includes('class="button cta-primary" href="#work"'));
   assert.ok(html.includes('Pause animations'));
   const pdf = readFileSync(new URL('../public/assets/negin-rajabi-cv.pdf', import.meta.url));
   assert.equal(pdf.subarray(0,4).toString(), '%PDF');
