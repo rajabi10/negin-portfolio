@@ -352,3 +352,15 @@ html[lang=en] body{font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-
 /* --- hero role: colorful per-role treatment and emoji pops restored --- */
 .role-fx{display:block}
 .role-inline:hover{color:inherit}
+
+/* --- hero actions: single compact row, outlined CV, plain social icons --- */
+.hero-actions3{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:24px}
+.cv-link3{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:1px solid var(--line);border-radius:999px;color:var(--text);font-weight:600;font-size:15px;transition:border-color .2s,color .2s}
+.cv-link3:hover{border-color:var(--soft);color:var(--soft);text-decoration:none}
+.cv-link3:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.cv-link3 svg{width:20px;height:20px}
+.hero-social3{display:flex;align-items:center;gap:4px}
+.hero-social3 .social-link{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:none;box-shadow:none;border-radius:10px;color:var(--muted);transition:color .2s}
+.hero-social3 .social-link:hover{color:var(--text);background:none;border:0}
+.hero-social3 .social-link:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.hero-social3 .social-link svg{width:20px;height:20px}

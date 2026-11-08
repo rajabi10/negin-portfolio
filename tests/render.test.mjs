@@ -57,7 +57,7 @@ test('new CV is served locally and current roles replace outdated homepage histo
   assert.ok(html.includes('Flooring Surgeons'));
   assert.ok(html.includes('Ronexer'));
   assert.ok(!html.includes('Nexa Pixel Studio'));
-  assert.ok(html.includes('class="button cta-primary" href="#work"'));
+  assert.ok(html.includes('class="cv-link3"'));
   assert.ok(html.includes('Pause animations'));
   const pdf = readFileSync(new URL('../public/assets/negin-rajabi-cv.pdf', import.meta.url));
   assert.equal(pdf.subarray(0,4).toString(), '%PDF');
