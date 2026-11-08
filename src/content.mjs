@@ -41,6 +41,11 @@ export const copy = {
     work: 'Work', about: 'About', experience: 'Experience', contact: 'Contact', resume: 'Download CV', skip: 'Skip to content',
     available: 'Open to New Projects', intro: 'I’m a product designer focused on complex B2B platforms, from operations CRMs to payment orchestration.',
     bio: 'With a front-end development background and end-to-end design ownership, I translate complex business rules into clear workflows, build reusable design systems, and connect product decisions with implementation.', viewWork: 'View selected work',
+    identities: [
+      { role: 'product designer', intro: 'I’m a product designer focused on complex B2B platforms, from operations CRMs to payment orchestration.', bio: 'With a front-end development background and end-to-end design ownership, I translate complex business rules into clear workflows, build reusable design systems, and connect product decisions with implementation.' },
+      { role: 'designer who codes', intro: 'I build what I design — my front-end background means handoffs arrive as working interfaces, not just mockups.', bio: 'I stay close to the code that ships my designs: clear workflows, reusable design systems, and product decisions connected directly to implementation.' },
+      { role: 'one half of NexaPixel', intro: 'With Mahsa Motarjemi I run NexaPixel, a two-person freelance product team.', bio: 'Together we take projects end to end — research, UI and motion — for clients who want a small team that owns the whole picture.' },
+    ],
     scroll: 'Scroll', scrollLabel: 'Scroll to selected work', pauseMotion: 'Pause animations', resumeMotion: 'Resume animations',
     photoAlt: 'Portrait of Negin Rajabi', photoNote: 'Thoughtful design. Practical thinking.', selected: 'Selected work', selectedIntro: 'Different products. One focus: making things work better for people.',
     projectLink: 'Explore project', projectAlt: 'interface design preview',
@@ -66,6 +71,11 @@ export const copy = {
     work: 'نمونه‌کارها', about: 'درباره من', experience: 'تجربه کاری', contact: 'ارتباط', resume: 'دریافت رزومه', skip: 'رفتن به محتوای اصلی',
     available: 'آماده همکاری در پروژه‌های جدید', intro: 'فرایندهای پیچیده را به تجربه‌های دیجیتال ساده و سنجیده تبدیل می‌کنم.',
     bio: 'با پیشینه توسعه فرانت‌اند و مسئولیت طراحی از تعریف دامنه محصول تا کنترل کیفیت پیاده‌سازی، قواعد پیچیده کسب‌وکار را به جریان‌های روشن تبدیل می‌کنم، دیزاین سیستم می‌سازم و تصمیم‌های محصول را به پیاده‌سازی پیوند می‌دهم.', viewWork: 'دیدن نمونه‌کارها',
+    identities: [
+      { role: 'طراح محصول', intro: 'فرایندهای پیچیده را به تجربه‌های دیجیتال ساده و سنجیده تبدیل می‌کنم.', bio: 'با پیشینه توسعه فرانت‌اند و مسئولیت طراحی از تعریف دامنه محصول تا کنترل کیفیت پیاده‌سازی، قواعد پیچیده کسب‌وکار را به جریان‌های روشن تبدیل می‌کنم.' },
+      { role: 'طراحی که کد می‌زند', intro: 'چیزی را که طراحی می‌کنم خودم می‌سازم؛ خروجی من رابط کاربریِ قابل‌اجراست، نه فقط ماکاپ.', bio: 'به کدی که طراحی‌هایم را اجرا می‌کند نزدیک می‌مانم: جریان‌های روشن، دیزاین سیستم‌های قابل‌استفاده مجدد و پیوند مستقیم تصمیم‌های محصول با پیاده‌سازی.' },
+      { role: 'نیمی از نکساپیکسل', intro: 'همراه مهسا مترجمی تیم دونفره نکساپیکسل را اداره می‌کنم.', bio: 'پروژه‌های فریلنس محصول را از پژوهش تا رابط کاربری و موشن، به‌صورت کامل و دونفره پیش می‌بریم.' },
+    ],
     scroll: 'پایین‌تر', scrollLabel: 'رفتن به نمونه‌کارها', pauseMotion: 'توقف انیمیشن‌ها', resumeMotion: 'ادامه انیمیشن‌ها',
     photoAlt: 'تصویر نگین رجبی', photoNote: 'طراحی سنجیده. نگاه کاربردی.', selected: 'منتخب کارها', selectedIntro: 'محصولات متفاوت، با یک هدف: تجربه‌ای بهتر برای آدم‌ها.',
     projectLink: 'درباره پروژه', projectAlt: 'پیش‌نمایش طراحی رابط',
