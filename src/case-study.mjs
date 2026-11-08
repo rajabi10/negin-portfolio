@@ -12,11 +12,28 @@ function source(slug) {
   }
   return cache.get(slug);
 }
+// A study can replace one language with a page designed natively in that language.
+// The other language keeps the migrated original and its translation.
+const nativePages = { porsanto: { en: 'porsanto-en' } };
+const nativeCache = new Map();
+function nativePage(slug, lang) {
+  const name = nativePages[slug]?.[lang];
+  if (!name) return null;
+  if (!nativeCache.has(name)) {
+    const read = suffix => readFileSync(new URL(`./case-studies/${name}.${suffix}`, import.meta.url), 'utf8');
+    nativeCache.set(name, { markup: read('body.html'), css: read('css') });
+  }
+  return nativeCache.get(name);
+}
+export const hasNativePage = (slug, lang) => Boolean(nativePages[slug]?.[lang]);
+
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 
 export const studySourceLanguage = slug => sourceLanguages[slug];
 
 export function renderCaseStudy({ project, lang, root, chrome }) {
+  const native = nativePage(project.slug, lang);
+  if (native) return renderNativeStudy({ project, lang, root, chrome, native });
   const { markup, css, texts, translations } = source(project.slug);
   const originalLanguage = sourceLanguages[project.slug];
   const translated = lang !== originalLanguage;
@@ -35,4 +52,10 @@ export function renderCaseStudy({ project, lang, root, chrome }) {
   const replacePaths = text => text.replaceAll('__ROOT__', root).replaceAll('__LANG__', lang);
   const other = lang === 'en' ? 'fa' : 'en';
   return `<!doctype html><html lang="${lang}" dir="${lang === 'fa' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#001b2c"><meta name="color-scheme" content="dark light"><title>${escape(project.name)} — Negin Rajabi</title><meta name="description" content="${escape(project[lang].description)}"><link rel="icon" href="${root}favicon.svg"><link rel="stylesheet" href="${root}fonts.css"><script src="${root}theme.js"></script><style>${replacePaths(css).replaceAll('#1a2230','var(--surface)').replaceAll('#0f151f','var(--bg)')}</style><link rel="stylesheet" href="${root}styles.css?v=20261107-notes3"><link rel="stylesheet" href="${root}case-study.css?v=20261107-notes3"><script src="${root}app.js?v=20261107-notes3" defer></script><script src="${root}case-study.js?v=20261107-notes3" defer></script><link rel="canonical" href="https://neginrajabi.com/${lang}/work/${project.slug}/"><link rel="alternate" hreflang="en" href="https://neginrajabi.com/en/work/${project.slug}/"><link rel="alternate" hreflang="fa" href="https://neginrajabi.com/fa/work/${project.slug}/"><meta property="og:image" content="https://neginrajabi.com/assets/${project.image}"></head><body id="top" class="study-page study-${project.slug} ${translated ? `translated-to-${lang}` : 'original-study'}"><a class="skip-link" href="#main">${lang === 'fa' ? 'رفتن به محتوای اصلی' : 'Skip to content'}</a>${chrome.header}<nav class="study-breadcrumb wrap" aria-label="${lang === 'fa' ? 'مسیر صفحه' : 'Breadcrumb'}"><a href="${root}${lang}/">${lang === 'fa' ? 'خانه' : 'Home'}</a><span aria-hidden="true">/</span><a href="${root}${lang}/#work">${lang === 'fa' ? 'نمونه‌کارها' : 'Work'}</a><span aria-hidden="true">/</span><span aria-current="page">${escape(project.name)}</span></nav><main class="study-original" id="main">${replacePaths(studyBody).replaceAll('__STORY_LABEL__',lang === 'fa' ? 'داستان؛ برای دیدن ادامه به چپ بروید' : 'Storyboard; scroll to reveal the next scene').replaceAll('__PREV_LABEL__',lang === 'fa' ? 'صحنه قبل' : 'Previous scene').replaceAll('__NEXT_LABEL__',lang === 'fa' ? 'صحنه بعد' : 'Next scene')}</main>${chrome.footer}</body></html>`;
+}
+
+function renderNativeStudy({ project, lang, root, chrome, native }) {
+  const replacePaths = text => text.replaceAll('__ROOT__', root).replaceAll('__LANG__', lang);
+  const fa = lang === 'fa';
+  return `<!doctype html><html lang="${lang}" dir="${fa ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#001b2c"><meta name="color-scheme" content="dark light"><title>${escape(project.name)} — Negin Rajabi</title><meta name="description" content="${escape(project[lang].description)}"><link rel="icon" href="${root}favicon.svg"><link rel="stylesheet" href="${root}fonts.css"><script src="${root}theme.js"></script><style>${replacePaths(native.css)}</style><link rel="stylesheet" href="${root}styles.css?v=20261107-notes3"><link rel="stylesheet" href="${root}case-study.css?v=20261107-notes3"><script src="${root}app.js?v=20261107-notes3" defer></script><link rel="canonical" href="https://neginrajabi.com/${lang}/work/${project.slug}/"><link rel="alternate" hreflang="en" href="https://neginrajabi.com/en/work/${project.slug}/"><link rel="alternate" hreflang="fa" href="https://neginrajabi.com/fa/work/${project.slug}/"><meta property="og:image" content="https://neginrajabi.com/assets/${project.image}"></head><body id="top" class="study-page native-study study-${project.slug}-native"><a class="skip-link" href="#main">${fa ? 'رفتن به محتوای اصلی' : 'Skip to content'}</a>${chrome.header}<nav class="study-breadcrumb wrap" aria-label="${fa ? 'مسیر صفحه' : 'Breadcrumb'}"><a href="${root}${lang}/">${fa ? 'خانه' : 'Home'}</a><span aria-hidden="true">/</span><a href="${root}${lang}/#work">${fa ? 'نمونه‌کارها' : 'Work'}</a><span aria-hidden="true">/</span><span aria-current="page">${escape(project.name)}</span></nav><main class="study-original" id="main">${replacePaths(native.markup)}</main>${chrome.footer}</body></html>`;
 }

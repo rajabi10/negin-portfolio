@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { renderPage, escapeHtml } from '../src/render.mjs';
 import { projects, copy } from '../src/content.mjs';
 import { readFileSync } from 'node:fs';
-import { studySourceLanguage } from '../src/case-study.mjs';
+import { studySourceLanguage, hasNativePage } from '../src/case-study.mjs';
 
 test('English and Persian render complete, crawlable content with matching project routes', () => {
   for (const lang of ['en', 'fa']) {
@@ -18,6 +18,7 @@ test('English and Persian render complete, crawlable content with matching proje
 test('all local studies preserve their complete original text and native language navigation', () => {
   for (const lang of ['en', 'fa']) {
     for (const project of projects) {
+      if (hasNativePage(project.slug, lang)) continue;
       const html = renderPage({ lang, project, root: '../../../' });
       const other = lang === 'en' ? 'fa' : 'en';
       assert.ok(html.includes(`../../../${other}/work/${project.slug}/`));
@@ -77,7 +78,7 @@ test('study pages share the homepage header and footer, with local breadcrumbs a
     assert.ok(!html.includes('neginrajabi.framer.website/blog'));
     if(lang==='en') assert.ok(!/Tir 1403|Mehr 1403|Azar 1403|Khordad 1403/.test(html));
   }
-  const story=renderPage({project:projects.find(p=>p.slug==='porsanto'),root:'../../../'});
+  const story=renderPage({lang:'fa',project:projects.find(p=>p.slug==='porsanto'),root:'../../../'});
   assert.ok(story.includes('data-story-scroll'));
   assert.equal((story.match(/class="research-quote"/g)||[]).length,3);
 });
@@ -85,15 +86,14 @@ test('study pages share the homepage header and footer, with local breadcrumbs a
 test('review corrections keep motion out of the header and summarize allocation without losing approval rules', () => {
   for (const lang of ['en','fa']) {
     const p=renderPage({lang,project:projects.find(p=>p.slug==='porsanto'),root:'../../../'});
-    const header=p.match(/<header[\s\S]*?<\/header>/)[0];
+    const header=p.match(/<header class="site-header"[\s\S]*?<\/header>/)[0];
     assert.ok(!header.includes('motion-toggle'));
-    assert.ok(p.includes('class="allocation-copy"'));
     assert.ok(!/__ALLOCATION_|__MATRIX_|__STUDY_CLOSING__|__GOLD_TEAM__/.test(p));
+    if(lang==='fa') assert.ok(p.includes('class="allocation-copy"'));
     if(lang==='en') {
-      assert.ok(p.includes('Thanks for watching'));
       assert.ok(p.includes('one-time code'));
       assert.ok(p.includes('non-withdrawable'));
-      assert.ok(p.includes('weights (1–10)'));
+      assert.ok(p.includes('weight from 1 to 10'));
     }
     const h=renderPage({lang,project:projects.find(p=>p.slug==='hesabdari'),root:'../../../'});
     assert.ok(!h.includes('Thank you for your time'));
@@ -119,4 +119,19 @@ test('Bimeh Bazar study is local, bilingual and keeps its team credits', () => {
   const home = renderPage({ lang: 'en', root: '../' });
   assert.ok(home.includes('../en/work/bimehbazar/'));
   assert.ok(home.includes('bimehbazar-screen.png'));
+});
+
+test('English Porsanto is the native responsive study while Persian keeps the original', () => {
+  const project = projects.find(p => p.slug === 'porsanto');
+  const en = renderPage({ lang: 'en', project, root: '../../../' });
+  assert.ok(en.includes('class="pe-study"'));
+  assert.ok(en.includes('Streamlining Commission Management'));
+  assert.ok(en.includes('../../../assets/cases/porsanto-en/screen-allocation.png') || en.includes('../../../assets/cases/porsanto-en/screen-allocation.webp'));
+  assert.ok(en.includes('../../../fa/work/porsanto/'));
+  assert.equal((en.match(/<h1[ >]/g) || []).length, 1);
+  assert.ok(!en.includes('__ROOT__') && !en.includes('framer-'));
+  for (const text of ['Mahsa Motarjemi', 'How Might We Improve Commission Management?', 'Key Feedback', 'Moving Forward with What We’ve Learned']) assert.ok(en.includes(text), text);
+  const fa = renderPage({ lang: 'fa', project, root: '../../../' });
+  assert.ok(!fa.includes('pe-study'));
+  assert.ok(fa.includes('../../../assets/cases/'));
 });

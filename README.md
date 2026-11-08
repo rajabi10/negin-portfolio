@@ -30,6 +30,8 @@ Implemented: original green availability pulse, animated scroll cue, Lato typogr
 
 The four Framer case studies preserve the original responsive compositions and original-language text. Counterpart translations use the same structure; original artwork and embedded diagram labels remain unchanged. All study images and fonts are local, and Framer runtime/tracking scripts are removed. The small navigation bar adds local portfolio, CV, and language links. Tests check every source or translated text node, including sections near the end of each study.
 
+The English Porsanto page (`src/case-studies/porsanto-en.*`) is a native, responsive rebuild of the English Figma design (Admin v2.0.0, node 959:11204); the Persian Porsanto page keeps the migrated Framer original. `src/case-study.mjs` lists such per-language native pages in `nativePages`. Its artwork, exported from Figma with the dark frame background removed, is in `public/assets/cases/porsanto-en/`.
+
 The Bimeh Bazar study (`src/case-studies/bimehbazar.*`) was rebuilt natively from the team's Anima/Figma export: a responsive page with English source text and a Persian translation. Its artwork was trimmed, placed on a light background and converted to WebP in `public/assets/cases/bimehbazar/`; text inside the original artwork stays in English.
 
 Career history, skills, education, contact email, and the downloadable PDF use Negin’s new supplied CV. Translations are drafts for Negin’s review. Nikigram and Talacity remain upcoming. The blog has not been migrated.
