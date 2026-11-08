@@ -1,4 +1,4 @@
-import { mkdir, cp, writeFile, rm } from 'node:fs/promises';
+import { mkdir, cp, writeFile, rm, readdir, chmod } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { renderPage } from '../src/render.mjs';
 import { projects } from '../src/content.mjs';
@@ -22,4 +22,14 @@ for (const project of projects) {
   await mkdir(directory, { recursive: true });
   await writeFile(`${directory}/index.html`, renderPage({ lang: project.slug === 'coursera' ? 'en' : 'fa', project, root: '../../' }));
 }
+// Archives preserve local file modes; public assets must be readable by the web server.
+async function setPublicPermissions(directory) {
+  await chmod(directory, 0o755);
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = `${directory}/${entry.name}`;
+    if (entry.isDirectory()) await setPublicPermissions(path);
+    else if (entry.isFile()) await chmod(path, 0o644);
+  }
+}
+await setPublicPermissions(output);
 console.log(`Built ${1 + 2 * (1 + projects.length) + projects.length} static pages in dist/`);
