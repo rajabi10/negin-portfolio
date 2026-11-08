@@ -57,7 +57,7 @@ export const copy = {
       { company: 'Freelance', dates: 'Jun 2020 — Feb 2022', role: 'Front-end Developer', mode: 'Various clients', details: ['Redesigned flows for test preparation and learning tools; conducted daily design QA and usability checks to identify interface inconsistencies.'] }
     ],
     contactTitle: 'Have something in mind?', contactText: 'Let’s talk about your product, your team, or your next idea.', email: 'Say hello', backTop: 'Back to top', rights: 'Negin Rajabi',
-    switchLabel: 'مشاهده نسخه فارسی', switchText: 'فارسی', theme: 'Switch color theme', back: 'All selected work', overview: 'Project overview',
+    switchLabel: 'مشاهده نسخه فارسی', switchText: 'FA', theme: 'Switch color theme', back: 'All selected work', overview: 'Project overview',
     sourceLink: 'Read the original case study', sourceNote: 'The full case study currently lives on my Framer portfolio. Its complete content is being migrated.', next: 'Next project',
   },
   fa: {
@@ -82,7 +82,7 @@ export const copy = {
       { company: 'فریلنسر', dates: 'ژوئن ۲۰۲۰ — فوریه ۲۰۲۲', role: 'توسعه‌دهنده فرانت‌اند', mode: 'مشتریان مختلف', details: ['بازطراحی جریان‌های ابزارهای یادگیری و آمادگی آزمون، همراه با کنترل کیفیت روزانه طراحی و بررسی کاربردپذیری برای شناسایی ناهماهنگی‌های رابط.'] }
     ],
     contactTitle: 'ایده‌ای در ذهن دارید؟', contactText: 'درباره محصول، تیم یا ایده بعدی شما گفت‌وگو کنیم.', email: 'شروع گفت‌وگو', backTop: 'بازگشت به بالا', rights: 'نگین رجبی',
-    switchLabel: 'View English version', switchText: 'English', theme: 'تغییر رنگ صفحه', back: 'همه نمونه‌کارها', overview: 'درباره پروژه',
+    switchLabel: 'View English version', switchText: 'EN', theme: 'تغییر رنگ صفحه', back: 'همه نمونه‌کارها', overview: 'درباره پروژه',
     sourceLink: 'خواندن مطالعه موردی اصلی', sourceNote: 'مطالعه موردی کامل فعلاً در پورتفولیوی فرامر من قرار دارد. محتوای کامل آن در حال انتقال است.', next: 'پروژه بعدی',
   }
 };
