@@ -269,3 +269,21 @@ html[lang=en] body{font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-
 .role-inline{border-bottom:0;padding:0 3px;background-image:linear-gradient(rgba(253,110,110,.5),rgba(253,110,110,.5));background-repeat:no-repeat;background-position:0 78%;background-size:100% .3em;transition:color .2s,background-size .2s}
 .role-inline:hover{color:var(--text);background-size:100% .45em}
 [data-theme=light] .role-inline{background-image:linear-gradient(rgba(253,110,110,.55),rgba(253,110,110,.55))}
+
+/* --- role word: per-role color + emoji pop, static description --- */
+.about-swap{min-height:0}
+.role-inline{position:relative}
+.role-inline[data-rolekey=design]{color:var(--coral);background-image:linear-gradient(rgba(253,110,110,.3),rgba(253,110,110,.3))}
+.role-inline[data-rolekey=code]{color:var(--soft);background-image:linear-gradient(rgba(182,223,237,.28),rgba(182,223,237,.28))}
+.role-inline[data-rolekey=beyond]{color:#aafc81;background-image:linear-gradient(rgba(170,252,129,.26),rgba(170,252,129,.26))}
+[data-theme=light] .role-inline[data-rolekey=design],[data-theme=light] .role-inline[data-rolekey=code],[data-theme=light] .role-inline[data-rolekey=beyond]{color:var(--text)}
+[data-theme=light] .role-inline[data-rolekey=code]{background-image:linear-gradient(rgba(0,41,65,.22),rgba(0,41,65,.22))}
+[data-theme=light] .role-inline[data-rolekey=beyond]{background-image:linear-gradient(rgba(40,101,28,.3),rgba(40,101,28,.3))}
+.role-inline:hover{color:inherit}
+.role-fx{position:absolute;inset:0;pointer-events:none}
+.role-fx i{position:absolute;font-style:normal;font-size:15px;animation:rolepop .45s var(--ease) both}
+.role-fx i:nth-child(1){top:-16px;inset-inline-start:-10px}
+.role-fx i:nth-child(2){top:-20px;inset-inline-end:-6px}
+.role-fx i:nth-child(3){bottom:-14px;inset-inline-end:-20px}
+@keyframes rolepop{0%{opacity:0;transform:scale(.3) rotate(-12deg)}70%{transform:scale(1.15) rotate(4deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@media(prefers-reduced-motion:reduce){.role-fx i{animation:none;opacity:1}}

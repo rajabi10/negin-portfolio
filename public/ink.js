@@ -198,21 +198,27 @@
     const live = document.createElement('span');
     live.setAttribute('aria-live', 'polite'); live.className = 'ink-live';
     swap.after(live);
+    const fx = roleBtn.querySelector('.role-fx');
     roleBtn.addEventListener('click', () => {
       if (roles.length < 2) return;
       idx = (idx + 1) % roles.length;
       const r = roles[idx];
       const apply = () => {
         word.textContent = r.role;
-        bio.textContent = r.bio;
-        support.textContent = r.support;
-        live.textContent = r.role + '. ' + r.bio;
-        swap.classList.remove('is-swapping'); word.classList.remove('is-swapping');
-        if (visual) visual.classList.remove('is-swapping');
+        roleBtn.dataset.rolekey = r.key;
+        if (fx) {
+          fx.innerHTML = '';
+          (r.emoji || []).forEach((e, k) => {
+            const i = document.createElement('i');
+            i.textContent = e; i.style.animationDelay = (k * 70) + 'ms';
+            fx.append(i);
+          });
+        }
+        live.textContent = r.role;
+        word.classList.remove('is-swapping');
       };
       if (still()) { apply(); return; }
-      swap.classList.add('is-swapping'); word.classList.add('is-swapping');
-      if (visual) visual.classList.add('is-swapping');
+      word.classList.add('is-swapping');
       setTimeout(apply, 150);
     });
   }
