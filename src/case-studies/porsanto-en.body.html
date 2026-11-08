@@ -1,6 +1,5 @@
 <article class="pe-study">
 <div class="pe-hero">
-  <p class="pe-eyebrow">UI/UX case study · Commission management</p>
   <h1>Streamlining Commission Management: Transparent, Trackable Payments for Marketing Companies</h1>
 </div>
 <section class="pe-intro" aria-labelledby="pe-challenge">
@@ -19,10 +18,48 @@
   <div class="pe-brand"><img src="__ROOT__assets/cases/porsanto-en/wordmark.webp" alt="Porsanto" width="550" height="346" loading="lazy" decoding="async"></div>
 </section>
 <section class="pe-section" aria-labelledby="pe-story">
-  <div class="pe-head"><p class="pe-eyebrow">Storyboard</p><h2 id="pe-story">A New Day, the Same Old Problems</h2></div>
-  <p class="pe-swipe" aria-hidden="true">Swipe to follow the story →</p>
-  <ol class="pe-story" tabindex="0" aria-label="Storyboard in four scenes; scroll sideways on small screens"><li class="pe-scene pe-scene-1"><div class="pe-scene-art"><img src="__ROOT__assets/cases/porsanto-en/story-1.webp" alt="A beneficiary calling about a late commission" width="446" height="671" loading="lazy" decoding="async"></div><p class="pe-bubble"><strong>Hello, Mr. Mohammadi.</strong> My <strong>commission</strong> was due yesterday under our agreement. I called today, but they said it <strong>hasn’t been paid</strong> and asked me to follow up with you.<span class="pe-trail" aria-hidden="true"></span></p></li><li class="pe-scene pe-scene-2"><div class="pe-scene-art"><img src="__ROOT__assets/cases/porsanto-en/story-2.webp" alt="The marketing manager frowning at an Excel sheet on his laptop" width="734" height="828" loading="lazy" decoding="async"></div><p class="pe-bubble">How could their commission be unpaid? I remember <strong>paying the marketer the full amount owed to the beneficiaries</strong>. The <strong>record must be in Excel</strong>!<span class="pe-trail" aria-hidden="true"></span></p></li><li class="pe-scene pe-scene-3"><div class="pe-scene-art"><img src="__ROOT__assets/cases/porsanto-en/story-3.webp" alt="The marketing manager looking worried at his laptop" width="723" height="814" loading="lazy" decoding="async"></div><p class="pe-bubble">Oh no! The <strong>money I gave the marketer still hasn’t reached the beneficiary</strong>! I have to check such <strong>important data</strong> here — <strong>everything is a mess</strong>.<span class="pe-trail" aria-hidden="true"></span></p></li><li class="pe-scene pe-scene-4"><div class="pe-scene-art"><img src="__ROOT__assets/cases/porsanto-en/story-4.webp" alt="The marketing manager thinking about what to do next" width="722" height="814" loading="lazy" decoding="async"></div><p class="pe-bubble">I need to <strong>ask the marketer</strong> why the beneficiary hasn’t been paid, then <strong>check with finance</strong> to get it transferred right away. <strong>I wish a system could track all these steps.</strong><span class="pe-trail" aria-hidden="true"></span></p></li></ol>
+  <div class="pe-storytrack" data-story-track>
+    <div class="pe-storysticky">
+      <div class="pe-head"><p class="pe-eyebrow">Storyboard</p><h2 id="pe-story">A New Day, the Same Old Problems</h2></div>
+      <ol class="pe-story" aria-label="Storyboard in four scenes"><li class="pe-scene pe-scene-1"><div class="pe-scene-art"><img src="__ROOT__assets/cases/porsanto-en/story-1.webp" alt="A beneficiary calling about a late commission" width="446" height="671" loading="lazy" decoding="async"></div><p class="pe-bubble"><strong>Hello, Mr. Mohammadi.</strong> My <strong>commission</strong> was due yesterday under our agreement. I called today, but they said it <strong>hasn’t been paid</strong> and asked me to follow up with you.<span class="pe-trail" aria-hidden="true"></span></p></li><li class="pe-scene pe-scene-2"><div class="pe-scene-art"><img src="__ROOT__assets/cases/porsanto-en/story-2.webp" alt="The marketing manager frowning at an Excel sheet on his laptop" width="734" height="828" loading="lazy" decoding="async"></div><p class="pe-bubble">How could their commission be unpaid? I remember <strong>paying the marketer the full amount owed to the beneficiaries</strong>. The <strong>record must be in Excel</strong>!<span class="pe-trail" aria-hidden="true"></span></p></li><li class="pe-scene pe-scene-3"><div class="pe-scene-art"><img src="__ROOT__assets/cases/porsanto-en/story-3.webp" alt="The marketing manager looking worried at his laptop" width="723" height="814" loading="lazy" decoding="async"></div><p class="pe-bubble">Oh no! The <strong>money I gave the marketer still hasn’t reached the beneficiary</strong>! I have to check such <strong>important data</strong> here — <strong>everything is a mess</strong>.<span class="pe-trail" aria-hidden="true"></span></p></li><li class="pe-scene pe-scene-4"><div class="pe-scene-art"><img src="__ROOT__assets/cases/porsanto-en/story-4.webp" alt="The marketing manager thinking about what to do next" width="722" height="814" loading="lazy" decoding="async"></div><p class="pe-bubble">I need to <strong>ask the marketer</strong> why the beneficiary hasn’t been paid, then <strong>check with finance</strong> to get it transferred right away. <strong>I wish a system could track all these steps.</strong><span class="pe-trail" aria-hidden="true"></span></p></li></ol>
+    </div>
+  </div>
 </section>
+<script>
+(function () {
+  var track = document.querySelector('[data-story-track]');
+  if (!track) return;
+  var sticky = track.firstElementChild;
+  var rail = track.querySelector('.pe-story');
+  var mq = matchMedia('(max-width:760px)');
+  var rm = matchMedia('(prefers-reduced-motion: reduce)');
+  var extra = 0, active = false, raf = 0;
+  function apply() {
+    if (!active) return;
+    var range = track.offsetHeight - sticky.offsetHeight;
+    if (range < 1) return;
+    var p = Math.min(1, Math.max(0, -track.getBoundingClientRect().top / range));
+    rail.scrollLeft = p * extra;
+  }
+  function onScroll() { if (active && !raf) raf = requestAnimationFrame(function () { raf = 0; apply(); }); }
+  function measure() {
+    track.classList.remove('pe-pinned'); track.style.height = '';
+    active = false;
+    if (!mq.matches || rm.matches) { return; }
+    rail.scrollLeft = 0;
+    extra = rail.scrollWidth - rail.clientWidth;
+    if (extra < 40) return;
+    track.classList.add('pe-pinned');
+    track.style.height = (sticky.offsetHeight + extra) + 'px';
+    active = true; apply();
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', measure);
+  if (mq.addEventListener) { mq.addEventListener('change', measure); rm.addEventListener('change', measure); }
+  addEventListener('load', measure);
+  measure();
+})();
+</script>
 <section class="pe-section" aria-labelledby="pe-research">
   <div class="pe-split">
     <div>

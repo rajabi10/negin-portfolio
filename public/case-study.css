@@ -114,3 +114,5 @@
 @media(min-width:810px) and (max-width:1000px){.translated-to-en .study-original .framer-1gkrxm8{grid-template-columns:1fr!important}.translated-to-en .study-original .framer-go6xc9{justify-self:center;width:506px!important}}
 [data-theme=light] .study-original .ink-navy .svgContainer{filter:none}
 .study-goldtravel .study-original .framer-2hak3d .framer-text{--framer-text-color:#e2e8f0!important;color:#e2e8f0!important}
+
+@media(max-width:760px){.study-breadcrumb{display:none}}

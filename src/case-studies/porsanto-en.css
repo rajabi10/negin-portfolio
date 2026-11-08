@@ -1,6 +1,6 @@
 .pe-study{width:min(100% - 48px,1120px);margin:24px auto 0;display:grid;gap:clamp(72px,10vw,128px);color:var(--text)}
 .pe-study h1,.pe-study h2,.pe-study h3{margin:0;color:var(--text);font-weight:700;letter-spacing:-.01em;text-wrap:balance}
-.pe-study h1{font-size:clamp(32px,5vw,56px);line-height:1.1;max-width:22ch}
+.pe-study h1{font-size:clamp(32px,5vw,56px);line-height:1.12;text-wrap:pretty}
 .pe-study h2{font-size:clamp(26px,3.4vw,38px);line-height:1.2}
 .pe-study h3{font-size:clamp(19px,2vw,22px);line-height:1.35}
 .pe-study p,.pe-study li,.pe-study dd{margin:0;font-size:clamp(16px,1.5vw,18px);line-height:1.7;color:var(--muted);text-wrap:pretty}
@@ -43,7 +43,9 @@
 .pe-scene:nth-child(even) .pe-bubble::before{left:auto;right:18%}
 .pe-scene:nth-child(even) .pe-bubble::after{left:auto;right:12%}
 .pe-scene:nth-child(even) .pe-trail{left:auto;right:7%}
-.pe-swipe{display:none;font-size:14px!important;color:var(--muted)!important}
+.pe-swipe{display:none!important}
+.pe-storytrack{min-width:0}
+.pe-storysticky{display:grid;gap:28px}
 .pe-quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .pe-quote{margin:0;padding:28px 24px;border-radius:24px 24px 24px 6px;background:var(--surface);border:1px solid var(--line)}
 .pe-quote p{font-size:16px!important}
@@ -103,7 +105,8 @@
   .pe-brand{order:-1}
 }
 @media(max-width:760px){
-  .pe-swipe{display:block;margin-top:-12px}
+  .pe-pinned .pe-storysticky{position:sticky;top:16px}
+  .pe-pinned .pe-story{overflow-x:hidden;scroll-snap-type:none}
   .pe-story{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:8px 2px 20px;margin-inline:-2px;scrollbar-color:var(--coral) transparent}
   .pe-scene,.pe-scene:nth-child(n){flex:0 0 min(86%,360px);margin:0;justify-self:auto;scroll-snap-align:start;grid-template-columns:120px minmax(0,1fr);grid-template-areas:"bubble bubble" "art .";align-items:start;gap:0;padding:20px 18px 18px;border-radius:24px;background:var(--surface);border:1px solid var(--line)}
   .pe-scene .pe-bubble{grid-area:bubble;margin-bottom:34px;padding:32px 36px;font-size:14px!important;line-height:1.55!important;border-radius:48% 52% 46% 54%/54% 50% 50% 46%}

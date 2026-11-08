@@ -135,3 +135,25 @@ test('English Porsanto is the native responsive study while Persian keeps the or
   assert.ok(!fa.includes('pe-study'));
   assert.ok(fa.includes('../../../assets/cases/'));
 });
+
+test('English Hesab.Link is the native responsive study while Persian keeps the original', () => {
+  const project = projects.find(p => p.slug === 'hesabdari');
+  const en = renderPage({ lang: 'en', project, root: '../../../' });
+  assert.ok(en.includes('class="he-study"'));
+  assert.ok(en.includes('Redesigning the user experience to reduce churn in accounting software'));
+  assert.equal((en.match(/<h1[ >]/g) || []).length, 1);
+  assert.ok(!en.includes('__ROOT__') && !en.includes('framer-'));
+  for (const text of ['Mahsa Motarjami', 'How might we', 'Thanks', 'For Your Time', 'assets/cases/hesabdari-en/hero-phone.webp']) assert.ok(en.includes(text), text);
+  const fa = renderPage({ lang: 'fa', project, root: '../../../' });
+  assert.ok(!fa.includes('he-study'));
+});
+
+test('case study heroes carry no eyebrow label and the breadcrumb hides on small screens', () => {
+  const en = renderPage({ lang: 'en', project: projects.find(p => p.slug === 'porsanto'), root: '../../../' });
+  assert.ok(!en.includes('UI/UX case study · Commission management'));
+  assert.ok(en.includes('data-story-track'));
+  const bb = renderPage({ lang: 'en', project: projects.find(p => p.slug === 'bimehbazar'), root: '../../../' });
+  assert.ok(!/bb-hero">\s*<p class="bb-eyebrow"/.test(bb));
+  const css = readFileSync(new URL('../public/case-study.css', import.meta.url), 'utf8');
+  assert.ok(css.includes('.study-breadcrumb{display:none}'));
+});
