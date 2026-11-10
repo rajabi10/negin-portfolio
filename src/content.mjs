@@ -5,7 +5,7 @@ export const projects = [
     slug: 'bimehbazar', name: 'Bimeh Bazar', image: 'bimehbazar-screen.png', tone: 'sand',
     source: 'https://dev.animaapp.com/chat/ut3xZu28',
     en: { category: 'Insurtech · E-commerce', title: 'Rethinking insurance offer cards.', description: 'An eight-hour team challenge using interview findings to reorganize insurance offer cards. Concept proposal; not implemented or usability-tested.', focus: 'Interviews · Research synthesis · UI design', context: 'I contributed interviews, ideas, screen design, and competitor review to a five-person team redesign of Bimeh Bazar’s Offer page.' },
-    fa: { category: 'بیمه آنلاین · تجارت الکترونیک', title: 'پیشنهادهای روشن‌تر، خریدی مطمئن‌تر.', description: 'بازطراحی صفحه پیشنهادهای بیمه‌بازار برای کاهش ریزش کاربران و شفاف‌تر کردن خرید نقدی و قسطی.', focus: 'پژوهش تجربه کاربر · طراحی رابط', context: 'چالش طراحی تیمی برای بیمه‌بازار: پژوهش و بازطراحی صفحه پیشنهادها در مسیر خرید بیمه شخص ثالث، جایی که نرخ تبدیل پایین بود و بسیاری از کاربران خرید را رها می‌کردند.' }
+    fa: { category: 'بیمه آنلاین · تجارت الکترونیک', title: 'بازنگری کارت‌های پیشنهاد بیمه.', description: 'چالش تیمی هشت‌ساعته برای بازطراحی کارت‌ها بر اساس مصاحبه با کاربران. طرح پیشنهادی؛ اجرا یا تست کاربردپذیری نشده.', focus: 'مصاحبه · جمع‌بندی پژوهش · طراحی رابط', context: 'در تیمی پنج‌نفره، در مصاحبه، ایده‌پردازی، طراحی صفحه‌ها و بررسی رقبا برای بازطراحی صفحه پیشنهادهای بیمه‌بازار مشارکت کردم.' }
   },
   {
     slug: 'coursera', name: 'Coursera', image: 'coursera-screen.png', tone: 'blue',
@@ -17,7 +17,7 @@ export const projects = [
     slug: 'porsanto', name: 'Porsanto', image: 'porsanto-screen.png', tone: 'violet',
     source: 'https://neginrajabi.framer.website/work/porsanto',
     en: { category: 'B2B · Financial workflows', title: 'From assigned credit to commission release.', description: 'Designing separate allocation, approval, and release workflows for Ofogh Darou. Design stage; not launched due to insufficient funding.', focus: 'Research · Product design · Financial workflows', context: 'I led research, stakeholder discussions, and product design for Porsanto, focusing on the distinction between assigned commission credit and funds available for release.' },
-    fa: { category: 'کسب‌وکار · فرایندهای مالی', title: 'شفافیت در هر پرداخت.', description: 'پلتفرمی برای مدیریت شفاف و آسان پرداخت‌های بازاریابان، با کنترل بیشتر برای سرپرستان بازاریابی.', focus: 'طراحی محصول · طراحی داشبورد', context: 'پلتفرمی با رویکرد کاربرمحور برای مدیریت پرداخت به بازاریابان توسط سرپرستان بازاریابی. هدف طراحی، ایجاد فرایندی شفاف، قابل‌کنترل و ساده برای پرداخت‌هاست.' }
+    fa: { category: 'کسب‌وکار · فرایندهای مالی', title: 'از تخصیص اعتبار تا پرداخت کمیسیون.', description: 'طراحی فرایندهای جداگانه تخصیص، تأیید و آزادسازی برای افق دارو. در مرحله طراحی؛ به‌دلیل کمبود بودجه عرضه نشد.', focus: 'پژوهش · طراحی محصول · فرایندهای مالی', context: 'پژوهش، گفت‌وگو با ذی‌نفعان و طراحی محصول پورسانتو را با تمرکز بر تفاوت اعتبار کمیسیون و وجه قابل‌پرداخت هدایت کردم.' }
   },
   {
     slug: 'hesabdari', name: 'Hesab.Link', image: 'hesab-screen.png', tone: 'mint',

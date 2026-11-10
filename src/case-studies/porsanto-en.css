@@ -97,3 +97,7 @@
 .pe-project-logo{display:block;width:120px;height:auto;border-radius:8px;background:#fff}
 .pe-client-logo{position:relative;display:block;width:140px;height:72px;flex:0 0 140px;overflow:hidden;border-radius:8px;background:#fff}
 .pe-client-logo img{position:absolute;width:150px;height:150px;max-width:none;left:-5px;top:-40px}
+
+html[lang="fa"] .pe-study :is(h1,h2,h3){letter-spacing:0;line-height:1.6}
+html[lang="fa"] .pe-study h1{max-width:27ch}
+html[lang="fa"] .pe-study :is(p,dd){line-height:1.9}

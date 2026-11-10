@@ -3,6 +3,9 @@
   if (!dialog || typeof dialog.showModal !== 'function') return;
   const title = dialog.querySelector('#bb-dialog-title');
   const body = dialog.querySelector('.bb-dialog-body');
+  const labels = document.documentElement.lang === 'fa'
+    ? { fit: 'نمایش کامل تصویر', zoom: 'بزرگ‌نمایی تصویر' }
+    : { fit: 'Fit image', zoom: 'Zoom image' };
   let opener;
   let previousOverflow;
 
@@ -31,7 +34,7 @@
     const viewport = button.closest('figure').querySelector('.bb-artifact-viewport');
     const zoomed = viewport.classList.toggle('is-zoomed');
     button.setAttribute('aria-pressed', String(zoomed));
-    button.textContent = zoomed ? 'Fit image' : 'Zoom image';
+    button.textContent = zoomed ? labels.fit : labels.zoom;
     viewport.scrollLeft = 0;
     viewport.scrollTop = 0;
   });

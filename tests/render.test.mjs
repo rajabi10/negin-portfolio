@@ -80,8 +80,9 @@ test('study pages share the homepage header and footer, with local breadcrumbs a
     if(lang==='en') assert.ok(!/Tir 1403|Mehr 1403|Azar 1403|Khordad 1403/.test(html));
   }
   const story=renderPage({lang:'fa',project:projects.find(p=>p.slug==='porsanto'),root:'../../../'});
-  assert.ok(story.includes('data-story-scroll'));
-  assert.equal((story.match(/class="research-quote"/g)||[]).length,3);
+  assert.ok(story.includes('pe-evidence-context'));
+  assert.ok(story.includes('برنامه ادامه کار هستند و تست انجام‌شده محسوب نمی‌شوند'));
+  assert.ok(!story.includes('class="research-quote"'));
 });
 
 test('review corrections keep motion out of the header and summarize allocation without losing approval rules', () => {
@@ -90,7 +91,9 @@ test('review corrections keep motion out of the header and summarize allocation 
     const header=p.match(/<header class="site-header"[\s\S]*?<\/header>/)[0];
     assert.ok(!header.includes('motion-toggle'));
     assert.ok(!/__ALLOCATION_|__MATRIX_|__STUDY_CLOSING__|__GOLD_TEAM__/.test(p));
-    if(lang==='fa') assert.ok(p.includes('class="allocation-copy"'));
+    if(lang==='fa') {
+      for (const text of ['رمز یک‌بارمصرف', 'اعتبار غیرقابل‌برداشت', 'وزنی از ۱ تا ۱۰', 'پیش‌نویس']) assert.ok(p.includes(text));
+    }
     if(lang==='en') {
       assert.ok(p.includes('one-time code'));
       assert.ok(p.includes('non-withdrawable'));
@@ -111,7 +114,7 @@ test('Bimeh Bazar study is local, bilingual and keeps its team credits', () => {
   assert.ok(project);
   for (const lang of ['en', 'fa']) {
     const html = renderPage({ lang, project, root: '../../../' });
-    assert.ok(html.includes(lang === 'en' ? '../../../assets/cases/bimehbazar/after-page.webp' : '../../../assets/cases/bimehbazar/cover.webp'));
+    assert.ok(html.includes('../../../assets/cases/bimehbazar/after-page.webp'));
     if (lang === 'en') {
       assert.ok(html.includes('Eight-hour team design challenge'));
       assert.ok(html.includes('<li>Not implemented</li>'));
@@ -131,7 +134,7 @@ test('Bimeh Bazar study is local, bilingual and keeps its team credits', () => {
   assert.ok(home.includes('bimehbazar-screen.png'));
 });
 
-test('English Porsanto is the native responsive study while Persian keeps the original', () => {
+test('Porsanto uses the focused native study in both languages', () => {
   const project = projects.find(p => p.slug === 'porsanto');
   const en = renderPage({ lang: 'en', project, root: '../../../' });
   assert.ok(en.includes('class="pe-study"'));
@@ -143,8 +146,12 @@ test('English Porsanto is the native responsive study while Persian keeps the or
   for (const text of ['Mahsa Motarjemi', 'Ofogh Darou', 'Not launched because of insufficient funding', 'These are next steps, rather than completed testing']) assert.ok(en.includes(text), text);
   assert.ok(!en.includes('we ran usability tests') && !en.includes('Key Feedback'));
   const fa = renderPage({ lang: 'fa', project, root: '../../../' });
-  assert.ok(!fa.includes('pe-study'));
-  assert.ok(fa.includes('../../../assets/cases/'));
+  assert.ok(fa.includes('class="pe-study"'));
+  assert.ok(fa.includes('تفکیک تخصیص اعتبار از پرداخت کمیسیون'));
+  assert.ok(fa.includes('افق دارو'));
+  assert.ok(fa.includes('پروژه به‌دلیل کمبود بودجه عرضه نشد'));
+  assert.ok(!fa.includes('تست کاربردپذیری با دو شرکت'));
+  assert.ok(fa.includes('../../../en/work/porsanto/'));
 });
 
 test('English Hesab.Link is the native responsive study while Persian keeps the original', () => {
@@ -167,4 +174,32 @@ test('case study heroes carry no eyebrow label and the breadcrumb hides on small
   assert.ok(!/bb-hero">\s*<p class="bb-eyebrow"/.test(bb));
   const css = readFileSync(new URL('../public/case-study.css', import.meta.url), 'utf8');
   assert.ok(css.includes('.study-breadcrumb{display:none}'));
+});
+
+
+test('focused studies keep bilingual evidence, logos and team links in sync', () => {
+  for (const slug of ['porsanto', 'bimehbazar']) {
+    const project = projects.find(p => p.slug === slug);
+    const en = renderPage({ lang: 'en', project, root: '../../../' });
+    const fa = renderPage({ lang: 'fa', project, root: '../../../' });
+    const values = (html, pattern) => [...html.matchAll(pattern)].map(match => match[1]).sort();
+    for (const pattern of [/data-evidence="([^"]+)"/g, /<template id="([^"]+)"/g, /<img src="([^"]+)"/g, /href="(https:\/\/www.linkedin.com[^"]+)"/g]) {
+      assert.deepEqual(values(fa, pattern), values(en, pattern), `${slug}: bilingual content differs`);
+    }
+    assert.ok(fa.includes('lang="fa" dir="rtl"'));
+    assert.ok(fa.includes('aria-label="بستن مستندات"'));
+    assert.ok(fa.includes('>بزرگ‌نمایی تصویر</button>'));
+    assert.ok(!fa.includes('Zoom image') && !fa.includes('Close evidence'));
+    assert.ok(!fa.includes('__ROOT__'));
+    assert.equal((fa.match(/<h1[ >]/g) || []).length, 1);
+    const alias = renderPage({ lang: 'fa', project, root: '../../' });
+    assert.ok(alias.includes(`../../${slug}-evidence.js`));
+    assert.ok(alias.includes(`../../en/work/${slug}/`));
+  }
+  const bb = renderPage({ lang: 'fa', project: projects.find(p => p.slug === 'bimehbazar'), root: '../../../' });
+  for (const text of ['چالش طراحی تیمی هشت‌ساعته', '<li>اجرا نشده</li>', '<li>تست کاربردپذیری نشده</li>', 'شامل پاسخ ذی‌نفعان نیست']) assert.ok(bb.includes(text));
+  assert.ok(!bb.includes('Team 9'));
+  const home = renderPage({ lang: 'fa', root: '../' });
+  assert.ok(home.includes('به‌دلیل کمبود بودجه عرضه نشد'));
+  assert.ok(home.includes('طرح پیشنهادی؛ اجرا یا تست کاربردپذیری نشده'));
 });

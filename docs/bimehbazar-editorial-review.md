@@ -26,7 +26,7 @@ Eleven evidence views restore the original material without expanding the main s
 
 Each view includes a short explanation and the original artwork. Images can be enlarged and panned within the view. On wider screens the view is a dialog; at 700 CSS pixels or below it is a bottom sheet. A plain X closes it, with an accessible Close evidence label. Escape and the backdrop also dismiss it. Keyboard focus cycles through its controls and returns to the opener. The main page stays in place.
 
-Templates keep evidence images out of the initial download. Opening a view loads its images. The evidence script is specific to the English Bimeh Bazar page. A small no-JavaScript fallback supplies direct evidence links.
+Templates keep evidence images out of the initial download. Opening a view loads its images. The evidence script serves both languages with localized image controls. A small no-JavaScript fallback supplies direct evidence links.
 
 ## What this demonstrates
 
@@ -42,7 +42,7 @@ The four-interview count, other research themes, competitor names, prioritizatio
 
 The Compare action is an entry point; a full comparison journey still needs evaluation. The reflection and proposed comprehension tasks describe future work. The case does not claim a conversion lift, a formal award, adoption, or sole ownership of the team’s decisions.
 
-The Persian case retains its previous content. This revision changes only the English Bimeh Bazar presentation and its dedicated evidence behavior.
+Both English and Persian now share this focused presentation and evidence behavior. See `bilingual-case-study-update.md` for localization and the current upload package.
 
 ## Validation and upload
 

@@ -81,3 +81,11 @@
 .bb-brand-row{display:flex;align-items:center;margin-bottom:2px}
 .bb-project-logo{position:relative;display:block;width:150px;height:82px;overflow:hidden;border-radius:8px;background:#fff}
 .bb-project-logo img{position:absolute;width:160px;height:160px;max-width:none;left:-7px;top:-40px}
+
+html[lang="fa"] .bb-study :is(h1,h2,h3){letter-spacing:0;line-height:1.6}
+html[lang="fa"] .bb-study h1{max-width:27ch}
+html[lang="fa"] .bb-study :is(p,dd){line-height:1.9}
+html[lang="fa"] .bb-finding-flow{border-radius:16px 0 0 16px}
+html[lang="fa"] .bb-flow-arrow{transform:scaleX(-1)}
+html[lang="fa"] .bb-team a{direction:ltr;unicode-bidi:isolate}
+@media(max-width:700px){html[lang="fa"] .bb-flow-arrow{transform:rotate(90deg)}}

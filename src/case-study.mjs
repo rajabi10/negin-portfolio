@@ -12,22 +12,36 @@ function source(slug) {
   }
   return cache.get(slug);
 }
-// A study can replace one language with a page designed natively in that language.
-// The other language keeps the migrated original and its translation.
-const nativePages = { bimehbazar: { en: 'bimehbazar-en' }, porsanto: { en: 'porsanto-en' }, hesabdari: { en: 'hesabdari-en' } };
+const nativePages = { bimehbazar: { en: 'bimehbazar-en', fa: 'bimehbazar-en' }, porsanto: { en: 'porsanto-en', fa: 'porsanto-en' }, hesabdari: { en: 'hesabdari-en' } };
 const nativeCache = new Map();
 function nativePage(slug, lang) {
   const name = nativePages[slug]?.[lang];
   if (!name) return null;
-  if (!nativeCache.has(name)) {
+  const key = `${name}:${lang}`;
+  if (!nativeCache.has(key)) {
     const read = suffix => readFileSync(new URL(`./case-studies/${name}.${suffix}`, import.meta.url), 'utf8');
-    nativeCache.set(name, { markup: read('body.html'), css: read('css') });
+    let markup = read('body.html');
+    if (lang === 'fa') markup = localizeNativeMarkup(markup, JSON.parse(read('fa.json')));
+    nativeCache.set(key, { markup, css: read('css') });
   }
-  return nativeCache.get(name);
+  return nativeCache.get(key);
 }
 export const hasNativePage = (slug, lang) => Boolean(nativePages[slug]?.[lang]);
 
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+
+function localizeNativeMarkup(markup, translations) {
+  const translate = raw => {
+    const decoded = raw.trim().replace(/&(amp|quot|#39|lt|gt);/g, (_, entity) => ({ amp: '&', quot: '"', '#39': "'", lt: '<', gt: '>' })[entity]);
+    if (!Object.hasOwn(translations, decoded)) {
+      if (/[a-z]/i.test(decoded)) throw new Error(`Missing Persian case-study translation: ${decoded}`);
+      return raw;
+    }
+    return raw.replace(raw.trim(), () => escape(translations[decoded]));
+  };
+  return markup.replace(/>([^<]+)(?=<)/g, (_, text) => `>${translate(text)}`)
+    .replace(/\b(aria-label|alt|data-title)="([^"]*)"/g, (_, attribute, text) => `${attribute}="${translate(text)}"`);
+}
 
 export const studySourceLanguage = slug => sourceLanguages[slug];
 

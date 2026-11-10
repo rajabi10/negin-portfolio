@@ -42,7 +42,7 @@ The storyboard is illustrative. The original prioritization matrix records inten
 
 The earlier two-company usability-testing and positive-feedback claims remain excluded. Unconfirmed interview quotations and the testing artwork are not restored. Insufficient funds, rejected approvals, beneficiary changes, and duplicate submissions are future validation topics, not completed design or testing work.
 
-Only the English Porsanto page and its dedicated evidence controller change in this revision. The Persian case retains its previous content.
+Both English and Persian now share this focused presentation and evidence behavior. See `bilingual-case-study-update.md` for localization and the current upload package.
 
 ## Validation and upload
 
