@@ -14,7 +14,7 @@ The new English opening states the eight-hour challenge, the five-person team, y
 2. Bring coverage and selection criteria together.
 3. Give comparison an explicit action.
 
-The research section connects signals to responses, while preserving technical problems and pricing concerns as unresolved issues beyond the page redesign. The prioritization matrix remains because it shows the difference between a lower-effort information change and the larger comparison feature. Its impact and effort ratings are explicitly estimates.
+The research section first explains the stakeholder questions about conversion stages, expected action, baseline, target, measurement, and volume versus value. It then shows the user questions about the last purchase, channel choice, ranked criteria, and difficulty finding a suitable policy, with a link to the original guide. The guide establishes the questions asked; stakeholder answers and metric values are not supplied. The section connects documented research signals to responses, while preserving technical problems and pricing concerns as unresolved issues beyond the page redesign. The prioritization matrix remains because it shows the difference between a lower-effort information change and the larger comparison feature. Its impact and effort ratings are explicitly estimates.
 
 The redesign retains the original screenshots. English captions explain the Persian UI. The filter screens sit in expandable supporting context, and every team member remains credited.
 
@@ -31,6 +31,8 @@ The proposed ratings and promotional labels need reliable underlying data. Befor
 ## Evidence boundaries
 
 Negin confirmed her work on interviews, ideas, screen design, and competitor review, the eight-hour format, positive feedback from product-team employees, no implementation, and no usability testing. She also described enjoying research synthesis and the team’s collaboration, and recognized that some scope may have been unnecessary.
+
+Negin supplied the original interview-guide screenshot, confirming that the research included business representatives and car owners with online or offline purchase experience. It supplies questions rather than participant answers.
 
 The four-interview count, research themes, competitor names, eight-idea matrix, and existing/proposed UI come from the previous case and repository. The rewrite does not invent quotations, conversion results, a formal award, selection for implementation, or exclusive ownership of the team’s decisions.
 

@@ -23,6 +23,11 @@
 .bb-phone figcaption{width:100%;max-width:46ch;font-size:15px;line-height:1.65;color:var(--muted)}
 .bb-decisions{display:grid;gap:28px;margin-top:12px}
 .bb-decisions>section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:24px;padding-block:24px;border-top:1px solid var(--line);min-width:0}
+.bb-interview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;padding-block:24px;border-top:1px solid var(--line)}
+.bb-interview-grid>section{display:grid;gap:14px;align-content:start;min-width:0}
+.bb-question-list{margin:0;padding-inline-start:22px;display:grid;gap:12px;font-size:17px;line-height:1.65;color:var(--muted)}
+.bb-source-link a{display:inline-block;padding-block:10px;max-width:74ch;font-size:16px;line-height:1.65;color:var(--text);text-decoration:underline;text-underline-offset:4px}
+.bb-source-link a:hover{color:var(--accent-text)}
 .bb-evidence-head,.bb-evidence dl>div{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding-block:20px;border-bottom:1px solid var(--line)}
 .bb-evidence-head{font-size:16px;font-weight:700;color:var(--text);border-top:1px solid var(--line)}
 .bb-evidence dl{margin:0}
@@ -41,7 +46,7 @@
 .bb-study a:focus-visible,.bb-context summary:focus-visible{outline:3px solid var(--coral);outline-offset:5px}
 @media(max-width:700px){
  .bb-study{width:calc(100% - 40px);margin-top:24px}
- .bb-meta,.bb-comparison,.bb-decisions>section,.bb-evidence dl>div{grid-template-columns:1fr}
+ .bb-meta,.bb-comparison,.bb-decisions>section,.bb-evidence dl>div,.bb-interview-grid{grid-template-columns:1fr}
  .bb-meta{gap:20px}
  .bb-evidence-head{display:none}
  .bb-evidence{border-top:1px solid var(--line)}
