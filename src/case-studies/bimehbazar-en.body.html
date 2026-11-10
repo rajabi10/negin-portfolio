@@ -1,119 +1,96 @@
 <article class="bb-study">
 <div class="bb-hero">
-  <h1>Making insurance offer cards easier to understand</h1>
   <p class="bb-deck">Bimeh Bazar · Eight-hour team design challenge</p>
-  <p>Interview participants described the offer cards as cluttered and said important information was hard to find. Our team focused on reorganizing the cards. I contributed interviews, ideas, screen design, and competitor review.</p>
-  <p class="bb-status">Concept proposal · Not implemented or usability-tested</p>
+  <h1>Making insurance offer cards easier to understand</h1>
+  <p class="bb-lead">Users struggled to find information on cluttered cards. We focused the redesign on clearer grouping and visible payment terms.</p>
+  <ul class="pc-tags bb-status-tags" aria-label="Project status"><li>Concept proposal</li><li>Not implemented</li><li>Not usability-tested</li></ul>
 </div>
 
 <section class="bb-section" aria-label="Project overview">
   <dl class="bb-meta">
-    <div><dt>My contribution</dt><dd>Interviews, ideation, screen design, and competitor review</dd></div>
-    <div><dt>Team</dt><dd>Team 9: five product designers working together</dd></div>
-    <div><dt>Scope</dt><dd>The Offer page in the third-party car insurance purchase flow</dd></div>
+    <div><dt>My contribution</dt><dd>Interviews, ideas, screen design, and competitor review</dd></div>
+    <div><dt>Team</dt><dd>Five product designers</dd></div>
+    <div><dt>Scope</dt><dd>The car-insurance Offer page</dd></div>
   </dl>
-  <p class="bb-reading">The challenge brief identified drop-off at the Offer page. We focused on helping buyers find the information they needed on each card, assess the options, and choose how to pay.</p>
+  <p class="bb-reading">The brief identified drop-off at the Offer page. We explored how to help buyers understand an offer before choosing it.</p>
+  <button type="button" class="bb-evidence-button" data-evidence="brief" disabled>Brief &amp; initial assumptions <span aria-hidden="true">↗</span></button>
 </section>
 
-<nav class="bb-jumps" aria-label="Case study sections"><a href="#bb-research">Research</a><a href="#bb-strategy">Strategy</a><a href="#bb-design">Design decisions</a><a href="#bb-outcome">Outcome &amp; reflection</a></nav>
-
-<section class="bb-section" aria-labelledby="bb-design">
-  <h2 id="bb-design">Make the choice understandable before asking for the purchase</h2>
-  <div class="bb-comparison">
-    <figure class="bb-phone">
-      <h3>Existing page at the time</h3>
-      <a href="__ROOT__assets/cases/bimehbazar/before-page.webp" target="_blank" rel="noopener" aria-label="Open the original Offer page at full size in a new tab"><img src="__ROOT__assets/cases/bimehbazar/before-page.webp" alt="Original Persian Offer page with separate cash and installment purchase buttons and expandable installment details" width="399" height="854" fetchpriority="high" decoding="async"></a>
-      <figcaption>Installment details sit behind an expansion, while the card asks the buyer to choose a purchase action.</figcaption>
-    </figure>
-    <figure class="bb-phone">
-      <h3>Our proposed redesign</h3>
-      <a href="__ROOT__assets/cases/bimehbazar/after-page.webp" target="_blank" rel="noopener" aria-label="Open the proposed Offer page at full size in a new tab"><img src="__ROOT__assets/cases/bimehbazar/after-page.webp" alt="Proposed Persian Offer page showing coverage options, installment counts and amounts, a comparison action, and an order button" width="492" height="1528" fetchpriority="high" decoding="async"></a>
-      <figcaption>Show the installment count and amount on the card, bring coverage controls together, and provide an explicit comparison action. This is a design proposal.</figcaption>
-    </figure>
-  </div>
-  <div class="bb-decisions">
-    <section aria-labelledby="bb-terms"><h3 id="bb-terms">1. Explain the payment terms on the offer</h3><p>Our review highlighted difficulty finding installment details and an early request for a national ID after choosing installment purchase. We proposed showing a short payment summary on each card, with access to fuller terms before continuing.</p></section>
-    <section aria-labelledby="bb-controls"><h3 id="bb-controls">2. Bring the comparison criteria together</h3><p>We grouped insurance duration, coverage limits, and filtering controls around the offer list. The aim was to help buyers narrow their options using the information that matters to the purchase.</p></section>
-    <section aria-labelledby="bb-compare"><h3 id="bb-compare">3. Give comparison its own action</h3><p>We added a Compare action beside the order button so a buyer could choose to inspect alternatives. The screens shown here establish that entry point. A complete comparison journey would need separate evaluation.</p></section>
-  </div>
-</section>
+<nav class="bb-jumps" aria-label="Case study sections"><a href="#bb-research">Finding</a><a href="#bb-design">Design</a><a href="#bb-strategy">Priorities</a><a href="#bb-outcome">Reflection</a></nav>
 
 <section class="bb-section" aria-labelledby="bb-research">
-  <h2 id="bb-research">From the business brief to buyers’ decision criteria</h2>
-  <div class="bb-prose">
-    <p>We began by walking through the purchase flow and listing possible reasons for hesitation. The team’s research included interviews with business representatives, four user interviews, a review of online comments, and a comparison of competitors’ offer pages. I took part in the interviews and competitor review, then worked with the team to turn the findings into design ideas.</p>
+  <h2 id="bb-research">The finding that shaped the cards</h2>
+  <div class="bb-finding-flow">
+    <div><span class="bb-label">What users told us</span><p>The cards felt cluttered. Important information was hard to find.</p></div>
+    <span class="bb-flow-arrow" aria-hidden="true">→</span>
+    <div><span class="bb-label">Our design focus</span><p>Group related details and make key payment information visible.</p></div>
   </div>
-  <div class="bb-interview-grid">
-    <section aria-labelledby="bb-business-questions">
-      <h3 id="bb-business-questions">First, clarify the business goal</h3>
-      <p>We asked business representatives what they meant by increasing conversion:</p>
-      <ul class="bb-question-list">
-        <li>Which stages define the conversion, and what action should the user take?</li>
-        <li>What are the current rate, target, and measurement method?</li>
-        <li>Is the priority more purchases or greater value per purchase?</li>
-      </ul>
-    </section>
-    <section aria-labelledby="bb-user-questions">
-      <h3 id="bb-user-questions">Then, understand the last purchase</h3>
-      <p>We spoke with car owners who had bought third-party insurance online or through an agent. We asked about their actual purchase:</p>
-      <ul class="bb-question-list">
-        <li>Which channel did they choose, and why?</li>
-        <li>What criteria mattered, and how would they rank them?</li>
-        <li>How easy was it to find insurance that met their needs?</li>
-      </ul>
-    </section>
+  <p class="bb-reading">We asked business representatives how conversion and success were defined. Four user interviews, online comments, and competitor reviews informed our design direction.</p>
+  <div class="bb-evidence-links" aria-label="Research evidence">
+    <button type="button" class="bb-evidence-button" data-evidence="interviews" disabled>Interview guide <span aria-hidden="true">↗</span></button>
+    <button type="button" class="bb-evidence-button" data-evidence="findings" disabled>Interview notes &amp; themes <span aria-hidden="true">↗</span></button>
+    <button type="button" class="bb-evidence-button" data-evidence="desk" disabled>Online comments <span aria-hidden="true">↗</span></button>
+    <button type="button" class="bb-evidence-button" data-evidence="framing" disabled>Problem framing <span aria-hidden="true">↗</span></button>
   </div>
-  <p class="bb-reading">This guide connected the business request to how people chose insurance. We used the interviews alongside desk research to identify which information the Offer page needed to make easier to assess.</p>
-  <p class="bb-source-link"><a href="__ROOT__assets/cases/bimehbazar/interview-questions.webp" target="_blank" rel="noopener">View the original stakeholder and user interview guide (opens in a new tab)</a></p>
-  <h3>Users’ difficulty finding information gave us a design priority</h3>
-  <p class="bb-reading">Users told us the cards were cluttered and finding information was difficult. We used that finding to focus the redesign on the cards’ information hierarchy: what to show upfront, how to group it, and where to offer more detail.</p>
-  <p class="bb-reading">The research surfaced several kinds of difficulty: technical problems, price differences from offline agents, confusing payment steps, and unclear coverage or comparison information. These were qualitative signals from a small research sample, which we used to prioritize questions for the redesign.</p>
-  <div class="bb-evidence">
-    <div class="bb-evidence-head" aria-hidden="true"><span>Research signal</span><span>Design response</span></div>
-    <dl>
-      <div><dt>Users described cluttered cards and difficulty finding information.</dt><dd>Reorganize each card around the information needed to assess the offer, with clearer grouping and access to detail.</dd></div>
-      <div><dt>Installment costs and terms were difficult to understand.</dt><dd>Show the count and amount on the offer card, with access to more detail.</dd></div>
-      <div><dt>Comparing coverage and understanding policy differences took effort.</dt><dd>Bring selection criteria together and make comparison an explicit action.</dd></div>
-      <div><dt>The research also surfaced technical problems and pricing concerns.</dt><dd>Keep these visible as unresolved issues beyond what an Offer-page redesign could address.</dd></div>
-    </dl>
+</section>
+
+<section class="bb-section" aria-labelledby="bb-design">
+  <h2 id="bb-design">Three changes to explore</h2>
+  <div class="bb-comparison">
+    <figure class="bb-phone">
+      <h3>Original</h3>
+      <button type="button" class="bb-screen-button" data-evidence="original" aria-label="Enlarge the original Offer page" disabled><span class="bb-screen-window"><img src="__ROOT__assets/cases/bimehbazar/before-page.webp" alt="Original insurance offer cards with separate cash and installment purchase buttons" width="399" height="854" loading="lazy" decoding="async"></span><span class="bb-screen-hint">View full screen <span aria-hidden="true">↗</span></span></button>
+      <figcaption>Installment details sit behind an expansion.</figcaption>
+    </figure>
+    <figure class="bb-phone">
+      <h3>Proposed</h3>
+      <button type="button" class="bb-screen-button" data-evidence="proposal" aria-label="Enlarge the proposed Offer page" disabled><span class="bb-screen-window"><img src="__ROOT__assets/cases/bimehbazar/after-page.webp" alt="Proposed cards with payment terms, clearer grouping, and a comparison action" width="492" height="1528" loading="lazy" decoding="async"></span><span class="bb-screen-hint">View full screen <span aria-hidden="true">↗</span></span></button>
+      <figcaption>Payment terms appear directly on each card.</figcaption>
+    </figure>
   </div>
-  <p class="bb-reading">The online comments added context to our interviews. The competitor review gave us alternative ways to present the information buyers needed.</p>
+  <ol class="bb-decisions">
+    <li><span class="bb-step" aria-hidden="true">01</span><div><h3>Payment terms upfront</h3><p>Show installment count and amount on the card, with access to fuller terms.</p></div></li>
+    <li><span class="bb-step" aria-hidden="true">02</span><div><h3>Related controls together</h3><p>Group duration, coverage, and filters around the offer list.</p><button type="button" class="bb-evidence-button" data-evidence="filters" disabled>View filter screens <span aria-hidden="true">↗</span></button></div></li>
+    <li><span class="bb-step" aria-hidden="true">03</span><div><h3>Comparison before purchase</h3><p>Add a Compare entry point beside the order button. The full comparison journey still needs evaluation.</p></div></li>
+  </ol>
 </section>
 
 <section class="bb-section" aria-labelledby="bb-strategy">
-  <h2 id="bb-strategy">Card clarity became the design priority</h2>
-  <div class="bb-prose">
-    <p>We reviewed BimehDotCom, Snapp, and Azki, looking at how they presented key details, installment terms, filters, and purchase actions. We used those references to discuss what a buyer needed to understand on the Offer page.</p>
-    <p>The feedback about clutter led us to prioritize how information was organized on the cards. Making payment terms visible and grouping details gave us concrete changes to explore; comparison supported the wider task of assessing the offers.</p>
-    <p>The team mapped eight ideas by estimated impact and effort. The matrix placed clearer installment amounts and easier-to-scan cards among the lower-effort proposals, while a full insurer comparison feature sat in the higher-effort group. We used relative estimates to agree priorities within the eight-hour deadline.</p>
+  <h2 id="bb-strategy">What we prioritized</h2>
+  <p class="bb-reading">Within eight hours, we prioritized card clarity and payment information. Our matrix treated a full comparison feature as a larger piece of work.</p>
+  <div class="bb-evidence-links">
+    <button type="button" class="bb-evidence-button" data-evidence="competitors" disabled>Competitor review <span aria-hidden="true">↗</span></button>
+    <button type="button" class="bb-evidence-button" data-evidence="priorities" disabled>Priorities &amp; early sketches <span aria-hidden="true">↗</span></button>
   </div>
-  <figure class="bb-wide"><a href="__ROOT__assets/cases/bimehbazar/prioritization.webp" target="_blank" rel="noopener" aria-label="Open the team's original prioritization matrix at full size in a new tab"><img src="__ROOT__assets/cases/bimehbazar/prioritization.webp" alt="Team impact and effort matrix distinguishing clearer cards and installment information from a higher-effort insurance comparison feature" width="2240" height="2025" loading="lazy" decoding="async"></a><figcaption>Card clarity and payment terms were ranked as smaller changes; a full comparison feature required more effort.</figcaption></figure>
 </section>
 
-<details class="bb-context">
-  <summary>Supporting design: filters without leaving the offer list</summary>
-  <div class="bb-context-body">
-    <p>The proposed bottom sheet groups payment method, sorting, and insurer selection. It lets the buyer adjust the list while keeping the offer page as their context. The product screens are in Persian.</p>
-    <div class="bb-comparison">
-      <figure class="bb-phone"><a href="__ROOT__assets/cases/bimehbazar/final-1.webp" target="_blank" rel="noopener" aria-label="Open payment-method filter design at full size in a new tab"><img src="__ROOT__assets/cases/bimehbazar/final-1.webp" alt="Filter bottom sheet with the payment-method section expanded" width="525" height="1100" loading="lazy" decoding="async"></a><figcaption>Payment-method filtering within the proposed sheet.</figcaption></figure>
-      <figure class="bb-phone"><a href="__ROOT__assets/cases/bimehbazar/final-2.webp" target="_blank" rel="noopener" aria-label="Open insurer filter design at full size in a new tab"><img src="__ROOT__assets/cases/bimehbazar/final-2.webp" alt="Filter bottom sheet with insurer search and selection expanded" width="525" height="1100" loading="lazy" decoding="async"></a><figcaption>Insurer search and selection in the same sheet.</figcaption></figure>
-    </div>
-  </div>
-</details>
-
 <section class="bb-section" aria-labelledby="bb-outcome">
-  <h2 id="bb-outcome">What we presented, and what I would do next</h2>
-  <div class="bb-prose">
-    <p>Bimeh Bazar’s product team gave positive feedback on our work. The proposal was not implemented, and we did not usability-test the redesign or measure a change in conversion.</p>
-    <p>The part I enjoyed most was gathering interview findings and online comments, then listening to my teammates as we worked out what those findings meant for the design. That discussion helped us question whether a visual change addressed the problem.</p>
-    <p>Looking back, I would narrow the next iteration around payment-term comprehension and comparison. We also explored ratings, promotional labels, and discount presentation. Those additions expanded the scope and could reintroduce the clutter users had described. I would evaluate what information buyers actually use, and confirm the data behind ratings and labels, before keeping them.</p>
-    <p>My next step would be to ask buyers to explain an offer’s total price, installment schedule, and coverage, then compare two options. I would observe mistakes and unanswered questions before considering a live conversion experiment.</p>
-  </div>
+  <h2 id="bb-outcome">What I would take forward</h2>
+  <p class="bb-reading">The product team gave positive feedback on our concept. Next, I would test whether buyers can find the total price, explain the installment schedule, and compare two offers.</p>
+  <p class="bb-reading">My main reflection: extra labels and ratings could bring the clutter back. I would validate the core information before adding more.</p>
+  <button type="button" class="bb-evidence-button" data-evidence="reflection" disabled>Reflection &amp; next steps <span aria-hidden="true">↗</span></button>
 </section>
 
 <section class="bb-team-section" aria-labelledby="bb-team">
   <h2 id="bb-team">The team</h2>
-  <p>Shared research synthesis, ideation, and design work by Team 9.</p>
-  <ul class="bb-team"><li>Negin Rajabi</li><li>Mahsa Qarebaqi</li><li>Zahra Sangtarash</li><li>Sahel Maleki</li><li>Ava Sadeghian</li></ul>
+  <ul class="bb-team"><li><a href="https://www.linkedin.com/in/neginrajabi/" target="_blank" rel="noopener noreferrer">Negin Rajabi</a></li><li><a href="https://www.linkedin.com/in/mahsa-qarebaqi-369460188" target="_blank" rel="noopener noreferrer">Mahsa Qarebaqi</a></li><li><a href="https://www.linkedin.com/in/zahrasangtarash/" target="_blank" rel="noopener noreferrer">Zahra Sangtarash</a></li><li><a href="https://www.linkedin.com/in/sahelmaleki" target="_blank" rel="noopener noreferrer">Sahel Maleki</a></li><li><a href="https://www.linkedin.com/in/ava-sadeghian-a6982423a" target="_blank" rel="noopener noreferrer">Ava Sadeghian</a></li></ul>
 </section>
+
+<dialog class="bb-dialog" id="bb-evidence-dialog" aria-labelledby="bb-dialog-title">
+  <div class="bb-dialog-head"><h2 id="bb-dialog-title">Project evidence</h2><button type="button" class="bb-dialog-close" aria-label="Close evidence" autofocus><span aria-hidden="true">×</span></button></div>
+  <div class="bb-dialog-body"></div>
+</dialog>
+<template id="bb-evidence-brief" data-title="Brief &amp; initial assumptions"><p class="bb-dialog-intro">The brief identified drop-off at the Offer page. These artifacts show our illustrative starting scenario, initial assumptions, and research approach. The assumptions were questions to investigate.</p><figure class="bb-artifact"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/journey.webp" alt="An illustrative journey showing hesitation while choosing insurance." width="2240" height="2654" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>An illustrative journey showing hesitation while choosing insurance.</figcaption></figure><figure class="bb-artifact"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/assumptions.webp" alt="Initial assumptions about card information, installment terms, and comparison." width="2240" height="1718" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Initial assumptions about card information, installment terms, and comparison.</figcaption></figure><figure class="bb-artifact"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/approach.webp" alt="The research approach used during the challenge." width="2240" height="848" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>The research approach used during the challenge.</figcaption></figure></template>
+<template id="bb-evidence-interviews" data-title="Stakeholder &amp; user interview guide"><p class="bb-dialog-intro">We asked stakeholders how conversion was defined and measured, then asked users about their last purchase, channel choice, and selection criteria. This guide records the questions, rather than the stakeholders’ answers.</p><figure class="bb-artifact"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/interview-questions.webp" alt="Our original questions for business representatives and car owners." width="2240" height="2733" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Our original questions for business representatives and car owners.</figcaption></figure></template>
+<template id="bb-evidence-findings" data-title="Interview notes &amp; research themes"><p class="bb-dialog-intro">Four user interviews informed the concept. Users described cluttered cards and difficulty finding information, leading us to reorganize the cards. The synthesis also records concerns about payment, pricing, and technical problems.</p><figure class="bb-artifact"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/interviews.webp" alt="The team’s original interview notes and synthesis." width="2240" height="2656" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>The team’s original interview notes and synthesis.</figcaption></figure><figure class="bb-artifact"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/insights.webp" alt="The themes identified from the interview material." width="2240" height="2400" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>The themes identified from the interview material.</figcaption></figure></template>
+<template id="bb-evidence-desk" data-title="Online comments"><p class="bb-dialog-intro">We used online comments to add context to the interviews and look for recurring concerns. These excerpts are qualitative evidence, rather than a representative measure of all buyers.</p><div class="bb-comment-grid"><figure class="bb-artifact"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/research-1.webp" alt="Original online-comment excerpt 1." width="504" height="215" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Original online-comment excerpt 1.</figcaption></figure><figure class="bb-artifact"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/research-2.webp" alt="Original online-comment excerpt 2." width="358" height="423" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Original online-comment excerpt 2.</figcaption></figure><figure class="bb-artifact"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/research-3.webp" alt="Original online-comment excerpt 3." width="462" height="161" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Original online-comment excerpt 3.</figcaption></figure><figure class="bb-artifact"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/research-4.webp" alt="Original online-comment excerpt 4." width="504" height="210" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Original online-comment excerpt 4.</figcaption></figure><figure class="bb-artifact"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/research-5.webp" alt="Original online-comment excerpt 5." width="520" height="178" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Original online-comment excerpt 5.</figcaption></figure><figure class="bb-artifact"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/research-6.webp" alt="Original online-comment excerpt 6." width="520" height="131" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Original online-comment excerpt 6.</figcaption></figure><figure class="bb-artifact"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/research-7.webp" alt="Original online-comment excerpt 7." width="450" height="128" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Original online-comment excerpt 7.</figcaption></figure><figure class="bb-artifact"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/research-8.webp" alt="Original online-comment excerpt 8." width="450" height="118" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Original online-comment excerpt 8.</figcaption></figure><figure class="bb-artifact"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/research-9.webp" alt="Original online-comment excerpt 9." width="450" height="115" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Original online-comment excerpt 9.</figcaption></figure><figure class="bb-artifact"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/research-10.webp" alt="Original online-comment excerpt 10." width="450" height="115" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Original online-comment excerpt 10.</figcaption></figure></div></template>
+<template id="bb-evidence-framing" data-title="Problem framing"><p class="bb-dialog-intro">We translated the research into a problem statement, behavioral patterns, and questions for ideation. These artifacts show how we framed the challenge; they are working models rather than validated user segments.</p><figure class="bb-artifact"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/problem.webp" alt="The team’s problem statement." width="2240" height="932" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>The team’s problem statement.</figcaption></figure><figure class="bb-artifact"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/personas.webp" alt="Behavioral patterns used to frame different buying needs." width="2240" height="1491" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Behavioral patterns used to frame different buying needs.</figcaption></figure><figure class="bb-artifact"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/hmw.webp" alt="Questions used to guide ideation." width="2240" height="980" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Questions used to guide ideation.</figcaption></figure></template>
+<template id="bb-evidence-competitors" data-title="Competitor review"><p class="bb-dialog-intro">We reviewed BimehDotCom, Snapp, and Azki for card structure, payment information, filtering, and purchase actions. This original board records design references and hypotheses. It does not contain measured competitor conversion results.</p><figure class="bb-artifact"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/competitors.webp" alt="The original competitor review and the patterns we discussed." width="2240" height="2473" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>The original competitor review and the patterns we discussed.</figcaption></figure></template>
+<template id="bb-evidence-priorities" data-title="Priorities &amp; early sketches"><p class="bb-dialog-intro">We mapped eight ideas by estimated impact and effort. Card clarity and installment information were smaller proposals; a complete comparison feature needed more work. The sketches show early exploration within the eight-hour challenge.</p><figure class="bb-artifact"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/prioritization.webp" alt="The team’s original prioritization matrix." width="2240" height="2025" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>The team’s original prioritization matrix.</figcaption></figure><figure class="bb-artifact"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/sketches.webp" alt="Paper sketches and early wireframes." width="2240" height="2109" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Paper sketches and early wireframes.</figcaption></figure></template>
+<template id="bb-evidence-filters" data-title="Proposed filter screens"><p class="bb-dialog-intro">The proposed bottom sheet groups payment method, sorting, and insurer selection. The screens show design states, rather than a tested interaction. Product UI is in Persian.</p><div class="bb-artifact-pair"><figure class="bb-artifact bb-artifact-phone"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/final-1.webp" alt="Payment-method filtering." width="525" height="1100" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Payment-method filtering.</figcaption></figure><figure class="bb-artifact bb-artifact-phone"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/final-2.webp" alt="Insurer search and selection." width="525" height="1100" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Insurer search and selection.</figcaption></figure></div></template>
+<template id="bb-evidence-reflection" data-title="Reflection &amp; next steps"><p class="bb-dialog-intro">I enjoyed turning research into ideas with the team. Next, I would test comprehension and comparison before adding more labels or ratings. The proposal was not implemented or usability-tested, so we have no measured conversion outcome.</p><figure class="bb-artifact"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/takeaways.webp" alt="The original team retrospective board." width="2240" height="2075" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>The original team retrospective board.</figcaption></figure></template>
+<template id="bb-evidence-original" data-title="Original Offer page"><p class="bb-dialog-intro">The existing design placed installment details behind an expansion and presented separate purchase actions. These screens record the page at the time of the challenge.</p><div class="bb-artifact-pair"><figure class="bb-artifact bb-artifact-phone"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/before-page.webp" alt="The original Offer page." width="399" height="854" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>The original Offer page.</figcaption></figure><figure class="bb-artifact bb-artifact-phone"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/before-detail.webp" alt="Detail of the original card and controls." width="425" height="551" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Detail of the original card and controls.</figcaption></figure></div></template>
+<template id="bb-evidence-proposal" data-title="Proposed Offer page"><p class="bb-dialog-intro">The full concept shows installment count and amount on the card, grouped controls, and a comparison entry point. Product UI is in Persian. The design was not implemented or usability-tested.</p><figure class="bb-artifact bb-artifact-phone"><div class="bb-artifact-viewport"><img src="__ROOT__assets/cases/bimehbazar/after-page.webp" alt="The full proposed Offer page." width="492" height="1528" loading="lazy" decoding="async"></div><button type="button" class="bb-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>The full proposed Offer page.</figcaption></figure></template>
+<noscript><p class="bb-reading">Evidence can also be viewed directly: <a href="__ROOT__assets/cases/bimehbazar/interview-questions.webp">interview guide</a>, <a href="__ROOT__assets/cases/bimehbazar/insights.webp">research themes</a>, <a href="__ROOT__assets/cases/bimehbazar/competitors.webp">competitor review</a>, <a href="__ROOT__assets/cases/bimehbazar/prioritization.webp">prioritization</a>, and <a href="__ROOT__assets/cases/bimehbazar/after-page.webp">full proposed screen</a>.</p></noscript>
+<script src="__ROOT__bimehbazar-evidence.js?v=20261110-1" defer></script>
 </article>

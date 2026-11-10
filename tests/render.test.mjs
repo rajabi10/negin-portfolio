@@ -114,7 +114,11 @@ test('Bimeh Bazar study is local, bilingual and keeps its team credits', () => {
     assert.ok(html.includes(lang === 'en' ? '../../../assets/cases/bimehbazar/after-page.webp' : '../../../assets/cases/bimehbazar/cover.webp'));
     if (lang === 'en') {
       assert.ok(html.includes('Eight-hour team design challenge'));
-      assert.ok(html.includes('Not implemented or usability-tested'));
+      assert.ok(html.includes('<li>Not implemented</li>'));
+      assert.ok(html.includes('<li>Not usability-tested</li>'));
+      assert.ok(!html.includes('Team 9'));
+      assert.ok(html.includes('bb-evidence-dialog'));
+      assert.ok(html.includes('bimehbazar-evidence.js'));
       assert.ok(!html.includes('Improving the conversion rate'));
     }
     assert.ok(!html.includes('animaapp.com'));

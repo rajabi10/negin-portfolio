@@ -1,47 +1,51 @@
-# Bimeh Bazar: recruiter review and editorial decisions
+# Bimeh Bazar: content, evidence, and reading hierarchy
 
-## Recommended focus
+## Current presentation
 
-Use this project to demonstrate how you move from research to a design direction within a tight deadline. It already concerns one page, so the most useful narrowing is the user finding that offer cards were cluttered and information was difficult to find, followed by the decision to reorganize the cards.
+The English case centers the user finding Negin confirmed: offer cards felt cluttered and important information was hard to find. The team therefore focused on reorganizing card information. The main page covers the finding, three design proposals, priorities, and reflection.
 
-Porsanto demonstrates reasoning about financial workflows and scope. Bimeh Bazar can add evidence of interviews, research synthesis, and collaboration. This distinction gives the two studies different jobs in your portfolio.
+The visible main-page copy was reduced from 1,085 to 324 words, counting headings, labels, and team names but excluding dialogs, templates, and no-JavaScript fallback text. Paragraphs use 16px text with a shorter line length. A visual finding-to-design summary, numbered decisions, and homepage work-card badges break up the reading. The status badges state Concept proposal, Not implemented, and Not usability-tested.
 
-## What changed
+All five names link to their original LinkedIn profiles. The numbered team label is removed from the English page; the heading is simply The team.
 
-The new English opening states the eight-hour challenge, the five-person team, your contribution, and the concept status. It replaces the title about improving conversion with a description of the design goal. The before/proposed screens appear early, followed by three decisions:
+## Evidence stays available
 
-1. Surface installment terms on the offer.
-2. Bring coverage and selection criteria together.
-3. Give comparison an explicit action.
+Eleven evidence views restore the original material without expanding the main story:
 
-The research section first explains the stakeholder questions about conversion stages, expected action, baseline, target, measurement, and volume versus value. It then shows the user questions about the last purchase, channel choice, ranked criteria, and difficulty finding a suitable policy, with a link to the original guide. The guide establishes the questions asked; stakeholder answers and metric values are not supplied. The section connects documented research signals to responses, while preserving technical problems and pricing concerns as unresolved issues beyond the page redesign. The prioritization matrix remains because it shows the difference between a lower-effort information change and the larger comparison feature. Its impact and effort ratings are explicitly estimates.
+- Brief, illustrative journey, initial assumptions, and research approach.
+- Stakeholder and user interview guide.
+- Interview notes and research themes.
+- Online-comment excerpts.
+- Problem statement, behavioral framing, and ideation questions.
+- Competitor review.
+- Prioritization and early sketches.
+- Proposed filter screens.
+- Reflection and next steps.
+- Original Offer page and detail.
+- Full proposed Offer page.
 
-The redesign retains the original screenshots. English captions explain the Persian UI. The filter screens sit in expandable supporting context, and every team member remains credited.
+Each view includes a short explanation and the original artwork. Images can be enlarged and panned within the view. On wider screens the view is a dialog; at 700 CSS pixels or below it is a bottom sheet. A plain X closes it, with an accessible Close evidence label. Escape and the backdrop also dismiss it. Keyboard focus cycles through its controls and returns to the opener. The main page stays in place.
 
-## Senior-level signals and remaining limits
+Templates keep evidence images out of the initial download. Opening a view loads its images. The evidence script is specific to the English Bimeh Bazar page. A small no-JavaScript fallback supplies direct evidence links.
 
-The strongest evidence here is your ability to gather qualitative information, discuss it with teammates, and translate it into a direction for the interface. An eight-hour challenge can demonstrate these capabilities, but it supplies limited evidence of sustained stakeholder work, engineering delivery, or validated outcomes.
+## What this demonstrates
 
-The case is stronger when it explains what the team chose to investigate and what the redesign could address. Interviews and online comments are useful signals; they do not prove the cause of drop-off. Observing competitor patterns also does not establish that they improve conversion.
+The strongest material is the connection between interviews and a concrete design priority, plus Negin’s contribution to research, ideas, screens, and competitor review within an eight-hour team challenge. Stakeholder questions show an attempt to clarify the conversion brief before designing. The questions cover conversion stages, the expected action, baseline and target, measurement, and purchase volume versus value. User questions cover actual purchases, channel choice, and ranked selection criteria.
 
-A Compare button is an entry point rather than evidence of a complete comparison experience. If you have the selection, side-by-side comparison, and return-to-offer screens, they would be the most useful additional design evidence. Keep any new explorations labeled as retrospective.
-
-The proposed ratings and promotional labels need reliable underlying data. Before implementation, define their basis, explain the installment schedule and total cost, and evaluate whether buyers can compare policies accurately. The current case presents those as future evaluation needs.
+The compact case lets a reviewer understand the direction quickly and inspect the supporting work on demand. It complements Porsanto’s financial-workflow story with research synthesis and collaboration.
 
 ## Evidence boundaries
 
-Negin confirmed her work on interviews, ideas, screen design, and competitor review, the eight-hour format, positive feedback from product-team employees, no implementation, and no usability testing. She also described enjoying research synthesis and the team’s collaboration, and recognized that some scope may have been unnecessary.
+Negin confirmed the clutter/information-finding problem, her contribution, the eight-hour challenge, positive feedback from product-team employees, no implementation, and no usability testing. The original guide supplies questions rather than stakeholder answers or metric values.
 
-Negin then confirmed the concrete user finding: users said the cards were messy and information was hard to find, leading the team to optimize the cards. This now anchors the opening, research-to-design mapping, and strategy section. Other research themes remain attributed to the original case.
+The four-interview count, other research themes, competitor names, prioritization, and screen details come from the previous case and original artifacts. Retained boards are historical working artifacts: their hypotheses about clarity, tags, or conversion are not measured competitor outcomes. The brief’s journey is illustrative; the behavioral groupings are working models.
 
-Negin supplied the original interview-guide screenshot, confirming that the research included business representatives and car owners with online or offline purchase experience. It supplies questions rather than participant answers.
+The Compare action is an entry point; a full comparison journey still needs evaluation. The reflection and proposed comprehension tasks describe future work. The case does not claim a conversion lift, a formal award, adoption, or sole ownership of the team’s decisions.
 
-The four-interview count, research themes, competitor names, eight-idea matrix, and existing/proposed UI come from the previous case and repository. The rewrite does not invent quotations, conversion results, a formal award, selection for implementation, or exclusive ownership of the team’s decisions.
-
-The new closing is a retrospective and proposed evaluation plan. The Persian case retains its previous content; this update targets the English case and English homepage summary.
+The Persian case retains its previous content. This revision changes only the English Bimeh Bazar presentation and its dedicated evidence behavior.
 
 ## Validation and upload
 
-All ten existing rendering/localization checks pass and all 18 pages build. The English page was inspected at desktop and 390px phone width in dark and light mode. Section links resolve, images load, the supporting disclosure opens, and no horizontal overflow was found.
+The rendering/localization suite and build pass. All eleven evidence views were opened and closed in the browser; their images, viewport fit, keyboard behavior, zoom, and page overflow were checked. Mobile bottom-sheet anchoring, icon-only close, image panning, and both themes were reviewed.
 
-The cPanel update contains only index.html, en/index.html, and en/work/bimehbazar/index.html. It retains the Porsanto summary from the prior update. Back up the corresponding existing files, upload the archive to public_html, and extract there. Reload the live English Bimeh Bazar page after extraction.
+The v3 cPanel archive contains en/work/bimehbazar/index.html and bimehbazar-evidence.js. It uses the existing study assets. Back up the corresponding current files, then upload and extract the archive in public_html. Reload the live page afterward. No server configuration or DNS changes are part of this update.
