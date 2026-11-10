@@ -140,7 +140,7 @@ test('English Porsanto is the native responsive study while Persian keeps the or
   assert.ok(en.includes('../../../fa/work/porsanto/'));
   assert.equal((en.match(/<h1[ >]/g) || []).length, 1);
   assert.ok(!en.includes('__ROOT__') && !en.includes('framer-'));
-  for (const text of ['Mahsa Motarjemi', 'Ofoogh Daro', 'Not launched because of insufficient funding', 'These are next steps, rather than completed testing']) assert.ok(en.includes(text), text);
+  for (const text of ['Mahsa Motarjemi', 'Ofogh Darou', 'Not launched because of insufficient funding', 'These are next steps, rather than completed testing']) assert.ok(en.includes(text), text);
   assert.ok(!en.includes('we ran usability tests') && !en.includes('Key Feedback'));
   const fa = renderPage({ lang: 'fa', project, root: '../../../' });
   assert.ok(!fa.includes('pe-study'));

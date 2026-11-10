@@ -4,7 +4,7 @@
 
 The English case keeps commission allocation, finance approval, and release as one connected story. Visible main-page copy is reduced from 812 to 296 words, excluding dialog content and fallback links. The page uses the same 16px paragraphs, homepage work-card status badges, and responsive evidence pattern as Bimeh Bazar.
 
-The first screen identifies Ofoogh Daro, Negin’s ownership, Mahsa Motarjemi’s final UI refinement, the 2024 timeline, and the unlaunched status due to insufficient funding. A three-step workflow makes the distinction between preparing credit, finance approval, and a separate release visible before the detailed screens.
+The first screen uses the client’s supplied spelling, Ofogh Darou, and displays compact Porsanto and client logos. It identifies Negin’s ownership, Mahsa Motarjemi’s final UI refinement, the 2024 timeline, and the unlaunched status due to insufficient funding. A three-step workflow makes the distinction between preparing credit, finance approval, and a separate release visible before the detailed screens.
 
 The three main decisions remain clear:
 
@@ -36,7 +36,7 @@ This remains evidence of design reasoning rather than shipped outcomes. Pairing 
 
 ## Evidence boundaries
 
-Negin confirmed her ownership, Mahsa’s final UI help, Ofoogh Daro as the client, the funding constraint, shared-expense references, and the group/card decisions. Wallet rules, allocation methods, approval codes, drafts, the manual release design, and scope constraints come from the existing case and repository.
+Negin confirmed her ownership, Mahsa’s final UI help, Ofogh Darou as the client, the funding constraint, shared-expense references, and the group/card decisions. Wallet rules, allocation methods, approval codes, drafts, the manual release design, and scope constraints come from the existing case and repository.
 
 The storyboard is illustrative. The original prioritization matrix records intended benefits and estimated priorities, not measured outcomes. The screens are proposed designs rather than evidence of production payment enforcement. The reported 500+ participants are not described as study participants, active users, or adoption.
 
