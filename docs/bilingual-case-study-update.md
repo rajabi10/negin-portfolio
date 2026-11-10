@@ -12,8 +12,10 @@ The evidence boundaries match English: Porsanto was not launched because of insu
 
 All 11 rendering tests pass and all 18 pages build. Parity checks cover evidence triggers, template IDs, image assets, team links, localized controls, and both alias routes. All 18 Persian evidence views were opened and closed in the browser. Zoom, Escape dismissal, focus restoration, right-to-left text, and bottom-sheet anchoring were checked at the browser's narrow viewport (325 CSS pixels). Both pages had no horizontal document overflow.
 
+Headings use the available study width rather than the former 24ch/27ch title caps. The main title scales from 30px to 40px, keeping all four English/Persian titles on one line at 1440 CSS pixels and wrapping naturally without overflow at 390 CSS pixels. Section headings also use their available width.
+
 ## cPanel upload
 
-`output/portfolio-bilingual-update.zip` contains the current root, English, and Persian homepages; both case studies in English and Persian; both language-neutral case aliases; both evidence controllers; and the three compact logos. Existing study images and global styles remain in use.
+`output/portfolio-bilingual-update-v2.zip` contains the current root, English, and Persian homepages; both case studies in English and Persian; both language-neutral case aliases; both evidence controllers; and the three compact logos. Existing study images and global styles remain in use.
 
 Upload the ZIP to `public_html`, extract there, and overwrite the matching files. The archive paths are relative to that directory. Reload the English and Persian case pages after extraction. No hosting configuration changes are needed. The local build and GitHub branch do not publish the live cPanel site automatically.
