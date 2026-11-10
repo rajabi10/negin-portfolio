@@ -1,50 +1,51 @@
-# Porsanto: recruiter review and editorial decisions
+# Porsanto: concise workflow and supporting evidence
 
-## Recommendation
+## Current presentation
 
-Focus the English case study on commission allocation, finance approval, and release. This is one connected workflow with several consequential decisions. A single isolated screen would hide the relationship between credit, approval, and available funds.
+The English case keeps commission allocation, finance approval, and release as one connected story. Visible main-page copy is reduced from 812 to 296 words, excluding dialog content and fallback links. The page uses the same 16px paragraphs, homepage work-card status badges, and responsive evidence pattern as Bimeh Bazar.
 
-Your strongest material is the financial model and your ownership of research, stakeholder meetings, and design. A hiring manager can assess how you translated business rules into interaction, chose the boundary of automation, and made preparation resumable while approval was pending.
+The first screen identifies Ofoogh Daro, Negin’s ownership, Mahsa Motarjemi’s final UI refinement, the 2024 timeline, and the unlaunched status due to insufficient funding. A three-step workflow makes the distinction between preparing credit, finance approval, and a separate release visible before the detailed screens.
 
-## What the previous presentation obscured
+The three main decisions remain clear:
 
-The storyboard, interview quotes, persona, HMW questions, matrix, and broad product tour delayed the financial workflow. They showed activities but required the reader to assemble their relevance. Equal team credits also concealed the extent of your responsibility. Generic validation claims made the outcome sound more certain than the evidence you supplied.
+1. Check-backed credit can be assigned before clearance, while release depends on available cash and clearance.
+2. Equal, manual, and weighted allocations support different splits; drafts allow review before finalization.
+3. Release remains manual with calculation records, while a formula builder is deferred because of complexity.
 
-The rewrite replaces that sequence with a short overview, the actual workspace, and three design decisions. This follows the emphasis on role, constraints, decisions, and scannability in [Nielsen Norman Group’s portfolio guidance](https://www.nngroup.com/articles/ux-design-portfolios/). The assessment of your particular project is editorial judgment, not a hiring prediction.
+The group-card versus actionable-tree decision remains as a short supporting example. The closing states the funding constraint and proposed next validation.
 
-## What changed and why
+## Evidence views
 
-| Area | Revision | What a reviewer can assess |
-| --- | --- | --- |
-| Opening | Name the allocation/release problem, client, ownership, and design-stage status | Relevance and responsibility without reading the entire study |
-| Financial model | Explain non-withdrawable allocation versus a separate cash-dependent release | Ability to model consequential product states |
-| Allocation | Explain equal, manual, and weighted methods, finance approval, and saved drafts | Interaction choices and a workflow that spans more than one session |
-| Scope | Explain manual release, calculation records, and the deferred formula builder | The limits and costs of the first version |
-| Groups | Keep cards versus the actionable organization tree in an optional section | A second example of choosing structure according to the task |
-| Outcome | State the funding stop and label future validation explicitly | Accurate reporting and a practical understanding of unresolved risk |
-| Screens | Keep the original Persian UI with English explanatory captions and full-size links | The actual work and the behavior that matters in each screen |
+Seven explained views replace the previous new-tab study links:
 
-## How far this supports a senior application
+- Workflow context, an illustrative storyboard, and the original research-session image.
+- Full commission workspace.
+- Wallet and credit rules.
+- Allocation, one-time finance approval, non-withdrawable credit, and drafts.
+- Manual release, original scope-prioritization matrix, and interim performance indicators.
+- Group cards, subgroup assignment, and the actionable organization chart.
+- Project status and a future validation plan.
 
-The revised presentation makes ownership, domain reasoning, approval behavior, and scope decisions easier to evaluate. Those are relevant signals for senior product design roles. The case still provides limited evidence of implementation, iteration after evaluation, engineering collaboration, or measured business impact. Wording alone cannot supply that evidence.
+Wide screens use dialogs. Narrow screens use anchored bottom sheets. Both have image zoom/panning, an icon-only borderless X, Escape dismissal, keyboard focus cycling, and focus restoration. Supporting images load when their view opens. The main case remains available in normal document flow.
 
-Use Porsanto to demonstrate reasoning about a complex workflow. Pair it with a recent shipped project if you can show delivery, engineering decisions, QA, and observed outcomes there. The combination would give a fuller picture of your current ability.
+## Recruiter assessment
 
-The most valuable additional evidence, if it exists in your notes, would be one concrete decision that changed after a stakeholder discussion: the original approach, the objection or constraint, the alternative, and your reason for choosing it. Add an earlier screen or sketch only if it is real. A newly drawn alternative must be labeled as a retrospective exploration.
+The shorter presentation preserves the useful senior-level signals: ownership, a financial state model, asynchronous approval, and a deliberate limit on automation. It lets the reader inspect the rules and original work without putting every detail in the reading path.
 
-Before implementation, test the credit/cash distinction and work through insufficient funds, rejected approval, beneficiary changes, and duplicate submissions. The new case lists these as future work. It does not imply that these states are already designed or tested.
+This remains evidence of design reasoning rather than shipped outcomes. Pairing it with a recent implemented project would provide stronger evidence of engineering collaboration, delivery, iteration, and observed results.
 
 ## Evidence boundaries
 
-- Ownership, final UI help from Mahsa, client, funding stop, split-expense references, and group/card decisions come from Negin’s answers.
-- The wallet rules, three allocation methods, one-time approval code, saved draft, manual release, and formula-builder constraint come from the existing published case and repository.
-- Testing with two companies and the associated positive feedback are excluded from the rewritten English page, as requested.
-- The reported 500+ participants are not presented as research participants, active users, or adoption. Their precise roles were not established.
-- Original screenshots are unchanged. Captions explain proposed behavior; they do not establish production enforcement.
-- This change rewrites the English Porsanto page and its English homepage summary. The Persian case and other projects retain their previous copy.
+Negin confirmed her ownership, Mahsa’s final UI help, Ofoogh Daro as the client, the funding constraint, shared-expense references, and the group/card decisions. Wallet rules, allocation methods, approval codes, drafts, the manual release design, and scope constraints come from the existing case and repository.
 
-## Validation and deployment
+The storyboard is illustrative. The original prioritization matrix records intended benefits and estimated priorities, not measured outcomes. The screens are proposed designs rather than evidence of production payment enforcement. The reported 500+ participants are not described as study participants, active users, or adoption.
 
-The existing ten rendering/localization checks pass, and all 18 static pages build. The English page was inspected at desktop and 390px phone width in dark and light mode. Section links resolve, images load, and the supporting disclosure opens without horizontal overflow.
+The earlier two-company usability-testing and positive-feedback claims remain excluded. Unconfirmed interview quotations and the testing artwork are not restored. Insufficient funds, rejected approvals, beneficiary changes, and duplicate submissions are future validation topics, not completed design or testing work.
 
-The small cPanel update archive contains only index.html, en/index.html, and en/work/porsanto/index.html. It relies on the existing assets already served by neginrajabi.com. Back up these three existing files before extracting the update into the document root. No server configuration or DNS change is needed for this content update.
+Only the English Porsanto page and its dedicated evidence controller change in this revision. The Persian case retains its previous content.
+
+## Validation and upload
+
+The rendering/localization checks and all 18 static pages build successfully. All seven evidence views were opened and closed. Images, viewport fit, mobile bottom-sheet anchoring, the borderless X, keyboard focus, Escape, zoom/panning, and both themes were reviewed. No horizontal page overflow or new-tab study links remain in the enhanced English page.
+
+The v2 cPanel archive contains en/work/porsanto/index.html and porsanto-evidence.js. It uses the existing study assets. Back up the corresponding current files, upload the archive to public_html, extract there, and reload the live page. Server configuration and DNS are unchanged.

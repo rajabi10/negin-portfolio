@@ -1,93 +1,69 @@
 <article class="pe-study">
 <div class="pe-hero">
+  <p class="pe-deck">Porsanto · Ofoogh Daro, Iran</p>
   <h1>Separating commission allocation from payment release</h1>
-  <p class="pe-deck">Porsanto · Commission management for Ofoogh Daro, Iran</p>
-  <p>I led research, stakeholder discussions, and product design for a commission platform. The central challenge was distinguishing a beneficiary’s assigned credit from money available to withdraw.</p>
-  <p class="pe-status">Design project · Not launched because of insufficient funding</p>
+  <p class="pe-lead">I led the design of a commission workflow that distinguishes assigned credit from money available to withdraw.</p>
+  <ul class="pc-tags pe-status-tags" aria-label="Project status"><li>Design stage</li><li>Not launched</li><li>Insufficient funding</li></ul>
 </div>
 
-<section class="pe-section pe-overview" aria-label="Project overview">
-  <dl class="pe-facts">
-    <div><dt>My responsibility</dt><dd>Research, stakeholder meetings, workflows, and screen design</dd></div>
-    <div><dt>Collaboration</dt><dd>Mahsa Motarjemi helped refine the UI at the end of the project.</dd></div>
-    <div><dt>Timeline</dt><dd>June to July and September to October 2024</dd></div>
+<section class="pe-section" aria-label="Project overview">
+  <dl class="pe-meta">
+    <div><dt>My role</dt><dd>Research, stakeholder meetings, workflows, and screen design</dd></div>
+    <div><dt>UI refinement</dt><dd>Mahsa Motarjemi helped refine the final UI.</dd></div>
+    <div><dt>Timeline</dt><dd>Jun to Jul and Sep to Oct 2024</dd></div>
   </dl>
-  <p class="pe-reading">The focus here: how an admin assigns credit, gets approval, and releases commissions. The wider product also included group management, an organization chart, and performance indicators.</p>
-  <figure class="pe-screen">
-    <a href="__ROOT__assets/cases/porsanto-en/screen-commission.webp" target="_blank" rel="noopener" aria-label="Open full-size commission workspace in a new tab"><img src="__ROOT__assets/cases/porsanto-en/screen-commission.webp" alt="Persian-language commission workspace showing beneficiaries, balances, and separate allocation and release actions" width="2000" height="1420" fetchpriority="high" decoding="async"></a>
-    <figcaption>The commission workspace brings beneficiaries, allocation and release records, and the two financial actions together. Product screens are in Persian; the explanations below describe their behavior.</figcaption>
-  </figure>
 </section>
 
-<nav class="pe-jumps" aria-label="Case study sections"><a href="#pe-problem">Problem</a><a href="#pe-model">Credit model</a><a href="#pe-allocation">Allocation &amp; approval</a><a href="#pe-release">Release &amp; scope</a><a href="#pe-outcome">Project status</a></nav>
+<nav class="pe-jumps" aria-label="Case study sections"><a href="#pe-problem">Problem</a><a href="#pe-model">Workflow</a><a href="#pe-decisions">Decisions</a><a href="#pe-outcome">Status</a></nav>
 
 <section class="pe-section" aria-labelledby="pe-problem">
-  <h2 id="pe-problem">A commission record needed to explain what happened to the money</h2>
-  <div class="pe-prose">
-    <p>The existing workflow relied on Excel records and follow-ups between marketing and finance. Recording a payment to a marketer did not make it clear whether the intended beneficiary had received their share.</p>
-    <p>I researched the workflow and discussed its requirements with stakeholders. I also studied shared-expense products: their way of dividing one amount between several people offered useful references for commission allocation.</p>
-    <p>That comparison helped me explore how to assign each person’s share. Porsanto also needed a separate decision about when those funds could be released, with finance involved in approval.</p>
-  </div>
+  <h2 id="pe-problem">A payment record did not tell the whole story</h2>
+  <p class="pe-reading">Excel records and follow-ups made it hard to track whether a beneficiary received their share. I researched the workflow with stakeholders and studied shared-expense products for ways to divide an amount between people.</p>
+  <button type="button" class="pe-evidence-button" data-evidence="context" disabled>Workflow context &amp; research <span aria-hidden="true">↗</span></button>
 </section>
 
 <section class="pe-section" aria-labelledby="pe-model">
-  <h2 id="pe-model">1. Keep assigned credit distinct from withdrawable funds</h2>
-  <div class="pe-prose">
-    <p>The proposed wallet allowed an admin to allocate credit backed by an uploaded check while waiting for it to clear. That made the difference between credit and cash central to the interaction.</p>
-    <p>I separated <strong>Allocate credit</strong> and <strong>Release credit</strong>. Allocation assigns a beneficiary’s share as non-withdrawable credit. Release is a separate, admin-controlled action, subject to available cash and check clearance.</p>
-  </div>
+  <h2 id="pe-model">Assigning credit and releasing funds are separate decisions</h2>
   <ol class="pe-flow" aria-label="Proposed commission workflow">
-    <li><strong>Prepare the allocation</strong><span>Select beneficiaries and divide the credit.</span></li>
-    <li><strong>Get finance approval</strong><span>Finalize non-withdrawable beneficiary credit.</span></li>
-    <li><strong>Release separately</strong><span>Check available funds and record the calculation.</span></li>
+    <li><span class="pe-label">01 · Prepare</span><h3>Divide the credit</h3><p>Select beneficiaries and assign their shares.</p></li>
+    <li><span class="pe-label">02 · Approve</span><h3>Confirm the allocation</h3><p>Finance approves non-withdrawable credit.</p></li>
+    <li><span class="pe-label">03 · Release</span><h3>Check available funds</h3><p>The admin releases funds separately, with calculation records.</p></li>
   </ol>
-  <figure class="pe-screen">
-    <a href="__ROOT__assets/cases/porsanto-en/screen-wallet.webp" target="_blank" rel="noopener" aria-label="Open full-size wallet design in a new tab"><img src="__ROOT__assets/cases/porsanto-en/screen-wallet.webp" alt="Wallet design displaying credit and cash balances used for allocation and release" width="1690" height="1202" loading="lazy" decoding="async"></a>
-    <figcaption>The wallet supports the distinction between credit available to allocate and funds available for release. These are proposed product rules, shown in the design.</figcaption>
+  <figure class="pe-workspace">
+    <button type="button" class="pe-screen-button" data-evidence="workspace" aria-label="Enlarge the commission workspace" disabled><span class="pe-screen-window"><img src="__ROOT__assets/cases/porsanto-en/screen-commission.webp" alt="Commission workspace with beneficiaries and separate allocation and release actions" width="2000" height="1420" loading="lazy" decoding="async"></span><span class="pe-screen-hint">View full workspace <span aria-hidden="true">↗</span></span></button>
+    <figcaption>The proposed workspace brings beneficiaries, records, and both financial actions together. Product UI is in Persian.</figcaption>
   </figure>
 </section>
 
-<section class="pe-section" aria-labelledby="pe-allocation">
-  <h2 id="pe-allocation">2. Support different splits and leave room for approval</h2>
-  <div class="pe-prose">
-    <p>I designed three allocation methods: equal shares, manually entered amounts, and proportional shares using a weight from 1 to 10 for each beneficiary. This gives admins a choice between a quick split and individual control.</p>
-    <p>The allocation page shows the wallet balance alongside the beneficiary amounts. Finance approves the allocation with a one-time code before it is finalized as non-withdrawable credit.</p>
-    <p>Approval can take time. I included a draft so the admin can prepare an allocation, review it with marketing and finance, and return to finalize it later.</p>
-  </div>
-  <figure class="pe-screen">
-    <a href="__ROOT__assets/cases/porsanto-en/screen-allocation.webp" target="_blank" rel="noopener" aria-label="Open full-size allocation design in a new tab"><img src="__ROOT__assets/cases/porsanto-en/screen-allocation.webp" alt="Credit allocation design with wallet balance, beneficiary amounts, allocation methods, and approval controls" width="1690" height="1512" loading="lazy" decoding="async"></a>
-    <figcaption>Read this screen through three decisions: check the available credit, choose how to divide it, then obtain approval. Saving a draft keeps preparation separate from finalization.</figcaption>
-  </figure>
+<section class="pe-section" aria-labelledby="pe-decisions">
+  <h2 id="pe-decisions">Three decisions behind the workflow</h2>
+  <ol class="pe-decisions">
+    <li><span class="pe-step" aria-hidden="true">01</span><div><h3>Credit is not available cash</h3><p>Check-backed credit can be allocated before clearance. Release depends on available cash and check clearance.</p><button type="button" class="pe-evidence-button" data-evidence="wallet" disabled>Wallet &amp; credit rules <span aria-hidden="true">↗</span></button></div></li>
+    <li><span class="pe-step" aria-hidden="true">02</span><div><h3>Prepare now, approve later</h3><p>Support equal, manual, or weighted shares. Save a draft while finance reviews the allocation.</p><button type="button" class="pe-evidence-button" data-evidence="allocation" disabled>Allocation &amp; approval <span aria-hidden="true">↗</span></button></div></li>
+    <li><span class="pe-step" aria-hidden="true">03</span><div><h3>Keep release controlled</h3><p>Keep release manual, with a calculation file explaining the amount. Defer the formula builder because of development complexity.</p><button type="button" class="pe-evidence-button" data-evidence="release" disabled>Release &amp; scope decisions <span aria-hidden="true">↗</span></button></div></li>
+  </ol>
 </section>
 
-<section class="pe-section" aria-labelledby="pe-release">
-  <h2 id="pe-release">3. Keep release manual within the first version’s scope</h2>
-  <div class="pe-prose">
-    <p>A formula builder would have added development complexity and time. The first version kept commission release manual and admin-controlled, with the option to upload a calculation file explaining the amount.</p>
-    <p>This left calculation work with the admin. The design provided a place to record the reasoning and retain supporting information for each beneficiary. It was a deliberate limit on automation within the project’s scope.</p>
-  </div>
-  <figure class="pe-screen">
-    <a href="__ROOT__assets/cases/porsanto-en/screen-release.webp" target="_blank" rel="noopener" aria-label="Open full-size release design in a new tab"><img src="__ROOT__assets/cases/porsanto-en/screen-release.webp" alt="Manual commission release design with beneficiary amounts and supporting calculation records" width="1690" height="1252" loading="lazy" decoding="async"></a>
-    <figcaption>The release design keeps the admin responsible for the amount and provides supporting records. The product did not launch, so the effect on errors or payment delays was not measured.</figcaption>
-  </figure>
+<section class="pe-section" aria-labelledby="pe-structure">
+  <h2 id="pe-structure">Choose structure around the task</h2>
+  <p class="pe-reading">Group cards exposed information and subgroup actions. The organization chart used an actionable tree to show relationships.</p>
+  <button type="button" class="pe-evidence-button" data-evidence="structure" disabled>Groups &amp; organization chart <span aria-hidden="true">↗</span></button>
 </section>
-
-<details class="pe-context">
-  <summary>Supporting decision: cards for groups, a tree for the organization chart</summary>
-  <div class="pe-context-body">
-    <p>The company had many groups and subgroups. I used cards to show each group’s information alongside Create subgroup and View subgroups actions. A full tree would have had to carry both the hierarchy and these operational details.</p>
-    <p>The organization chart served a different purpose. I kept that as an actionable tree to show relationships between marketers. The structure followed the task in each area.</p>
-    <figure class="pe-screen"><a href="__ROOT__assets/cases/porsanto-en/screen-groups-1.webp" target="_blank" rel="noopener" aria-label="Open full-size group cards in a new tab"><img src="__ROOT__assets/cases/porsanto-en/screen-groups-1.webp" alt="Group cards showing group information and subgroup actions" width="1226" height="872" loading="lazy" decoding="async"></a><figcaption>Group cards expose information and actions at the current level of the hierarchy.</figcaption></figure>
-    <figure class="pe-screen"><a href="__ROOT__assets/cases/porsanto-en/screen-orgchart.webp" target="_blank" rel="noopener" aria-label="Open full-size organization chart in a new tab"><img src="__ROOT__assets/cases/porsanto-en/screen-orgchart.webp" alt="Actionable organization tree displaying marketer relationships" width="1690" height="1200" loading="lazy" decoding="async"></a><figcaption>The organization chart preserves a tree where relationships are the main information.</figcaption></figure>
-  </div>
-</details>
 
 <section class="pe-section" aria-labelledby="pe-outcome">
-  <h2 id="pe-outcome">Where the project stopped, and what I would validate next</h2>
-  <div class="pe-prose">
-    <p>The project reached the design stage and did not launch because of insufficient funding. The screens demonstrate the proposed workflow; I cannot report adoption, fewer payment errors, or faster approvals.</p>
-    <p>The most valuable part of this work for me was translating commission rules into decisions an admin could make on screen: how much to assign, who needs to approve it, and when release is allowed.</p>
-    <p>Before implementation, I would validate whether marketing and finance users can distinguish allocated credit from withdrawable funds, resume a draft correctly, and explain why a release is unavailable. I would also work through insufficient funds, rejected approval, beneficiary changes, and duplicate submissions with the team. These are next steps, rather than completed testing.</p>
-  </div>
+  <h2 id="pe-outcome">Where the project stopped</h2>
+  <p class="pe-reading">Insufficient funding prevented launch. Next, I would validate the credit/cash distinction, draft recovery, and explanations for unavailable releases.</p>
+  <button type="button" class="pe-evidence-button" data-evidence="status" disabled>Project status &amp; validation plan <span aria-hidden="true">↗</span></button>
 </section>
+
+<dialog class="pe-dialog" id="pe-evidence-dialog" aria-labelledby="pe-dialog-title"><div class="pe-dialog-head"><h2 id="pe-dialog-title">Project evidence</h2><button type="button" class="pe-dialog-close" aria-label="Close evidence" autofocus><span aria-hidden="true">×</span></button></div><div class="pe-dialog-body"></div></dialog>
+<template id="pe-evidence-context" data-title="Workflow context &amp; research"><p class="pe-dialog-intro">I owned the research, stakeholder discussions, and design. Shared-expense products offered references for dividing amounts between people. This original storyboard illustrates the tracking problem; it is not a usability-test result.</p><div class="pe-story-grid"><figure class="pe-artifact pe-artifact-character"><div class="pe-artifact-viewport"><img src="__ROOT__assets/cases/porsanto-en/story-1.webp" alt="Illustrative scenario: a beneficiary asks about a late commission." width="446" height="671" loading="lazy" decoding="async"></div><button type="button" class="pe-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Illustrative scenario: a beneficiary asks about a late commission.</figcaption></figure><figure class="pe-artifact pe-artifact-character"><div class="pe-artifact-viewport"><img src="__ROOT__assets/cases/porsanto-en/story-2.webp" alt="The manager checks the payment records." width="734" height="828" loading="lazy" decoding="async"></div><button type="button" class="pe-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>The manager checks the payment records.</figcaption></figure><figure class="pe-artifact pe-artifact-character"><div class="pe-artifact-viewport"><img src="__ROOT__assets/cases/porsanto-en/story-3.webp" alt="A payment to a marketer does not establish receipt by the beneficiary." width="723" height="814" loading="lazy" decoding="async"></div><button type="button" class="pe-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>A payment to a marketer does not establish receipt by the beneficiary.</figcaption></figure><figure class="pe-artifact pe-artifact-character"><div class="pe-artifact-viewport"><img src="__ROOT__assets/cases/porsanto-en/story-4.webp" alt="The manager follows up with marketing and finance." width="722" height="814" loading="lazy" decoding="async"></div><button type="button" class="pe-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>The manager follows up with marketing and finance.</figcaption></figure></div><figure class="pe-artifact"><div class="pe-artifact-viewport"><img src="__ROOT__assets/cases/porsanto-en/research-shots.webp" alt="Original image documenting a research session." width="1844" height="729" loading="lazy" decoding="async"></div><button type="button" class="pe-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Original image documenting a research session.</figcaption></figure></template>
+<template id="pe-evidence-workspace" data-title="Commission workspace"><p class="pe-dialog-intro">The admin can search beneficiaries, view allocation and release reports, manage subgroup membership, and start either financial action. This is the full proposed design, rather than a production screen.</p><figure class="pe-artifact"><div class="pe-artifact-viewport"><img src="__ROOT__assets/cases/porsanto-en/screen-commission.webp" alt="The full commission workspace." width="2000" height="1420" loading="lazy" decoding="async"></div><button type="button" class="pe-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>The full commission workspace.</figcaption></figure></template>
+<template id="pe-evidence-wallet" data-title="Wallet &amp; credit rules"><p class="pe-dialog-intro">The proposed model distinguishes allocatable credit from available cash. An uploaded check can support allocation while pending; funds are released only with available cash and check clearance. These are design rules, not evidence of a live payment integration.</p><figure class="pe-artifact"><div class="pe-artifact-viewport"><img src="__ROOT__assets/cases/porsanto-en/screen-wallet.webp" alt="Wallet balances used for allocation and release." width="1690" height="1202" loading="lazy" decoding="async"></div><button type="button" class="pe-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Wallet balances used for allocation and release.</figcaption></figure></template>
+<template id="pe-evidence-allocation" data-title="Allocation &amp; approval"><p class="pe-dialog-intro">Admins can split credit equally, enter amounts manually, or assign each beneficiary a weight from 1 to 10. Finance approval uses a one-time code before finalization as non-withdrawable credit. Drafts preserve the allocation while marketing and finance review it.</p><figure class="pe-artifact"><div class="pe-artifact-viewport"><img src="__ROOT__assets/cases/porsanto-en/screen-allocation.webp" alt="The allocation design: balance, beneficiary shares, and approval controls." width="1690" height="1512" loading="lazy" decoding="async"></div><button type="button" class="pe-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>The allocation design: balance, beneficiary shares, and approval controls.</figcaption></figure></template>
+<template id="pe-evidence-release" data-title="Release &amp; scope decisions"><p class="pe-dialog-intro">Release stays manual and admin-controlled, with a supporting calculation file. A formula builder was deferred because of complexity and limited time. The original matrix records estimated priorities and intended benefits, rather than measured outcomes.</p><figure class="pe-artifact"><div class="pe-artifact-viewport"><img src="__ROOT__assets/cases/porsanto-en/screen-release.webp" alt="Manual release with supporting calculation records." width="1690" height="1252" loading="lazy" decoding="async"></div><button type="button" class="pe-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Manual release with supporting calculation records.</figcaption></figure><figure class="pe-artifact"><div class="pe-artifact-viewport"><img src="__ROOT__assets/cases/porsanto-en/matrix-desktop.webp" alt="The original prioritization matrix and deferred formula builder." width="2560" height="2176" loading="lazy" decoding="async"></div><button type="button" class="pe-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>The original prioritization matrix and deferred formula builder.</figcaption></figure><figure class="pe-artifact"><div class="pe-artifact-viewport"><img src="__ROOT__assets/cases/porsanto-en/screen-kpi.webp" alt="Performance indicators explored while formula-based calculation was deferred." width="2000" height="1284" loading="lazy" decoding="async"></div><button type="button" class="pe-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Performance indicators explored while formula-based calculation was deferred.</figcaption></figure></template>
+<template id="pe-evidence-structure" data-title="Group cards &amp; actionable organization tree"><p class="pe-dialog-intro">For many groups and subgroups, cards kept group information beside Create subgroup and View subgroups actions. The organization chart served a different task: showing marketer relationships through an actionable tree.</p><figure class="pe-artifact"><div class="pe-artifact-viewport"><img src="__ROOT__assets/cases/porsanto-en/screen-groups-1.webp" alt="Group cards with information and subgroup actions." width="1226" height="872" loading="lazy" decoding="async"></div><button type="button" class="pe-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Group cards with information and subgroup actions.</figcaption></figure><figure class="pe-artifact"><div class="pe-artifact-viewport"><img src="__ROOT__assets/cases/porsanto-en/screen-groups-2.webp" alt="Assigning beneficiaries and marketers to a subgroup." width="1226" height="870" loading="lazy" decoding="async"></div><button type="button" class="pe-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>Assigning beneficiaries and marketers to a subgroup.</figcaption></figure><figure class="pe-artifact"><div class="pe-artifact-viewport"><img src="__ROOT__assets/cases/porsanto-en/screen-orgchart.webp" alt="The actionable organization chart." width="1690" height="1200" loading="lazy" decoding="async"></div><button type="button" class="pe-image-zoom" data-image-zoom aria-pressed="false">Zoom image</button><figcaption>The actionable organization chart.</figcaption></figure></template>
+<template id="pe-evidence-status" data-title="Project status &amp; next validation"><p class="pe-dialog-intro">Not launched because of insufficient funding. The work reached design stage, so there are no production adoption, error-rate, or approval-speed results. These are next steps, rather than completed testing.</p><h3>What I would validate next</h3><ul class="pe-validation-list"><li>Can marketing and finance users distinguish assigned credit from withdrawable funds?</li><li>Can an admin resume a draft and understand why release is unavailable?</li><li>How should insufficient funds, rejected approvals, beneficiary changes, and duplicate submissions behave?</li></ul></template>
+<noscript><p class="pe-reading">View the full <a href="__ROOT__assets/cases/porsanto-en/screen-wallet.webp">wallet</a>, <a href="__ROOT__assets/cases/porsanto-en/screen-allocation.webp">allocation</a>, <a href="__ROOT__assets/cases/porsanto-en/screen-release.webp">release</a>, and <a href="__ROOT__assets/cases/porsanto-en/screen-orgchart.webp">organization chart</a> designs.</p></noscript>
+<script src="__ROOT__porsanto-evidence.js?v=20261110-1" defer></script>
 </article>
