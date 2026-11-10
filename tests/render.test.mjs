@@ -126,12 +126,13 @@ test('English Porsanto is the native responsive study while Persian keeps the or
   const project = projects.find(p => p.slug === 'porsanto');
   const en = renderPage({ lang: 'en', project, root: '../../../' });
   assert.ok(en.includes('class="pe-study"'));
-  assert.ok(en.includes('Streamlining Commission Management'));
+  assert.ok(en.includes('Separating commission allocation from payment release'));
   assert.ok(en.includes('../../../assets/cases/porsanto-en/screen-allocation.png') || en.includes('../../../assets/cases/porsanto-en/screen-allocation.webp'));
   assert.ok(en.includes('../../../fa/work/porsanto/'));
   assert.equal((en.match(/<h1[ >]/g) || []).length, 1);
   assert.ok(!en.includes('__ROOT__') && !en.includes('framer-'));
-  for (const text of ['Mahsa Motarjemi', 'How Might We Improve Commission Management?', 'Key Feedback', 'Moving Forward with What We’ve Learned']) assert.ok(en.includes(text), text);
+  for (const text of ['Mahsa Motarjemi', 'Ofoogh Daro', 'Not launched because of insufficient funding', 'These are next steps, rather than completed testing']) assert.ok(en.includes(text), text);
+  assert.ok(!en.includes('we ran usability tests') && !en.includes('Key Feedback'));
   const fa = renderPage({ lang: 'fa', project, root: '../../../' });
   assert.ok(!fa.includes('pe-study'));
   assert.ok(fa.includes('../../../assets/cases/'));
@@ -152,7 +153,7 @@ test('English Hesab.Link is the native responsive study while Persian keeps the 
 test('case study heroes carry no eyebrow label and the breadcrumb hides on small screens', () => {
   const en = renderPage({ lang: 'en', project: projects.find(p => p.slug === 'porsanto'), root: '../../../' });
   assert.ok(!en.includes('UI/UX case study · Commission management'));
-  assert.ok(en.includes('data-story-track'));
+  assert.ok(en.includes('aria-label="Case study sections"'));
   const bb = renderPage({ lang: 'en', project: projects.find(p => p.slug === 'bimehbazar'), root: '../../../' });
   assert.ok(!/bb-hero">\s*<p class="bb-eyebrow"/.test(bb));
   const css = readFileSync(new URL('../public/case-study.css', import.meta.url), 'utf8');

@@ -16,7 +16,7 @@ export const projects = [
   {
     slug: 'porsanto', name: 'Porsanto', image: 'porsanto-screen.png', tone: 'violet',
     source: 'https://neginrajabi.framer.website/work/porsanto',
-    en: { category: 'B2B · Financial workflows', title: 'Clarity in every payout.', description: 'A platform that helps marketing supervisors manage marketer payouts with clarity, control, and ease.', focus: 'Product design · Dashboard design', context: 'A user-first platform for marketing supervisors to manage payouts to marketers. The design goal is to make financial workflows clear, controllable, and easier to use.' },
+    en: { category: 'B2B · Financial workflows', title: 'From assigned credit to commission release.', description: 'Designing separate allocation, approval, and release workflows for Ofoogh Daro. Design stage; not launched due to insufficient funding.', focus: 'Research · Product design · Financial workflows', context: 'I led research, stakeholder discussions, and product design for Porsanto, focusing on the distinction between assigned commission credit and funds available for release.' },
     fa: { category: 'کسب‌وکار · فرایندهای مالی', title: 'شفافیت در هر پرداخت.', description: 'پلتفرمی برای مدیریت شفاف و آسان پرداخت‌های بازاریابان، با کنترل بیشتر برای سرپرستان بازاریابی.', focus: 'طراحی محصول · طراحی داشبورد', context: 'پلتفرمی با رویکرد کاربرمحور برای مدیریت پرداخت به بازاریابان توسط سرپرستان بازاریابی. هدف طراحی، ایجاد فرایندی شفاف، قابل‌کنترل و ساده برای پرداخت‌هاست.' }
   },
   {

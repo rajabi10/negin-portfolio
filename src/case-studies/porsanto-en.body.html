@@ -1,194 +1,93 @@
 <article class="pe-study">
 <div class="pe-hero">
-  <h1>Streamlining Commission Management: Transparent, Trackable Payments for Marketing Companies</h1>
+  <h1>Separating commission allocation from payment release</h1>
+  <p class="pe-deck">Porsanto · Commission management for Ofoogh Daro, Iran</p>
+  <p>I led research, stakeholder discussions, and product design for a commission platform. The central challenge was distinguishing a beneficiary’s assigned credit from money available to withdraw.</p>
+  <p class="pe-status">Design project · Not launched because of insufficient funding</p>
 </div>
-<section class="pe-intro" aria-labelledby="pe-challenge">
-  <div class="pe-intro-art"><img class="pe-ink" src="__ROOT__assets/cases/porsanto-en/hero.webp" alt="" width="455" height="482" fetchpriority="high"></div>
-  <div class="pe-intro-copy">
-    <h2 id="pe-challenge">When Money Goes Missing: The Commission Management Challenge</h2>
-    <p>Managing commissions is a major challenge for marketing companies. Marketers and beneficiaries face <strong>late payments</strong>, <strong>unclear commissions</strong>, and difficulty <strong>tracking their share</strong>. These issues reduce motivation and productivity and increase dissatisfaction. This project aims to design a <strong>commission management platform</strong> that makes <strong>allocation and payment</strong> transparent and accurate.</p>
-  </div>
-</section>
-<section class="pe-facts" aria-label="Project information">
-  <dl>
-    <div><dt>Product team</dt><dd>Negin Rajabi</dd><dd>Mahsa Motarjemi</dd></div>
-    <div><dt>Role</dt><dd>UI &amp; UX design</dd><dd>User research</dd><dd>Product thinking</dd></div>
-    <div><dt>Timeline</dt><dd>Jun–Jul ’24</dd><dd>Sep–Oct ’24</dd></div>
+
+<section class="pe-section pe-overview" aria-label="Project overview">
+  <dl class="pe-facts">
+    <div><dt>My responsibility</dt><dd>Research, stakeholder meetings, workflows, and screen design</dd></div>
+    <div><dt>Collaboration</dt><dd>Mahsa Motarjemi helped refine the UI at the end of the project.</dd></div>
+    <div><dt>Timeline</dt><dd>June to July and September to October 2024</dd></div>
   </dl>
-  <div class="pe-brand"><img src="__ROOT__assets/cases/porsanto-en/wordmark.webp" alt="Porsanto" width="550" height="346" loading="lazy" decoding="async"></div>
+  <p class="pe-reading">The focus here: how an admin assigns credit, gets approval, and releases commissions. The wider product also included group management, an organization chart, and performance indicators.</p>
+  <figure class="pe-screen">
+    <a href="__ROOT__assets/cases/porsanto-en/screen-commission.webp" target="_blank" rel="noopener" aria-label="Open full-size commission workspace in a new tab"><img src="__ROOT__assets/cases/porsanto-en/screen-commission.webp" alt="Persian-language commission workspace showing beneficiaries, balances, and separate allocation and release actions" width="2000" height="1420" fetchpriority="high" decoding="async"></a>
+    <figcaption>The commission workspace brings beneficiaries, allocation and release records, and the two financial actions together. Product screens are in Persian; the explanations below describe their behavior.</figcaption>
+  </figure>
 </section>
-<section class="pe-section" aria-labelledby="pe-story">
-  <div class="pe-storytrack" data-story-track>
-    <div class="pe-storysticky">
-      <div class="pe-head"><p class="pe-eyebrow">Storyboard</p><h2 id="pe-story">A New Day, the Same Old Problems</h2></div>
-      <ol class="pe-story" aria-label="Storyboard in four scenes"><li class="pe-scene pe-scene-1"><div class="pe-scene-art"><img src="__ROOT__assets/cases/porsanto-en/story-1.webp" alt="A beneficiary calling about a late commission" width="446" height="671" loading="lazy" decoding="async"></div><p class="pe-bubble"><strong>Hello, Mr. Mohammadi.</strong> My <strong>commission</strong> was due yesterday under our agreement. I called today, but they said it <strong>hasn’t been paid</strong> and asked me to follow up with you.<span class="pe-trail" aria-hidden="true"></span></p></li><li class="pe-scene pe-scene-2"><div class="pe-scene-art"><img src="__ROOT__assets/cases/porsanto-en/story-2.webp" alt="The marketing manager frowning at an Excel sheet on his laptop" width="734" height="828" loading="lazy" decoding="async"></div><p class="pe-bubble">How could their commission be unpaid? I remember <strong>paying the marketer the full amount owed to the beneficiaries</strong>. The <strong>record must be in Excel</strong>!<span class="pe-trail" aria-hidden="true"></span></p></li><li class="pe-scene pe-scene-3"><div class="pe-scene-art"><img src="__ROOT__assets/cases/porsanto-en/story-3.webp" alt="The marketing manager looking worried at his laptop" width="723" height="814" loading="lazy" decoding="async"></div><p class="pe-bubble">Oh no! The <strong>money I gave the marketer still hasn’t reached the beneficiary</strong>! I have to check such <strong>important data</strong> here — <strong>everything is a mess</strong>.<span class="pe-trail" aria-hidden="true"></span></p></li><li class="pe-scene pe-scene-4"><div class="pe-scene-art"><img src="__ROOT__assets/cases/porsanto-en/story-4.webp" alt="The marketing manager thinking about what to do next" width="722" height="814" loading="lazy" decoding="async"></div><p class="pe-bubble">I need to <strong>ask the marketer</strong> why the beneficiary hasn’t been paid, then <strong>check with finance</strong> to get it transferred right away. <strong>I wish a system could track all these steps.</strong><span class="pe-trail" aria-hidden="true"></span></p></li></ol>
-    </div>
-  </div>
-</section>
-<script>
-(function () {
-  var track = document.querySelector('[data-story-track]');
-  if (!track) return;
-  var sticky = track.firstElementChild;
-  var rail = track.querySelector('.pe-story');
-  var mq = matchMedia('(max-width:760px)');
-  var rm = matchMedia('(prefers-reduced-motion: reduce)');
-  var extra = 0, active = false, raf = 0;
-  function apply() {
-    if (!active) return;
-    var range = track.offsetHeight - sticky.offsetHeight;
-    if (range < 1) return;
-    var p = Math.min(1, Math.max(0, -track.getBoundingClientRect().top / range));
-    rail.scrollLeft = p * extra;
-  }
-  function onScroll() { if (active && !raf) raf = requestAnimationFrame(function () { raf = 0; apply(); }); }
-  function measure() {
-    track.classList.remove('pe-pinned'); track.style.height = '';
-    active = false;
-    if (!mq.matches || rm.matches) { return; }
-    rail.scrollLeft = 0;
-    extra = rail.scrollWidth - rail.clientWidth;
-    if (extra < 40) return;
-    track.classList.add('pe-pinned');
-    track.style.height = (sticky.offsetHeight + extra) + 'px';
-    active = true; apply();
-  }
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', measure);
-  if (mq.addEventListener) { mq.addEventListener('change', measure); rm.addEventListener('change', measure); }
-  addEventListener('load', measure);
-  measure();
-})();
-</script>
-<section class="pe-section" aria-labelledby="pe-research">
-  <div class="pe-split">
-    <div>
-      <div class="pe-head"><p class="pe-eyebrow">Research</p><h2 id="pe-research">Always on the Run: Understanding Real User Needs</h2></div>
-      <div class="pe-card"><p>By gathering data and talking with <strong>marketing managers</strong> involved in commission payments, we identified different behavioral patterns. This research led us to <strong>create a persona</strong> representing the range of behaviors among managers at commission-based marketing companies.</p></div>
-    </div>
-    <div class="pe-art"><img class="pe-ink" src="__ROOT__assets/cases/porsanto-en/research.webp" alt="" width="809" height="747" loading="lazy" decoding="async"></div>
-  </div>
-  <figure class="pe-wide"><img src="__ROOT__assets/cases/porsanto-en/research-shots.webp" alt="Research notes and data gathered from marketing managers" width="1844" height="729" loading="lazy" decoding="async"></figure>
-</section>
-<section class="pe-section" aria-labelledby="pe-quotes">
-  <div class="pe-head"><p class="pe-eyebrow">Quotes</p><h2 id="pe-quotes">3 Quotes from 3 Interview Participants</h2></div>
-  <figure class="pe-quotes-fig"><picture><source media="(max-width:760px)" srcset="__ROOT__assets/cases/porsanto-en/quotes-mobile.webp"><img src="__ROOT__assets/cases/porsanto-en/quotes-desktop.webp" alt="Three interview quotes in hand-drawn speech bubbles with participant portraits" width="2560" height="670" loading="lazy" decoding="async"></picture></figure>
-  <div class="pe-hidden"><blockquote><p>“<strong>Reviewing and approving commissions takes too long</strong>. Without <strong>clear reports</strong>, we spend hours <strong>resolving disputes</strong>. Sometimes <strong>money paid to a marketer never reaches the beneficiaries</strong>, and we have <strong>no central report to track it</strong>!”</p></blockquote><blockquote><p>“Our sales team expects to see commissions <strong>in real time</strong>, but we still use <strong>manual methods</strong>. These <strong>delays</strong> make them <strong>doubt the system’s accuracy and transparency</strong>.”</p></blockquote><blockquote><p>“Managing commission payments is a <strong>nightmare</strong>! Without a <strong>centralized system</strong>, I have to check <strong>multiple Excel sheets</strong>. I’m always <strong>worried</strong> I’ll <strong>miscalculate</strong> or <strong>miss a payment</strong>.”</p></blockquote></div>
-</section>
-<section class="pe-section" aria-labelledby="pe-insights">
-  <div class="pe-head"><p class="pe-eyebrow">Insights</p><h2 id="pe-insights">Interview Insights That Shaped Our Thinking</h2></div>
-  <div class="pe-insights-wrap">
-    <div class="pe-insights-art"><img class="pe-ink" src="__ROOT__assets/cases/porsanto-en/insights.webp" alt="" width="544" height="649" loading="lazy" decoding="async"></div>
-    <div class="pe-insights-grid"><article class="pe-card"><h3>Trust Gaps Between Sales and Finance</h3><p>Outdated tracking methods leave sales teams <strong>questioning commission accuracy</strong>, causing <strong>dissatisfaction and tense interactions with marketing and finance</strong>.</p></article><article class="pe-card"><h3>Transparency &amp; Automation Gaps</h3><p>Commission managers struggle with <strong>manual processes</strong> that lead to <strong>calculation errors</strong>, <strong>delays</strong>, and <strong>inefficient commission distribution</strong>. A <strong>transparent, automated system</strong> is essential.</p></article><article class="pe-card"><h3>Scaling Challenges for Growing Teams</h3><p>As companies <strong>grow</strong>, <strong>commission structures become more complex</strong> and existing systems cannot keep up. This makes <strong>commission payment management</strong> harder for <strong>marketing managers</strong>.</p></article><article class="pe-card"><h3>Complex Approvals Slow Payments</h3><p><strong>Inefficient commission approvals</strong> prolong the process and <strong>increase the marketing team’s workload</strong>. Payments are <strong>delayed</strong> or <strong>go missing</strong>, reducing <strong>employee motivation</strong>.</p></article></div>
+
+<nav class="pe-jumps" aria-label="Case study sections"><a href="#pe-problem">Problem</a><a href="#pe-model">Credit model</a><a href="#pe-allocation">Allocation &amp; approval</a><a href="#pe-release">Release &amp; scope</a><a href="#pe-outcome">Project status</a></nav>
+
+<section class="pe-section" aria-labelledby="pe-problem">
+  <h2 id="pe-problem">A commission record needed to explain what happened to the money</h2>
+  <div class="pe-prose">
+    <p>The existing workflow relied on Excel records and follow-ups between marketing and finance. Recording a payment to a marketer did not make it clear whether the intended beneficiary had received their share.</p>
+    <p>I researched the workflow and discussed its requirements with stakeholders. I also studied shared-expense products: their way of dividing one amount between several people offered useful references for commission allocation.</p>
+    <p>That comparison helped me explore how to assign each person’s share. Porsanto also needed a separate decision about when those funds could be released, with finance involved in approval.</p>
   </div>
 </section>
-<section class="pe-section" aria-labelledby="pe-persona">
-  <div class="pe-head"><p class="pe-eyebrow">Persona</p><h2 id="pe-persona">Behind the Commissions: Understanding the Managers</h2></div>
-  <article class="pe-card pe-persona">
-    <div class="pe-persona-art"><img src="__ROOT__assets/cases/porsanto-en/persona.webp" alt="Marketing manager illustration" width="418" height="363" loading="lazy" decoding="async"></div>
-    <div>
-      <h3>Marketing Admin — Commission Manager</h3>
-      <p>A <strong>busy marketing manager</strong> who handles commissions for marketers and beneficiaries, but faces <strong>poor transparency</strong>, <strong>hard-to-track payments</strong>, and <strong>complex manual processes</strong> that make allocation time-consuming.</p>
-    </div>
-  </article>
+
+<section class="pe-section" aria-labelledby="pe-model">
+  <h2 id="pe-model">1. Keep assigned credit distinct from withdrawable funds</h2>
+  <div class="pe-prose">
+    <p>The proposed wallet allowed an admin to allocate credit backed by an uploaded check while waiting for it to clear. That made the difference between credit and cash central to the interaction.</p>
+    <p>I separated <strong>Allocate credit</strong> and <strong>Release credit</strong>. Allocation assigns a beneficiary’s share as non-withdrawable credit. Release is a separate, admin-controlled action, subject to available cash and check clearance.</p>
+  </div>
+  <ol class="pe-flow" aria-label="Proposed commission workflow">
+    <li><strong>Prepare the allocation</strong><span>Select beneficiaries and divide the credit.</span></li>
+    <li><strong>Get finance approval</strong><span>Finalize non-withdrawable beneficiary credit.</span></li>
+    <li><strong>Release separately</strong><span>Check available funds and record the calculation.</span></li>
+  </ol>
+  <figure class="pe-screen">
+    <a href="__ROOT__assets/cases/porsanto-en/screen-wallet.webp" target="_blank" rel="noopener" aria-label="Open full-size wallet design in a new tab"><img src="__ROOT__assets/cases/porsanto-en/screen-wallet.webp" alt="Wallet design displaying credit and cash balances used for allocation and release" width="1690" height="1202" loading="lazy" decoding="async"></a>
+    <figcaption>The wallet supports the distinction between credit available to allocate and funds available for release. These are proposed product rules, shown in the design.</figcaption>
+  </figure>
 </section>
-<section class="pe-section" aria-labelledby="pe-hmw">
-  <div class="pe-head"><p class="pe-eyebrow">HMW</p><h2 id="pe-hmw">How Might We Improve Commission Management?</h2></div>
-  <div class="pe-hmw-wrap">
-    <div class="pe-hmw-art"><img class="pe-ink" src="__ROOT__assets/cases/porsanto-en/hmw.webp" alt="" width="532" height="799" loading="lazy" decoding="async"></div>
-    <ol class="pe-hmw-cards"><li><span class="pe-hmw-num" aria-hidden="true">1</span><p>How might we make commission calculation and distribution more transparent and automated to prevent errors, delays, and missing payments?</p></li><li><span class="pe-hmw-num" aria-hidden="true">2</span><p>How might we build trust between sales and finance so teams have more confidence in commission accuracy and feel less dissatisfied?</p></li><li><span class="pe-hmw-num" aria-hidden="true">3</span><p>How might we simplify and speed up commission approvals so payments arrive on time, funds are allocated correctly, and teams stay motivated?</p></li><li><span class="pe-hmw-num" aria-hidden="true">4</span><p>How might we scale the commission system so managing and tracking payments stays accurate and efficient as the company grows?</p></li></ol>
+
+<section class="pe-section" aria-labelledby="pe-allocation">
+  <h2 id="pe-allocation">2. Support different splits and leave room for approval</h2>
+  <div class="pe-prose">
+    <p>I designed three allocation methods: equal shares, manually entered amounts, and proportional shares using a weight from 1 to 10 for each beneficiary. This gives admins a choice between a quick split and individual control.</p>
+    <p>The allocation page shows the wallet balance alongside the beneficiary amounts. Finance approves the allocation with a one-time code before it is finalized as non-withdrawable credit.</p>
+    <p>Approval can take time. I included a draft so the admin can prepare an allocation, review it with marketing and finance, and return to finalize it later.</p>
   </div>
+  <figure class="pe-screen">
+    <a href="__ROOT__assets/cases/porsanto-en/screen-allocation.webp" target="_blank" rel="noopener" aria-label="Open full-size allocation design in a new tab"><img src="__ROOT__assets/cases/porsanto-en/screen-allocation.webp" alt="Credit allocation design with wallet balance, beneficiary amounts, allocation methods, and approval controls" width="1690" height="1512" loading="lazy" decoding="async"></a>
+    <figcaption>Read this screen through three decisions: check the available credit, choose how to divide it, then obtain approval. Saving a draft keeps preparation separate from finalization.</figcaption>
+  </figure>
 </section>
-<section class="pe-section" aria-labelledby="pe-ideation">
-  <div class="pe-head"><p class="pe-eyebrow">Ideation</p><h2 id="pe-ideation">How Can We Address These Needs?</h2></div>
-  <ul class="pe-needs"><li class="pe-dot-trust">Build trust and accuracy in commission payments</li><li class="pe-dot-auto">Transparent, automated commission calculation and distribution</li><li class="pe-dot-scale">Scale commission management efficiently as the company grows</li></ul>
-  <figure class="pe-matrix-fig"><picture><source media="(max-width:760px)" srcset="__ROOT__assets/cases/porsanto-en/matrix-mobile.webp"><img src="__ROOT__assets/cases/porsanto-en/matrix-desktop.webp" alt="Impact and effort prioritization matrix with idea sticky notes and hand-drawn characters" width="2560" height="2176" loading="lazy" decoding="async"></picture><img class="pe-matrix-char" src="__ROOT__assets/cases/porsanto-en/matrix-character.webp" alt="" width="412" height="414" loading="lazy" decoding="async"></figure>
-  <div class="pe-hidden"><h3>High impact · Low effort</h3><ul><li class="pe-dot-scale">Let admins define KPIs to track marketer performance</li><li class="pe-dot-scale">Build a marketing org chart</li><li class="pe-dot-auto">Create groups that fit company needs</li><li class="pe-dot-auto">Assign marketers to groups to track performance</li><li class="pe-dot-trust">Let admins allocate non-withdrawable credit to beneficiaries, preventing funds from going missing through marketers and building trust in the company</li><li class="pe-dot-trust">Release credit with finance approval for transparency</li></ul><h3>High impact · High effort</h3><ul><li class="pe-dot-scale">Build a formula-based commission calculation system</li></ul></div>
+
+<section class="pe-section" aria-labelledby="pe-release">
+  <h2 id="pe-release">3. Keep release manual within the first version’s scope</h2>
+  <div class="pe-prose">
+    <p>A formula builder would have added development complexity and time. The first version kept commission release manual and admin-controlled, with the option to upload a calculation file explaining the amount.</p>
+    <p>This left calculation work with the admin. The design provided a place to record the reasoning and retain supporting information for each beneficiary. It was a deliberate limit on automation within the project’s scope.</p>
+  </div>
+  <figure class="pe-screen">
+    <a href="__ROOT__assets/cases/porsanto-en/screen-release.webp" target="_blank" rel="noopener" aria-label="Open full-size release design in a new tab"><img src="__ROOT__assets/cases/porsanto-en/screen-release.webp" alt="Manual commission release design with beneficiary amounts and supporting calculation records" width="1690" height="1252" loading="lazy" decoding="async"></a>
+    <figcaption>The release design keeps the admin responsible for the amount and provides supporting records. The product did not launch, so the effect on errors or payment delays was not measured.</figcaption>
+  </figure>
 </section>
-<section class="pe-section" aria-labelledby="pe-solution">
-  <div class="pe-split">
-    <div>
-      <div class="pe-head"><p class="pe-eyebrow">Solution</p><h2 id="pe-solution">Choosing the Right Solution for the Business</h2></div>
-      <div class="pe-card"><p>We selected all <strong>high-impact, low-effort</strong> ideas to address marketing managers’ main problems. The one <strong>high-impact, high-effort</strong> idea — a <strong>unified system</strong> for <strong>accurate marketer commission calculations</strong> — had strong potential. However, the technical team <strong>deferred it due to complexity and limited time</strong>, to be developed at a more suitable stage.</p></div>
-    </div>
-    <div class="pe-art"><img class="pe-ink" src="__ROOT__assets/cases/porsanto-en/solution.webp" alt="" width="694" height="750" loading="lazy" decoding="async"></div>
+
+<details class="pe-context">
+  <summary>Supporting decision: cards for groups, a tree for the organization chart</summary>
+  <div class="pe-context-body">
+    <p>The company had many groups and subgroups. I used cards to show each group’s information alongside Create subgroup and View subgroups actions. A full tree would have had to carry both the hierarchy and these operational details.</p>
+    <p>The organization chart served a different purpose. I kept that as an actionable tree to show relationships between marketers. The structure followed the task in each area.</p>
+    <figure class="pe-screen"><a href="__ROOT__assets/cases/porsanto-en/screen-groups-1.webp" target="_blank" rel="noopener" aria-label="Open full-size group cards in a new tab"><img src="__ROOT__assets/cases/porsanto-en/screen-groups-1.webp" alt="Group cards showing group information and subgroup actions" width="1226" height="872" loading="lazy" decoding="async"></a><figcaption>Group cards expose information and actions at the current level of the hierarchy.</figcaption></figure>
+    <figure class="pe-screen"><a href="__ROOT__assets/cases/porsanto-en/screen-orgchart.webp" target="_blank" rel="noopener" aria-label="Open full-size organization chart in a new tab"><img src="__ROOT__assets/cases/porsanto-en/screen-orgchart.webp" alt="Actionable organization tree displaying marketer relationships" width="1690" height="1200" loading="lazy" decoding="async"></a><figcaption>The organization chart preserves a tree where relationships are the main information.</figcaption></figure>
   </div>
-  <div class="pe-art pe-art-center"><img class="pe-ink" src="__ROOT__assets/cases/porsanto-en/solution-2.webp" alt="" width="854" height="848" loading="lazy" decoding="async"></div>
-</section>
-<section class="pe-section pe-design" aria-labelledby="pe-design">
-  <div class="pe-head"><p class="pe-eyebrow">Design &amp; Develop</p><h2 id="pe-design">Turning Ideas into Design Challenges</h2></div>
-  <div class="pe-feature">
-    <h3>Dashboard</h3>
-    <div class="pe-walk pe-walk-tags"><figure class="pe-screen"><a href="__ROOT__assets/cases/porsanto-en/screen-dashboard.webp" target="_blank" rel="noopener" aria-label="Open full-size screen: Commission management dashboard"><img src="__ROOT__assets/cases/porsanto-en/screen-dashboard.webp" alt="Commission management dashboard" width="2000" height="1422" loading="lazy" decoding="async"></a></figure><ol class="pe-notes"><li><span class="pe-num" aria-hidden="true">1</span><div>Company products</div></li><li><span class="pe-num" aria-hidden="true">2</span><div>Total beneficiaries</div></li><li><span class="pe-num" aria-hidden="true">3</span><div>Company marketers</div></li><li><span class="pe-num" aria-hidden="true">4</span><div>Active groups</div></li></ol></div>
+</details>
+
+<section class="pe-section" aria-labelledby="pe-outcome">
+  <h2 id="pe-outcome">Where the project stopped, and what I would validate next</h2>
+  <div class="pe-prose">
+    <p>The project reached the design stage and did not launch because of insufficient funding. The screens demonstrate the proposed workflow; I cannot report adoption, fewer payment errors, or faster approvals.</p>
+    <p>The most valuable part of this work for me was translating commission rules into decisions an admin could make on screen: how much to assign, who needs to approve it, and when release is allowed.</p>
+    <p>Before implementation, I would validate whether marketing and finance users can distinguish allocated credit from withdrawable funds, resume a draft correctly, and explain why a release is unavailable. I would also work through insufficient funds, rejected approval, beneficiary changes, and duplicate submissions with the team. These are next steps, rather than completed testing.</p>
   </div>
-  <div class="pe-feature">
-    <h3>Wallet and credit</h3>
-    <div class="pe-walk "><figure class="pe-screen"><a href="__ROOT__assets/cases/porsanto-en/screen-wallet.webp" target="_blank" rel="noopener" aria-label="Open full-size screen: Wallet and credit overview"><img src="__ROOT__assets/cases/porsanto-en/screen-wallet.webp" alt="Wallet and credit overview" width="1690" height="1202" loading="lazy" decoding="async"></a></figure><ol class="pe-notes"><li><span class="pe-num" aria-hidden="true">1</span><div>Allocatable credit = remaining credit + admin cash balance</div></li><li><span class="pe-num" aria-hidden="true">2</span><div>Total credit the admin has allocated to beneficiaries</div></li><li><span class="pe-num" aria-hidden="true">3</span><div>To increase credit, users upload a check and receive credit for the same amount. They can allocate this credit to beneficiaries while waiting for the check to clear.</div></li><li><span class="pe-num" aria-hidden="true">4</span><div>Users can also top up their wallet with a reference-based bank deposit to allocate and release funds. Credit can only be released when cash is available in the wallet and the check has cleared.</div></li></ol></div>
-  </div>
-  <div class="pe-feature">
-    <h3>Groups and Subgroups</h3>
-    <div class="pe-card"><p>Admins can define <strong>groups and their subgroups</strong>, add the relevant <strong>beneficiaries</strong> to each subgroup, and assign their chosen <strong>marketers</strong> to it.</p></div>
-    <div class="pe-pair">
-      <figure class="pe-screen"><a href="__ROOT__assets/cases/porsanto-en/screen-groups-1.webp" target="_blank" rel="noopener" aria-label="Open full-size screen: Groups and subgroups administration interface"><img src="__ROOT__assets/cases/porsanto-en/screen-groups-1.webp" alt="Groups and subgroups administration interface" width="1226" height="872" loading="lazy" decoding="async"></a></figure>
-      <figure class="pe-screen"><a href="__ROOT__assets/cases/porsanto-en/screen-groups-2.webp" target="_blank" rel="noopener" aria-label="Open full-size screen: Assigning beneficiaries and marketers to a subgroup"><img src="__ROOT__assets/cases/porsanto-en/screen-groups-2.webp" alt="Assigning beneficiaries and marketers to a subgroup" width="1226" height="870" loading="lazy" decoding="async"></a></figure>
-    </div>
-  </div>
-  <div class="pe-feature">
-    <h3>Commission Management</h3>
-    <div class="pe-card">
-      <p>Once subgroups are created and the relevant beneficiaries and marketers are added, Commission Management becomes the admin’s key workspace.</p>
-      <ul class="pe-checks">
-        <li>Release credit</li><li>Allocate credit</li><li>Search beneficiaries</li>
-        <li>View financial reports (allocations and releases)</li><li>Add a beneficiary to a subgroup</li><li>Remove a beneficiary</li>
-      </ul>
-    </div>
-    <div class="pe-walk pe-walk-full "><figure class="pe-screen"><a href="__ROOT__assets/cases/porsanto-en/screen-commission.webp" target="_blank" rel="noopener" aria-label="Open full-size screen: Commission management data table"><img src="__ROOT__assets/cases/porsanto-en/screen-commission.webp" alt="Commission management data table" width="2000" height="1420" loading="lazy" decoding="async"></a></figure></div>
-  </div>
-  <div class="pe-feature">
-    <h3>Allocating credit</h3>
-    <div class="pe-walk "><figure class="pe-screen"><a href="__ROOT__assets/cases/porsanto-en/screen-allocation.webp" target="_blank" rel="noopener" aria-label="Open full-size screen: Credit allocation interface"><img src="__ROOT__assets/cases/porsanto-en/screen-allocation.webp" alt="Credit allocation interface" width="1690" height="1512" loading="lazy" decoding="async"></a></figure><ol class="pe-notes"><li><span class="pe-num" aria-hidden="true">1</span><div>The allocation page shows the admin’s wallet and available credit.</div></li><li><span class="pe-num" aria-hidden="true">2</span><div>Admins can allocate available credit to subgroup beneficiaries in three ways: <strong>Equal</strong> — wallet credit is automatically split equally among all beneficiaries. <strong>Manual</strong> — the admin assigns each beneficiary’s credit directly in the list. <strong>Weighted</strong> — each beneficiary receives a weight from 1 to 10, and credit is allocated from the wallet in proportion to these weights.</div></li><li><span class="pe-num" aria-hidden="true">3</span><div>An allocation is finalized only after the finance manager approves it using a one-time code. Approval ensures all teams agree on the allocation: the credit is deposited as non-withdrawable funds for beneficiaries, so both finance and marketing managers must confirm that it is allocated correctly.</div></li><li><span class="pe-num" aria-hidden="true">4</span><div>Finance approval may take time, so admins can save an allocation draft, review it with managers, and make a final decision later.</div></li></ol></div>
-  </div>
-  <div class="pe-feature">
-    <h3>Releasing commissions</h3>
-    <div class="pe-walk pe-walk-text">
-      <figure class="pe-screen"><a href="__ROOT__assets/cases/porsanto-en/screen-release.webp" target="_blank" rel="noopener" aria-label="Open full-size screen: Commission release management interface"><img src="__ROOT__assets/cases/porsanto-en/screen-release.webp" alt="Commission release management interface" width="1690" height="1252" loading="lazy" decoding="async"></a></figure>
-      <p>Releasing commissions is a critical process for marketing companies, so we kept it fully manual and admin-controlled. For transparency, the admin can explain each release in a file and upload the calculation. Beneficiaries can understand how their payment was calculated, building trust and visibility into progress. The marketing team also retains supporting records for every beneficiary.</p>
-    </div>
-  </div>
-  <div class="pe-feature">
-    <h3>Organization chart</h3>
-    <div class="pe-walk pe-walk-text">
-      <figure class="pe-screen"><a href="__ROOT__assets/cases/porsanto-en/screen-orgchart.webp" target="_blank" rel="noopener" aria-label="Open full-size screen: Marketing organization chart interface"><img src="__ROOT__assets/cases/porsanto-en/screen-orgchart.webp" alt="Marketing organization chart interface" width="1690" height="1200" loading="lazy" decoding="async"></a></figure>
-      <p>To keep commission management scalable and efficient as companies grow, we let marketing companies define their marketers’ org charts. Frequent organizational changes can then be reflected more simply and easily.</p>
-    </div>
-  </div>
-  <div class="pe-feature">
-    <h3>Defining Performance Indicators</h3>
-    <div class="pe-card"><p>This platform manages beneficiary commissions, but a formula builder would take time to develop. We therefore introduced internal and external performance indicators for marketing managers. These let them track marketer performance and support commission calculations until the formula-based system is ready.</p></div>
-    <div class="pe-walk pe-walk-full "><figure class="pe-screen"><a href="__ROOT__assets/cases/porsanto-en/screen-kpi.webp" target="_blank" rel="noopener" aria-label="Open full-size screen: Performance indicators management interface"><img src="__ROOT__assets/cases/porsanto-en/screen-kpi.webp" alt="Performance indicators management interface" width="2000" height="1284" loading="lazy" decoding="async"></a></figure></div>
-  </div>
-</section>
-<section class="pe-section" aria-labelledby="pe-testing">
-  <div class="pe-split">
-    <div>
-      <div class="pe-head"><p class="pe-eyebrow">Testing</p><h2 id="pe-testing">From Ideas to Real User Validation</h2></div>
-      <div class="pe-card"><p>To evaluate the commission system’s usability and acceptance, we ran usability tests with two marketing companies. Marketing and finance managers used the prototype to complete commission allocation and release flows, then shared their experiences with us.</p></div>
-    </div>
-    <div class="pe-art pe-art-sm"><img class="pe-ink" src="__ROOT__assets/cases/porsanto-en/testing.webp" alt="" width="405" height="637" loading="lazy" decoding="async"></div>
-  </div>
-  <h3>Key Feedback</h3>
-  <ul class="pe-feedback"><li>Marketing managers valued simple commission management and clear payments.</li><li>Finance teams praised faster, more accurate commission approvals and payments.</li><li>One company noted that the platform could minimize human error and prevent missing payments.</li><li>One finance manager said commission approvals needed further refinement to fully match their company’s financial structure. They suggested more customization of roles and access levels to make payment management more flexible.</li></ul>
-</section>
-<section class="pe-section" aria-labelledby="pe-learned">
-  <div class="pe-split">
-    <div>
-      <div class="pe-head"><p class="pe-eyebrow">What We Learned</p><h2 id="pe-learned">Moving Forward with What We’ve Learned…</h2></div>
-    </div>
-    <div class="pe-art pe-art-sm"><img class="pe-ink" src="__ROOT__assets/cases/porsanto-en/learned.webp" alt="" width="560" height="463" loading="lazy" decoding="async"></div>
-  </div>
-  <div class="pe-learned"><article class="pe-card"><h3><span aria-hidden="true">🔍</span> Never Assume Every Challenge Is Known: Research Deeply</h3><p>We learned that interviews alone are not enough: some problems remain hidden in everyday workflows. Detailed research into payment processes and data analysis helped us uncover weaknesses in traditional systems and develop innovative solutions.</p></article><article class="pe-card"><h3><span aria-hidden="true">💡</span> Understanding Roles and Commission Processes Is Key</h3><p>Finance managers, marketing managers, and sales teams each have distinct commission management needs and concerns. A system that is transparent and efficient for every group supports broader adoption.</p></article><article class="pe-card"><h3><span aria-hidden="true">🎯</span> Personalized Workflows Improve Engagement</h3><p>Companies have different commission management needs. Custom reports, commission structures tailored to each team’s business model, and adjustable access levels improve user satisfaction and productivity.</p></article></div>
-</section>
-<section class="pe-thanks" aria-labelledby="pe-thanks">
-  <h2 id="pe-thanks"><span>Thank</span><img class="pe-ink" src="__ROOT__assets/cases/porsanto-en/thanks.webp" alt="" width="840" height="907" loading="lazy" decoding="async"><span>you</span></h2>
 </section>
 </article>
