@@ -2,7 +2,7 @@
 
 ## Recommended focus
 
-Use this project to demonstrate how you move from research to a design direction within a tight deadline. It already concerns one page, so the most useful narrowing is to one decision: understanding and comparing an offer before committing to purchase.
+Use this project to demonstrate how you move from research to a design direction within a tight deadline. It already concerns one page, so the most useful narrowing is the user finding that offer cards were cluttered and information was difficult to find, followed by the decision to reorganize the cards.
 
 Porsanto demonstrates reasoning about financial workflows and scope. Bimeh Bazar can add evidence of interviews, research synthesis, and collaboration. This distinction gives the two studies different jobs in your portfolio.
 
@@ -31,6 +31,8 @@ The proposed ratings and promotional labels need reliable underlying data. Befor
 ## Evidence boundaries
 
 Negin confirmed her work on interviews, ideas, screen design, and competitor review, the eight-hour format, positive feedback from product-team employees, no implementation, and no usability testing. She also described enjoying research synthesis and the team’s collaboration, and recognized that some scope may have been unnecessary.
+
+Negin then confirmed the concrete user finding: users said the cards were messy and information was hard to find, leading the team to optimize the cards. This now anchors the opening, research-to-design mapping, and strategy section. Other research themes remain attributed to the original case.
 
 Negin supplied the original interview-guide screenshot, confirming that the research included business representatives and car owners with online or offline purchase experience. It supplies questions rather than participant answers.
 
