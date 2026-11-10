@@ -14,7 +14,7 @@ function source(slug) {
 }
 // A study can replace one language with a page designed natively in that language.
 // The other language keeps the migrated original and its translation.
-const nativePages = { porsanto: { en: 'porsanto-en' }, hesabdari: { en: 'hesabdari-en' } };
+const nativePages = { bimehbazar: { en: 'bimehbazar-en' }, porsanto: { en: 'porsanto-en' }, hesabdari: { en: 'hesabdari-en' } };
 const nativeCache = new Map();
 function nativePage(slug, lang) {
   const name = nativePages[slug]?.[lang];

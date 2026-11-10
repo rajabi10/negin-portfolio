@@ -4,7 +4,7 @@ export const projects = [
   {
     slug: 'bimehbazar', name: 'Bimeh Bazar', image: 'bimehbazar-screen.png', tone: 'sand',
     source: 'https://dev.animaapp.com/chat/ut3xZu28',
-    en: { category: 'Insurtech · E-commerce', title: 'Clearer offers, more confident purchases.', description: 'Redesigning Bimeh Bazar’s insurance Offer page to reduce drop-off and make cash and installment purchases clearer.', focus: 'UX research · UI design', context: 'A team design challenge for Bimeh Bazar: research and redesign of the Offer page in the third-party car insurance flow, where conversion was low and many users abandoned their purchase.' },
+    en: { category: 'Insurtech · E-commerce', title: 'Compare insurance before committing.', description: 'An eight-hour team challenge exploring clearer insurance comparisons and installment terms. Concept proposal; not implemented or usability-tested.', focus: 'Interviews · Research synthesis · UI design', context: 'I contributed interviews, ideas, screen design, and competitor review to a five-person team redesign of Bimeh Bazar’s Offer page.' },
     fa: { category: 'بیمه آنلاین · تجارت الکترونیک', title: 'پیشنهادهای روشن‌تر، خریدی مطمئن‌تر.', description: 'بازطراحی صفحه پیشنهادهای بیمه‌بازار برای کاهش ریزش کاربران و شفاف‌تر کردن خرید نقدی و قسطی.', focus: 'پژوهش تجربه کاربر · طراحی رابط', context: 'چالش طراحی تیمی برای بیمه‌بازار: پژوهش و بازطراحی صفحه پیشنهادها در مسیر خرید بیمه شخص ثالث، جایی که نرخ تبدیل پایین بود و بسیاری از کاربران خرید را رها می‌کردند.' }
   },
   {

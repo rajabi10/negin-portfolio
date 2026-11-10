@@ -111,7 +111,12 @@ test('Bimeh Bazar study is local, bilingual and keeps its team credits', () => {
   assert.ok(project);
   for (const lang of ['en', 'fa']) {
     const html = renderPage({ lang, project, root: '../../../' });
-    assert.ok(html.includes('../../../assets/cases/bimehbazar/cover.webp'));
+    assert.ok(html.includes(lang === 'en' ? '../../../assets/cases/bimehbazar/after-page.webp' : '../../../assets/cases/bimehbazar/cover.webp'));
+    if (lang === 'en') {
+      assert.ok(html.includes('Eight-hour team design challenge'));
+      assert.ok(html.includes('Not implemented or usability-tested'));
+      assert.ok(!html.includes('Improving the conversion rate'));
+    }
     assert.ok(!html.includes('animaapp.com'));
     assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
     for (const name of ['Negin Rajabi', 'Mahsa Qarebaqi', 'Zahra Sangtarash', 'Sahel Maleki', 'Ava Sadeghian']) assert.ok(html.includes(name));
