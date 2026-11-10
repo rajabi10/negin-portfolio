@@ -14,8 +14,10 @@ All 11 rendering tests pass and all 18 pages build. Parity checks cover evidence
 
 Headings use the available study width rather than the former 24ch/27ch title caps. The main title scales from 30px to 40px, keeping all four English/Persian titles on one line at 1440 CSS pixels and wrapping naturally without overflow at 390 CSS pixels. Section headings also use their available width.
 
+The studies now use the site’s shared `.wrap` container, including its responsive gutters. Hero copy, section paragraphs, decision explanations, workspace captions, and dialog introductions no longer have independent character-width caps. The before/after screenshots, headings, and captions share their comparison columns. Checks across both studies and languages at 390, 768, 1052, and 1440 CSS pixels confirmed matching header/content/footer frames and no horizontal document overflow.
+
 ## cPanel upload
 
-`output/portfolio-bilingual-update-v2.zip` contains the current root, English, and Persian homepages; both case studies in English and Persian; both language-neutral case aliases; both evidence controllers; and the three compact logos. Existing study images and global styles remain in use.
+`output/portfolio-layout-update.zip` contains the current root, English, and Persian homepages; both case studies in English and Persian; both language-neutral case aliases; both evidence controllers; and the three compact logos. Existing study images and global styles remain in use.
 
 Upload the ZIP to `public_html`, extract there, and overwrite the matching files. The archive paths are relative to that directory. Reload the English and Persian case pages after extraction. No hosting configuration changes are needed. The local build and GitHub branch do not publish the live cPanel site automatically.

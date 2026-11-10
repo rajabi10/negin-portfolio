@@ -137,7 +137,7 @@ test('Bimeh Bazar study is local, bilingual and keeps its team credits', () => {
 test('Porsanto uses the focused native study in both languages', () => {
   const project = projects.find(p => p.slug === 'porsanto');
   const en = renderPage({ lang: 'en', project, root: '../../../' });
-  assert.ok(en.includes('class="pe-study"'));
+  assert.ok(en.includes('class="pe-study wrap"'));
   assert.ok(en.includes('Separating commission allocation from payment release'));
   assert.ok(en.includes('../../../assets/cases/porsanto-en/screen-allocation.png') || en.includes('../../../assets/cases/porsanto-en/screen-allocation.webp'));
   assert.ok(en.includes('../../../fa/work/porsanto/'));
@@ -146,7 +146,7 @@ test('Porsanto uses the focused native study in both languages', () => {
   for (const text of ['Mahsa Motarjemi', 'Ofogh Darou', 'Not launched because of insufficient funding', 'These are next steps, rather than completed testing']) assert.ok(en.includes(text), text);
   assert.ok(!en.includes('we ran usability tests') && !en.includes('Key Feedback'));
   const fa = renderPage({ lang: 'fa', project, root: '../../../' });
-  assert.ok(fa.includes('class="pe-study"'));
+  assert.ok(fa.includes('class="pe-study wrap"'));
   assert.ok(fa.includes('تفکیک تخصیص اعتبار از پرداخت کمیسیون'));
   assert.ok(fa.includes('افق دارو'));
   assert.ok(fa.includes('پروژه به‌دلیل کمبود بودجه عرضه نشد'));

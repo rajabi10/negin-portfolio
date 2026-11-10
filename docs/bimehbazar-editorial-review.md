@@ -4,7 +4,7 @@
 
 The English case centers the user finding Negin confirmed: offer cards felt cluttered and important information was hard to find. The team therefore focused on reorganizing card information. The main page covers the finding, three design proposals, priorities, and reflection.
 
-The visible main-page copy was reduced from 1,085 to 324 words, counting headings, labels, and team names but excluding dialogs, templates, and no-JavaScript fallback text. Paragraphs use 16px text with a shorter line length. A visual finding-to-design summary, numbered decisions, and homepage work-card badges break up the reading. The status badges state Concept proposal, Not implemented, and Not usability-tested.
+The visible main-page copy was reduced from 1,085 to 324 words, counting headings, labels, and team names but excluding dialogs, templates, and no-JavaScript fallback text. Paragraphs use 16px text and follow the shared site frame. A visual finding-to-design summary, numbered decisions, and homepage work-card badges break up the reading. The status badges state Concept proposal, Not implemented, and Not usability-tested.
 
 All five names link to their original LinkedIn profiles. The numbered team label is removed from the English page; the heading is simply The team.
 

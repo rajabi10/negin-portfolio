@@ -53,3 +53,5 @@ Portfolio copy and imagery belong to Negin Rajabi and the respective project own
 Case-study layout corrections: run `python3 scripts/prepare-study-layouts.py` after changing the original study markup. This produces tracked `*.body.html` content fragments, excluding old navigation/footer variants and adapting Porsanto's fixed illustration text to flexible layouts. The original `*.html` source remains intact. Shared site chrome is rendered by `src/chrome.mjs`.
 
 The Persian homepage summaries and `/work/porsanto/` and `/work/bimehbazar/` aliases also use the current content. RTL adjustments preserve reading order, reverse the horizontal finding arrow, and keep logos and original artwork unmirrored. Original project boards retain their original language. See `docs/bilingual-case-study-update.md` for the current cPanel package.
+
+The focused Porsanto and Bimeh Bazar pages use the same `.wrap` container as the header and footer. Paragraphs and decision text fill their assigned grid space; screenshot previews and captions share their comparison-column edges. The responsive container controls wrapping instead of separate character-width caps.
