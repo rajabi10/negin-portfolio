@@ -65,8 +65,16 @@ export const copy = {
     "details": [
       "Own end-to-end design for Aloope, a 48+ screen operations CRM, the fitting website, and its admin panel; define v1 scope with stakeholders.",
       "Connect orders, purchasing, inventory, delivery, and fitting, including payment and refund rules, permissions, and notifications.",
-      "Build a shadcn/ui design system in Figma and use it throughout the design workflow in Claude Artifacts.",
+      "Build and maintain a shadcn/ui design system in Figma, with reusable components, tokens, and interaction patterns.",
+      "Complete the design workflow in Claude Artifacts using my Figma design system.",
       "Design management dashboards and KPI reporting; maintain product specifications and review staging builds for design alignment."
+    ],
+    "detailTitles": [
+      "Product ownership",
+      "Operational workflows",
+      "Design system",
+      "Claude Artifacts",
+      "Delivery & QA"
     ]
   },
   {
@@ -77,8 +85,16 @@ export const copy = {
     "details": [
       "Design admin and merchant experiences for a payment orchestration platform, covering transaction monitoring, routing, reconciliation, and reporting.",
       "Translate financial rules into flows for manual transaction matching, pricing plans, contract versioning, billing, and disputes.",
-      "Define transaction states, validation, and edge cases with product and engineering using the team’s shadcn/ui design system; use Claude to review UX flows and refine microcopy.",
+      "Define transaction states, validation, and edge cases with product and engineering using the team’s shadcn/ui design system.",
+      "Use Claude to review UX flows and refine microcopy, identifying unclear content and interaction friction.",
       "Coordinate handoffs through product and engineering syncs; document interaction specifications and open decisions."
+    ],
+    "detailTitles": [
+      "Payment platform",
+      "Financial workflows",
+      "Interaction design",
+      "AI-assisted review",
+      "Collaboration & handoff"
     ]
   },
   {
@@ -90,7 +106,15 @@ export const copy = {
       "Conducted user interviews and stakeholder meetings to understand needs, evaluate feature requests, and clarify requirements.",
       "Designed flows and interfaces for Porsanto, Hesab.Link, Gold Travel, and Tala City with product managers and developers.",
       "Translated business rules into commission allocation and approvals, personal accounting, travel booking, and gold trading flows across customer and admin interfaces.",
-      "Created interactive Figma prototypes to gather feedback; designed responsive desktop and mobile layouts with reusable components and empty, error, and confirmation states."
+      "Created interactive Figma prototypes to communicate flows, gather feedback, and refine designs with users and stakeholders.",
+      "Designed responsive desktop and mobile layouts with reusable Figma components and empty, error, and confirmation states."
+    ],
+    "detailTitles": [
+      "Research & requirements",
+      "Product design",
+      "Complex workflows",
+      "Prototyping & iteration",
+      "Responsive UI"
     ]
   },
   {
@@ -102,6 +126,11 @@ export const copy = {
       "Developed web interfaces using React and Bootstrap for an edtech platform.",
       "Redesigned flows for test-preparation content and learning tools.",
       "Performed design QA and usability checks to identify interface inconsistencies."
+    ],
+    "detailTitles": [
+      "Front-end development",
+      "User flows",
+      "Design QA"
     ]
   }
 ],
@@ -139,8 +168,16 @@ export const copy = {
     "details": [
       "مسئول طراحی کامل Aloope، یک CRM عملیاتی با بیش از ۴۸ صفحه، وب‌سایت خدمات نصب و پنل مدیریت آن؛ تعریف دامنه نسخه اول با ذی‌نفعان.",
       "اتصال جریان‌های سفارش، خرید، انبار، تحویل و نصب، شامل قواعد پرداخت و بازپرداخت، دسترسی‌ها و اعلان‌ها.",
-      "ساخت دیزاین سیستم مبتنی بر shadcn/ui در فیگما و استفاده از آن در تمام فرایند طراحی در Claude Artifacts.",
+      "ساخت و نگهداری دیزاین سیستم مبتنی بر shadcn/ui در فیگما، شامل کامپوننت‌ها، توکن‌ها و الگوهای تعامل قابل استفاده مجدد.",
+      "انجام تمام فرایند طراحی در Claude Artifacts با استفاده از دیزاین سیستم فیگما.",
       "طراحی داشبوردهای مدیریتی و گزارش شاخص‌ها؛ مستندسازی محصول و بررسی نسخه‌های آزمایشی برای تطبیق پیاده‌سازی با طراحی."
+    ],
+    "detailTitles": [
+      "مسئولیت محصول",
+      "جریان‌های عملیاتی",
+      "دیزاین سیستم",
+      "Claude Artifacts",
+      "تحویل و کنترل کیفیت"
     ]
   },
   {
@@ -151,8 +188,16 @@ export const copy = {
     "details": [
       "طراحی تجربه مدیران و پذیرندگان در پلتفرم ارکستریشن پرداخت، شامل پایش و مسیریابی تراکنش‌ها، مغایرت‌گیری و گزارش مالی.",
       "تبدیل قواعد مالی به جریان‌های تطبیق دستی تراکنش، طرح‌های قیمت‌گذاری، نسخه‌بندی قرارداد، صورتحساب و مدیریت اختلافات.",
-      "تعریف وضعیت تراکنش، اعتبارسنجی و حالت‌های مرزی با تیم محصول و مهندسی بر پایه دیزاین سیستم shadcn/ui تیم؛ استفاده از Claude برای بازبینی جریان‌های تجربه کاربر و اصلاح متن‌های رابط.",
+      "تعریف وضعیت تراکنش، اعتبارسنجی و حالت‌های مرزی با تیم محصول و مهندسی بر پایه دیزاین سیستم shadcn/ui تیم.",
+      "استفاده از Claude برای بازبینی جریان‌های تجربه کاربر و اصلاح متن‌های رابط، با شناسایی محتوای مبهم و موانع تعامل.",
       "هماهنگی تحویل طراحی در جلسات منظم محصول و مهندسی؛ مستندسازی مشخصات تعامل و تصمیم‌های باز برای پیاده‌سازی."
+    ],
+    "detailTitles": [
+      "پلتفرم پرداخت",
+      "جریان‌های مالی",
+      "طراحی تعامل",
+      "بازبینی با کمک هوش مصنوعی",
+      "همکاری و تحویل طراحی"
     ]
   },
   {
@@ -164,7 +209,15 @@ export const copy = {
       "انجام مصاحبه با کاربران و جلسات با ذی‌نفعان برای شناخت نیازها، ارزیابی درخواست‌های قابلیت جدید و روشن‌کردن نیازمندی‌ها.",
       "طراحی جریان‌ها و رابط‌های پورسانتو، حساب‌لینک، گلد تراول و طلاسیتی با همکاری مدیران محصول و توسعه‌دهندگان.",
       "تبدیل قواعد کسب‌وکار به جریان‌های تخصیص و تأیید پورسانت، حسابداری شخصی، رزرو سفر و معامله طلا در رابط‌های مشتری و مدیر.",
-      "ساخت پروتوتایپ‌های تعاملی در فیگما برای دریافت بازخورد؛ طراحی واکنش‌گرای دسکتاپ و موبایل با کامپوننت‌های قابل استفاده مجدد و حالت‌های خالی، خطا و تأیید."
+      "ساخت پروتوتایپ‌های تعاملی در فیگما برای نمایش جریان‌ها، دریافت بازخورد و اصلاح طراحی با کاربران و ذی‌نفعان.",
+      "طراحی واکنش‌گرای دسکتاپ و موبایل با کامپوننت‌های قابل استفاده مجدد در فیگما و حالت‌های خالی، خطا و تأیید."
+    ],
+    "detailTitles": [
+      "پژوهش و نیازمندی‌ها",
+      "طراحی محصول",
+      "جریان‌های پیچیده",
+      "پروتوتایپ و اصلاح طراحی",
+      "رابط واکنش‌گرا"
     ]
   },
   {
@@ -176,6 +229,11 @@ export const copy = {
       "توسعه رابط‌های وب با React و Bootstrap برای پلتفرم فناوری آموزشی.",
       "بازطراحی جریان‌های محتوای آمادگی آزمون و ابزارهای یادگیری.",
       "کنترل کیفیت طراحی و بررسی کاربردپذیری برای شناسایی ناهماهنگی‌های رابط."
+    ],
+    "detailTitles": [
+      "توسعه فرانت‌اند",
+      "جریان‌های کاربر",
+      "کنترل کیفیت طراحی"
     ]
   }
 ],
