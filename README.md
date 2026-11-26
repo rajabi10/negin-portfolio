@@ -63,3 +63,6 @@ After deployment, verify the domain in Google Search Console, submit `https://ne
 
 
 Google Search Console URL-prefix ownership for `https://neginrajabi.com/` was verified on 2026-11-26 using `public/googleb0ccdc03c53e69c2.html`. Keep this public verification file in every full build to retain ownership. The sitemap was submitted and Google reported successful processing with 12 discovered pages. Indexing/rankings remain Google's decision; sitemap discovery is not confirmation that pages are indexed.
+
+
+The Person identity links Google Scholar profile `6QAMbWYAAAAJ`, found through the signed-in Google Scholar “My profile” link for Negin's account, alongside Instagram `rbuixd` and LinkedIn `neginrajabi`. The university affiliation comes from the supplied CV. Do not add other people with the same name, invent publication/achievement claims, or treat structured data as a guarantee of ranking. Google accepted manual indexing requests only when their Search Console success dialogs were observed.

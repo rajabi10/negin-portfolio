@@ -31,6 +31,8 @@ test('all language and legacy routes produce consistent canonical and identity m
     assert.ok(person.alternateName.includes('نگین رجبی'));
     assert.ok(person.alternateName.includes('Rbuixd'));
     assert.deepEqual(person.sameAs, profileUrls);
+    assert.ok(person.sameAs.includes('https://scholar.google.com/citations?user=6QAMbWYAAAAJ'));
+    assert.equal(person.alumniOf.name, 'K. N. Toosi University of Technology');
     const page = graph.find(item => ['WebPage', 'ProfilePage'].includes(item['@type']));
     assert.equal(page.url, info.canonical);
     assert.equal(page.inLanguage, lang);

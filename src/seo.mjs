@@ -2,9 +2,11 @@ import { projects, copy } from './content.mjs';
 
 export const origin = 'https://neginrajabi.com';
 export const instagramUrl = 'https://www.instagram.com/rbuixd/';
+export const scholarUrl = 'https://scholar.google.com/citations?user=6QAMbWYAAAAJ';
 export const profileUrls = [
   'https://www.linkedin.com/in/neginrajabi/',
   instagramUrl,
+  scholarUrl,
   'https://t.me/Rbrb_10',
 ];
 const escape = text => String(text).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -38,6 +40,8 @@ export function enhancePage(html, pathname) {
     '@type': 'Person', '@id': `${origin}/#person`, name: 'Negin Rajabi',
     alternateName: ['نگین رجبی', 'Rbuixd'], url: `${origin}/`, jobTitle: 'Product Designer',
     image: `${origin}/assets/negin.png`, sameAs: profileUrls,
+    description: copy.en.description,
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'K. N. Toosi University of Technology' },
   };
   const webpage = {
     '@type': project ? 'WebPage' : 'ProfilePage', '@id': `${canonical}#webpage`, url: canonical,
