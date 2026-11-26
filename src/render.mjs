@@ -38,7 +38,7 @@ export function renderPage({ lang = 'en', project = null, root = './' } = {}) {
   const otherLang = lang === 'en' ? 'fa' : 'en';
   const projectUrl = item => `${home}work/${item.slug}/`;
   const image = (file, alt, extra = '') => `<img src="${root}assets/${file}" alt="${escapeHtml(alt)}" ${extra}>`;
-  const socialLinks = `<a class="social-link" href="https://www.linkedin.com/in/neginrajabi/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">${linkedIn}</a><a class="social-link" href="https://www.instagram.com/rbuixd/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${instagram}</a><a class="social-link" href="https://t.me/Rbrb_10" target="_blank" rel="noopener noreferrer" aria-label="Telegram">${telegram}</a>`;
+  const socialLinks = `<a class="social-link" href="https://www.linkedin.com/in/neginrajabi/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">${linkedIn}</a><a class="social-link" href="https://www.instagram.com/rbuixd/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @Rbuixd">${instagram}</a><a class="social-link" href="https://t.me/Rbrb_10" target="_blank" rel="noopener noreferrer" aria-label="Telegram">${telegram}</a>`;
   const cards = projects.map((item, i) => {
     const tags = [...item[lang].focus.split('·').map(x => x.trim()), item[lang].category.split('·')[0].trim()].slice(0, 3);
     return `<article class="project pcard${i === 0 ? ' pcard-flag' : ''}">

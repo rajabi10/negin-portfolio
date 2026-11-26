@@ -3,6 +3,16 @@ RewriteOptions inherit
 DirectoryIndex index.html
 
 RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.neginrajabi\.com$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://neginrajabi.com%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+<IfModule mod_setenvif.c>
+  SetEnvIf Request_URI "^/preview(/|$)" portfolio_preview
+  <IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex, follow" env=portfolio_preview
+  </IfModule>
+</IfModule>

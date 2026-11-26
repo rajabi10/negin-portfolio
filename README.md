@@ -51,3 +51,12 @@ A separate Sites review deployment remains private and is tracked by `.openai/ho
 Portfolio copy and imagery belong to Negin Rajabi and the respective project owners. This repository does not grant permission to reuse them. Reference-site imagery, code, and personal content are not included.
 
 Case-study layout corrections: run `python3 scripts/prepare-study-layouts.py` after changing the original study markup. This produces tracked `*.body.html` content fragments, excluding old navigation/footer variants and adapting Porsanto's fixed illustration text to flexible layouts. The original `*.html` source remains intact. Shared site chrome is rendered by `src/chrome.mjs`.
+
+
+### Search indexing and SEO-only deployments
+
+`src/seo.mjs` owns canonical URLs, bilingual alternates, social metadata, and Person/ProfilePage structured data. Instagram is `https://www.instagram.com/rbuixd/` (display handle `Rbuixd`). The build generates `robots.txt` and a sitemap containing only the 12 canonical English/Persian routes; duplicate root and legacy URLs point to their language counterpart. Preview pages receive an HTTP `X-Robots-Tag: noindex, follow` via `.htaccess`, while remaining crawlable so search engines can read that directive.
+
+The live site contains approved November 10–11 page edits that are newer than the historical renderer. For metadata-only work, run `npm run prepare:seo` rather than overwriting production with an older full build. It downloads each current public page, keeps a local backup in ignored `output/seo-before/`, verifies that everything from `<body` onward is unchanged, and writes the patch to `output/seo-deploy/`. Compare fresh live checksums with `output/seo-manifest.json` before deploying so concurrent edits are not lost. Upload only that patch, preserving assets and the current design. Full design deployments must reconcile these live edits first.
+
+After deployment, verify the domain in Google Search Console, submit `https://neginrajabi.com/sitemap.xml`, and request indexing for `/en/` and `/fa/`. No verification token is invented or stored in source. Search engines decide whether and when to index or rank the pages. Instagram profile visibility also depends on the Instagram account's own public/profile/search settings and cannot be guaranteed by this website's code.

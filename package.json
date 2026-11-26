@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/dev.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "prepare:seo": "node scripts/prepare-seo-deploy.mjs"
   },
   "engines": { "node": ">=22" }
 }
