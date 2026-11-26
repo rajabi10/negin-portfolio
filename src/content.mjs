@@ -57,11 +57,54 @@ export const copy = {
     educationTitle: 'Education', education: [['MSc, Computer Systems Architecture', 'K. N. Toosi University of Technology', '2021 — 2024'], ['BS, Computer Engineering', 'K. N. Toosi University of Technology', '2017 — 2021']],
     experienceTitle: 'Experience',
     jobs: [
-      { company: 'Flooring Surgeons', dates: 'Jan 2026 — Present', role: 'Product Designer', mode: 'Part-time · Remote · UK', details: ['Own end-to-end product design for Aloope, a 48+ screen operations CRM, the fitting website, and its admin panel.', 'Define connected workflows across orders, purchasing, inventory, delivery, and fitting, including payment, refund, permission, and notification rules.', 'Build and maintain a shadcn/ui design system; design management dashboards and KPI reporting, maintain product specifications, and review staging builds.'] },
-      { company: 'Ronexer', dates: 'Nov 2025 — Present', role: 'UI/UX Designer', mode: 'Full-time · Remote · Dubai, UAE', details: ['Design the admin and merchant experience for a payment orchestration platform, spanning transaction monitoring, routing, reconciliation, and financial reporting.', 'Translate financial rules into flows for transaction matching, pricing, contract versioning, billing, and disputes.', 'Partner with product and engineering on transaction states, validation, edge cases, and interaction specifications.'] },
-      { company: 'Parseh Rayaneh Toos', dates: 'Feb 2024 — Mar 2025', role: 'UI/UX Designer', mode: 'Tehran, Iran', details: ['Redesigned onboarding, booking, and dashboards for B2B/B2C financial and CRM products using usability findings and analytics.', 'Led user interviews and usability testing, translating feedback and behavioral data into design priorities.'] },
-      { company: 'Freelance', dates: 'Jun 2020 — Feb 2022', role: 'Front-end Developer', mode: 'Various clients', details: ['Redesigned flows for test preparation and learning tools; conducted daily design QA and usability checks to identify interface inconsistencies.'] }
-    ],
+  {
+    "company": "Flooring Surgeons",
+    "dates": "Jan 2026 — Present",
+    "role": "Product Designer",
+    "mode": "Part-time · Remote · Halesowen, UK",
+    "details": [
+      "Own end-to-end design for Aloope, a 48+ screen operations CRM, the fitting website, and its admin panel; define v1 scope with stakeholders.",
+      "Connect orders, purchasing, inventory, delivery, and fitting, including payment and refund rules, permissions, and notifications.",
+      "Build a shadcn/ui design system in Figma and use it throughout the design workflow in Claude Artifacts.",
+      "Design management dashboards and KPI reporting; maintain product specifications and review staging builds for design alignment."
+    ]
+  },
+  {
+    "company": "Ronexer",
+    "dates": "Nov 2025 — Present",
+    "role": "UI/UX Designer",
+    "mode": "Full-time · Remote · Dubai, UAE",
+    "details": [
+      "Design admin and merchant experiences for a payment orchestration platform, covering transaction monitoring, routing, reconciliation, and reporting.",
+      "Translate financial rules into flows for manual transaction matching, pricing plans, contract versioning, billing, and disputes.",
+      "Define transaction states, validation, and edge cases with product and engineering using the team’s shadcn/ui design system; use Claude to review UX flows and refine microcopy.",
+      "Coordinate handoffs through product and engineering syncs; document interaction specifications and open decisions."
+    ]
+  },
+  {
+    "company": "Parseh Rayaneh Toos",
+    "dates": "Feb 2024 — Mar 2025",
+    "role": "UI/UX Designer",
+    "mode": "Tehran, Iran",
+    "details": [
+      "Conducted user interviews and stakeholder meetings to understand needs, evaluate feature requests, and clarify requirements.",
+      "Designed flows and interfaces for Porsanto, Hesab.Link, Gold Travel, and Tala City with product managers and developers.",
+      "Translated business rules into commission allocation and approvals, personal accounting, travel booking, and gold trading flows across customer and admin interfaces.",
+      "Created interactive Figma prototypes to gather feedback; designed responsive desktop and mobile layouts with reusable components and empty, error, and confirmation states."
+    ]
+  },
+  {
+    "company": "3gaam",
+    "dates": "Jun 2020 — Feb 2022",
+    "role": "Front-end Developer",
+    "mode": "Tehran, Iran",
+    "details": [
+      "Developed web interfaces using React and Bootstrap for an edtech platform.",
+      "Redesigned flows for test-preparation content and learning tools.",
+      "Performed design QA and usability checks to identify interface inconsistencies."
+    ]
+  }
+],
     contactTitle: 'Have something in mind?', contactText: 'Let’s talk about your product, your team, or your next idea.', email: 'Say hello', backTop: 'Back to top', rights: 'Negin Rajabi',
     switchLabel: 'مشاهده نسخه فارسی', switchText: 'FA', theme: 'Switch color theme', back: 'All selected work', overview: 'Project overview',
     sourceLink: 'Read the original case study', sourceNote: 'The full case study currently lives on my Framer portfolio. Its complete content is being migrated.', next: 'Next project',
@@ -88,11 +131,54 @@ export const copy = {
     educationTitle: 'تحصیلات', education: [['کارشناسی ارشد معماری سیستم‌های کامپیوتری', 'دانشگاه صنعتی خواجه نصیرالدین طوسی', '۲۰۲۱ — ۲۰۲۴'], ['کارشناسی مهندسی کامپیوتر', 'دانشگاه صنعتی خواجه نصیرالدین طوسی', '۲۰۱۷ — ۲۰۲۱']],
     experienceTitle: 'تجربه کاری',
     jobs: [
-      { company: 'Flooring Surgeons', dates: 'ژانویه ۲۰۲۶ — اکنون', role: 'طراح محصول', mode: 'پاره‌وقت · دورکاری · بریتانیا', details: ['مسئول طراحی کامل Aloope، یک CRM عملیاتی با بیش از ۴۸ صفحه، وب‌سایت خدمات نصب و پنل مدیریت آن.', 'تعریف جریان‌های به‌هم‌پیوسته سفارش، خرید، انبار، تحویل و نصب، شامل قواعد پرداخت، بازپرداخت، دسترسی و اعلان‌ها.', 'ساخت و نگهداری دیزاین سیستم مبتنی بر shadcn/ui، طراحی داشبوردهای مدیریتی و گزارش شاخص‌ها، مستندسازی محصول و بررسی نسخه‌های آزمایشی.'] },
-      { company: 'Ronexer', dates: 'نوامبر ۲۰۲۵ — اکنون', role: 'طراح رابط و تجربه کاربر', mode: 'تمام‌وقت · دورکاری · دبی، امارات', details: ['طراحی تجربه مدیران و پذیرندگان در پلتفرم ارکستریشن پرداخت، از پایش و مسیریابی تراکنش‌ها تا مغایرت‌گیری و گزارش مالی.', 'تبدیل قواعد مالی به جریان‌های تطبیق تراکنش، قیمت‌گذاری، نسخه‌بندی قرارداد، صورتحساب و مدیریت اختلافات.', 'همکاری با تیم محصول و مهندسی در تعریف وضعیت تراکنش، اعتبارسنجی، حالت‌های مرزی و مشخصات تعامل.'] },
-      { company: 'پارسه رایانه توس', dates: 'فوریه ۲۰۲۴ — مارس ۲۰۲۵', role: 'طراح رابط و تجربه کاربر', mode: 'تهران، ایران', details: ['بازطراحی ورود کاربران، رزرو و داشبورد محصولات مالی و CRM برای کسب‌وکارها و مصرف‌کنندگان بر پایه یافته‌های کاربردپذیری و تحلیل داده.', 'انجام مصاحبه با کاربران و تست کاربردپذیری و تبدیل بازخوردها و داده‌های رفتاری به اولویت‌های طراحی.'] },
-      { company: 'فریلنسر', dates: 'ژوئن ۲۰۲۰ — فوریه ۲۰۲۲', role: 'توسعه‌دهنده فرانت‌اند', mode: 'مشتریان مختلف', details: ['بازطراحی جریان‌های ابزارهای یادگیری و آمادگی آزمون، همراه با کنترل کیفیت روزانه طراحی و بررسی کاربردپذیری برای شناسایی ناهماهنگی‌های رابط.'] }
-    ],
+  {
+    "company": "Flooring Surgeons",
+    "dates": "ژانویه ۲۰۲۶ — اکنون",
+    "role": "طراح محصول",
+    "mode": "پاره‌وقت · دورکاری · هیلزوئن، بریتانیا",
+    "details": [
+      "مسئول طراحی کامل Aloope، یک CRM عملیاتی با بیش از ۴۸ صفحه، وب‌سایت خدمات نصب و پنل مدیریت آن؛ تعریف دامنه نسخه اول با ذی‌نفعان.",
+      "اتصال جریان‌های سفارش، خرید، انبار، تحویل و نصب، شامل قواعد پرداخت و بازپرداخت، دسترسی‌ها و اعلان‌ها.",
+      "ساخت دیزاین سیستم مبتنی بر shadcn/ui در فیگما و استفاده از آن در تمام فرایند طراحی در Claude Artifacts.",
+      "طراحی داشبوردهای مدیریتی و گزارش شاخص‌ها؛ مستندسازی محصول و بررسی نسخه‌های آزمایشی برای تطبیق پیاده‌سازی با طراحی."
+    ]
+  },
+  {
+    "company": "Ronexer",
+    "dates": "نوامبر ۲۰۲۵ — اکنون",
+    "role": "طراح رابط و تجربه کاربر",
+    "mode": "تمام‌وقت · دورکاری · دبی، امارات",
+    "details": [
+      "طراحی تجربه مدیران و پذیرندگان در پلتفرم ارکستریشن پرداخت، شامل پایش و مسیریابی تراکنش‌ها، مغایرت‌گیری و گزارش مالی.",
+      "تبدیل قواعد مالی به جریان‌های تطبیق دستی تراکنش، طرح‌های قیمت‌گذاری، نسخه‌بندی قرارداد، صورتحساب و مدیریت اختلافات.",
+      "تعریف وضعیت تراکنش، اعتبارسنجی و حالت‌های مرزی با تیم محصول و مهندسی بر پایه دیزاین سیستم shadcn/ui تیم؛ استفاده از Claude برای بازبینی جریان‌های تجربه کاربر و اصلاح متن‌های رابط.",
+      "هماهنگی تحویل طراحی در جلسات منظم محصول و مهندسی؛ مستندسازی مشخصات تعامل و تصمیم‌های باز برای پیاده‌سازی."
+    ]
+  },
+  {
+    "company": "پارسه رایانه توس",
+    "dates": "فوریه ۲۰۲۴ — مارس ۲۰۲۵",
+    "role": "طراح رابط و تجربه کاربر",
+    "mode": "تهران، ایران",
+    "details": [
+      "انجام مصاحبه با کاربران و جلسات با ذی‌نفعان برای شناخت نیازها، ارزیابی درخواست‌های قابلیت جدید و روشن‌کردن نیازمندی‌ها.",
+      "طراحی جریان‌ها و رابط‌های پورسانتو، حساب‌لینک، گلد تراول و طلاسیتی با همکاری مدیران محصول و توسعه‌دهندگان.",
+      "تبدیل قواعد کسب‌وکار به جریان‌های تخصیص و تأیید پورسانت، حسابداری شخصی، رزرو سفر و معامله طلا در رابط‌های مشتری و مدیر.",
+      "ساخت پروتوتایپ‌های تعاملی در فیگما برای دریافت بازخورد؛ طراحی واکنش‌گرای دسکتاپ و موبایل با کامپوننت‌های قابل استفاده مجدد و حالت‌های خالی، خطا و تأیید."
+    ]
+  },
+  {
+    "company": "۳گام",
+    "dates": "ژوئن ۲۰۲۰ — فوریه ۲۰۲۲",
+    "role": "توسعه‌دهنده فرانت‌اند",
+    "mode": "تهران، ایران",
+    "details": [
+      "توسعه رابط‌های وب با React و Bootstrap برای پلتفرم فناوری آموزشی.",
+      "بازطراحی جریان‌های محتوای آمادگی آزمون و ابزارهای یادگیری.",
+      "کنترل کیفیت طراحی و بررسی کاربردپذیری برای شناسایی ناهماهنگی‌های رابط."
+    ]
+  }
+],
     contactTitle: 'ایده‌ای در ذهن دارید؟', contactText: 'درباره محصول، تیم یا ایده بعدی شما گفت‌وگو کنیم.', email: 'شروع گفت‌وگو', backTop: 'بازگشت به بالا', rights: 'نگین رجبی',
     switchLabel: 'View English version', switchText: 'EN', theme: 'تغییر رنگ صفحه', back: 'همه نمونه‌کارها', overview: 'درباره پروژه',
     sourceLink: 'خواندن مطالعه موردی اصلی', sourceNote: 'مطالعه موردی کامل فعلاً در پورتفولیوی فرامر من قرار دارد. محتوای کامل آن در حال انتقال است.', next: 'پروژه بعدی',

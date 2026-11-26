@@ -66,3 +66,7 @@ Google Search Console URL-prefix ownership for `https://neginrajabi.com/` was ve
 
 
 The Person identity links Google Scholar profile `6QAMbWYAAAAJ`, found through the signed-in Google Scholar “My profile” link for Negin's account, alongside Instagram `rbuixd` and LinkedIn `neginrajabi`. The university affiliation comes from the supplied CV. Do not add other people with the same name, invent publication/achievement claims, or treat structured data as a guarantee of ranking. Google accepted manual indexing requests only when their Search Console success dialogs were observed.
+
+### Experience updates
+
+The Experience copy in `src/content.mjs` was reconciled with the supplied November 26 CV, including 3gaam as the earlier employer. Website descriptions are concise adaptations; they introduce no outcome metrics. `node scripts/prepare-experience-deploy.mjs` patches only the Experience section of the current root, English, and Persian homepages, saving backups and checksums under ignored `output/experience-*`. Upload only those three patched pages; check the live checksums against the manifest before replacing them.
