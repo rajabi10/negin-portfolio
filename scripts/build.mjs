@@ -1,6 +1,6 @@
 import { mkdir, cp, writeFile, rm, readdir, chmod } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { renderPage } from '../src/render.mjs';
+import { renderPage, renderOriginalStudy } from '../src/render.mjs';
 import { projects } from '../src/content.mjs';
 import { enhancePage, renderSitemap, robots } from '../src/seo.mjs';
 
@@ -15,6 +15,9 @@ for (const lang of ['en', 'fa']) {
   for (const project of projects) {
     const directory = `${output}/${lang}/work/${project.slug}`;
     await mkdir(directory, { recursive: true });
+    await mkdir(`${directory}/original`, { recursive: true });
+    const original = renderOriginalStudy({ lang, project });
+    await writeFile(`${directory}/original/index.html`, original);
     await writeFile(`${directory}/index.html`, enhancePage(renderPage({ lang, project, root: '../../../' }), `/${lang}/work/${project.slug}/`));
   }
 }
@@ -36,4 +39,4 @@ async function setPublicPermissions(directory) {
   }
 }
 await setPublicPermissions(output);
-console.log(`Built ${1 + 2 * (1 + projects.length) + projects.length} static pages in dist/`);
+console.log(`Built ${3 + 5 * projects.length} static pages in dist/`);

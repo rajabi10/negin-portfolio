@@ -1,79 +1,18 @@
-import { copy, projects, cv, email } from './content.mjs';
+import { copy, projects } from './content.mjs';
 import { renderCaseStudy } from './case-study.mjs';
 import { renderSiteChrome } from './chrome.mjs';
+import { renderDesk } from './desk.mjs';
 
 export function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 }
-const svg = paths => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
-const arrow = svg('<path d="M5 19 19 5M5 5h14v14"/>');
-const sun = svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>');
-const documentIcon = svg('<path d="M14 3H6v18h13V8l-5-5Z"/><path d="M14 3v5h5"/>');
-const linkedIn = svg('<rect x="4" y="9" width="3" height="11" rx="1"/><circle cx="5.5" cy="4.5" r="1.5"/><path d="M12 20V9h3v2c1-3 5-2 5 2v7M15 13v7"/>');
-const instagram = svg('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>');
-const telegram = svg('<path d="m3 11 18-8-4 18-6-6-4 3 1-6 10-6-7 9"/>');
-const pause = svg('<path class="pause-bars" d="M9 6v12M15 6v12"/><path class="play-triangle" d="m9 5 10 7-10 7Z"/>');
-const chevron = svg('<path d="m7 10 5 5 5-5"/>');
-
-
-function gridPattern(i) {
-  const sq = Array.from({ length: 5 }, (_, k) => {
-    const n = Math.sin((i + 1) * 97 + k * 31) * 10000;
-    const r = n - Math.floor(n);
-    const n2 = Math.sin((i + 1) * 53 + k * 17) * 10000;
-    const r2 = n2 - Math.floor(n2);
-    return [Math.floor(r * 4) + 7, Math.floor(r2 * 6) + 1];
-  });
-  return `<svg class="gc-pattern" aria-hidden="true"><defs><pattern id="gp-${i}" width="20" height="20" patternUnits="userSpaceOnUse" x="-12" y="4"><path d="M.5 20V.5H20" fill="none"/></pattern></defs><rect width="100%" height="100%" stroke-width="0" fill="url(#gp-${i})"/>${sq.map(([x, y]) => `<rect class="gc-lit" stroke-width="0" width="21" height="21" x="${x * 20}" y="${y * 20}"/>`).join('')}</svg>`;
+export function renderPage({lang = 'en', project = null} = {}) {
+  if (!copy[lang]) throw new Error('Unsupported language: ' + lang);
+  if (project && !projects.includes(project)) throw new Error('Unknown project');
+  return renderDesk(lang, project?.slug);
 }
 
-export function renderPage({ lang = 'en', project = null, root = './' } = {}) {
-  if (!copy[lang]) throw new Error(`Unsupported language: ${lang}`);
-  if (project && !projects.includes(project)) throw new Error('Unknown project');
-  const chrome = renderSiteChrome({lang,root,project});
-  if (project) return renderCaseStudy({ project, lang, root, chrome });
-  const t = copy[lang];
-  const home = `${root}${lang}/`;
-  const cvUrl = `${root}${cv}`;
-  const otherLang = lang === 'en' ? 'fa' : 'en';
-  const projectUrl = item => `${home}work/${item.slug}/`;
-  const image = (file, alt, extra = '') => `<img src="${root}assets/${file}" alt="${escapeHtml(alt)}" ${extra}>`;
-  const socialLinks = `<a class="social-link" href="https://www.linkedin.com/in/neginrajabi/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">${linkedIn}</a><a class="social-link" href="https://www.instagram.com/rbuixd/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @Rbuixd">${instagram}</a><a class="social-link" href="https://t.me/Rbrb_10" target="_blank" rel="noopener noreferrer" aria-label="Telegram">${telegram}</a>`;
-  const cards = projects.map((item, i) => {
-    const tags = [...item[lang].focus.split('·').map(x => x.trim()), item[lang].category.split('·')[0].trim()].slice(0, 3);
-    return `<article class="project pcard${i === 0 ? ' pcard-flag' : ''}">
-    <a class="project-card2" href="${projectUrl(item)}" aria-label="${escapeHtml(`${t.projectLink}: ${item.name}`)}">
-      <div class="pc-visual">${gridPattern(30 + i)}<ul class="pc-tags" aria-hidden="true">${tags.map(tag => `<li>${tag}</li>`).join('')}</ul><div class="pc-shot">${image(item.image, `${item.name} — ${t.projectAlt}`, 'width="1600" height="1000" loading="lazy"')}</div><div class="pc-pocket"><span class="pc-view">${t.projectLink}</span></div></div>
-      <h3 dir="ltr">${item.name}</h3>
-      <p>${item[lang].description}</p>
-    </a>
-  </article>`;
-  }).join('');
-
-  const main = `<main id="main">
-    <section class="hero wrap hero2" aria-labelledby="hero-title">
-      <div class="hero-copy"><p class="availability motion-loop"><span aria-hidden="true"></span>${t.available}</p>
-        <h1 id="hero-title">${t.name}</h1>
-        <p class="about-sentence hero-sentence"><span class="sentence-nowrap">${t.aboutSentencePre}<button type="button" class="role-inline" data-rolekey="design" data-roles="${escapeHtml(JSON.stringify(t.aboutRoles))}" aria-label="${t.rolesLabel}"><span class="role-fx" aria-hidden="true">${t.aboutRoles[0].emoji.map((e,k)=>`<i style="animation-delay:${k*70}ms">${e}</i>`).join('')}</span><span class="role-inline-word">${t.aboutRoles[0].role}</span>${svg('<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/>')}</button></span>${t.aboutSentencePost}<span class="role-hint2" data-role-hint>${t.heroHint}</span></p>
-        <div class="hero-bios" data-hero-bios>${t.aboutRoles.map((r,i)=>`<p class="hero-bio2${i===0?' is-on':''}" data-bio="${r.key}">${r.bio}</p>`).join('')}</div>
-        <div class="hero-actions3"><a class="cv-link3" href="${cvUrl}" download="Negin-Rajabi-CV.pdf">${t.resume}${documentIcon}</a><div class="hero-social3">${socialLinks}</div></div>
-      </div>
-      <figure class="hero-visual">${image('negin.png', t.photoAlt, 'width="946" height="1024" fetchpriority="high"')}</figure>
-    </section>
-    <section class="work-section wrap" id="work" aria-labelledby="work-title"><canvas class="dot-grid" data-dot-grid aria-hidden="true"></canvas><div class="section-heading"><h2 id="work-title">${t.selected}</h2><p>${t.selectedIntro}</p></div><div class="project-list">${cards}</div></section>
-    <section class="experience-section wrap" id="experience" aria-labelledby="experience-title"><h2 id="experience-title">${t.experienceTitle}</h2><div class="jobs">${t.jobs.map(job=>`<details class="job"><summary><span class="job-head"><span class="job-role">${job.role}</span><span class="job-company">${job.company}</span><small class="job-meta">${job.mode}</small></span><span class="job-date">${job.dates}</span><span class="job-expand" aria-hidden="true">${chevron}</span></summary><div class="job-details"><ul>${job.details.map((detail,i)=>`<li>${job.detailTitles?.[i] ? `<strong>${escapeHtml(job.detailTitles[i])}:</strong> ` : ''}${escapeHtml(detail)}</li>`).join('')}</ul></div></details>`).join('')}</div></section>
-  </main>`;
-
-  return `<!doctype html>
-<html lang="${lang}" dir="${lang === 'fa' ? 'rtl' : 'ltr'}">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#001b2c">
-  <title>${escapeHtml(project ? `${project.name} — ${t.name}` : t.title)}</title><meta name="description" content="${escapeHtml(project ? project[lang].description : t.description)}"><meta property="og:title" content="${escapeHtml(project ? `${project.name} — ${t.name}` : t.title)}"><meta property="og:description" content="${escapeHtml(project ? project[lang].description : t.description)}"><meta property="og:type" content="website"><meta property="og:locale" content="${lang === 'fa' ? 'fa_IR' : 'en_US'}">
-  <link rel="canonical" href="https://neginrajabi.com/${lang}/"><link rel="alternate" hreflang="en" href="https://neginrajabi.com/en/"><link rel="alternate" hreflang="fa" href="https://neginrajabi.com/fa/"><meta property="og:image" content="https://neginrajabi.com/assets/negin.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"><link rel="icon" href="https://neginrajabi.com/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="https://neginrajabi.com/favicon.svg"><link rel="apple-touch-icon" href="https://neginrajabi.com/apple-touch-icon.png"><link rel="manifest" href="https://neginrajabi.com/site.webmanifest"><link rel="stylesheet" href="${root}styles.css?v=20261108-17"><script src="${root}theme.js"></script><script src="${root}app.js?v=20261108-17" defer></script><script src="${root}ink.js?v=proto-8" defer></script>
-</head>
-<body id="top"><a class="skip-link" href="#main">${t.skip}</a><div class="ambient-light" aria-hidden="true"></div>
-  ${chrome.header}
-  ${main}
-  ${chrome.footer}
-</body></html>`;
+export function renderOriginalStudy({lang, project, root = '../../../../'}) {
+  const chrome = renderSiteChrome({lang, root, project});
+  return renderCaseStudy({lang, project, root, chrome});
 }

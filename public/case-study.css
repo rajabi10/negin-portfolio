@@ -116,3 +116,20 @@
 .study-goldtravel .study-original .framer-2hak3d .framer-text{--framer-text-color:#e2e8f0!important;color:#e2e8f0!important}
 
 @media(max-width:760px){.study-breadcrumb{display:none}}
+
+html:not([data-theme=light]) :is(.study-chip, .he-pills li, .bb-tag, .study-original .number-badge) {
+  background: #28353b;
+  color: #b1c9d2;
+  border-color: #405159;
+}
+html:not([data-theme=light]) .study-chip p { color: inherit; }
+html:not([data-theme=light]) .study-original .number-badge .framer-text {
+  --framer-text-color: #b1c9d2 !important;
+  color: #b1c9d2 !important;
+}
+
+.site-header .path-nav{display:flex;align-items:center;justify-content:center;gap:0;font:12px ui-monospace,monospace;color:var(--muted)}
+.site-header .path-nav a:hover,.site-header .path-nav a:focus-visible{text-decoration:underline}
+@media(max-width:760px){.site-header .path-nav{order:3;flex-basis:100%;flex-wrap:wrap}}
+
+.site-header .path-nav a{font:inherit}

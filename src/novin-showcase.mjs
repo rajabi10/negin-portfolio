@@ -1,0 +1,21 @@
+import { showcaseLayout } from './showcase-layout.mjs';
+
+export function novinSections(lang) {
+  const { t, figure, section, pair } = showcaseLayout(lang, '/assets/project-media/novin-cloud/');
+  const screen = (file,en,fa,mode) => figure(file,t(en,fa),mode);
+  return [
+    section('business',t('Find a cloud solution for your business','راهکار ابری مناسب کسب‌وکارتان را پیدا کنید'),t('The solution overview presents entry points for startups, gaming, financial services, banks, and large organizations. These sit alongside consultation and custom-service requests, giving visitors several ways to explore the offering.','در صفحه راهکارها، استارتاپ‌ها، کسب‌وکارهای بازی، خدمات مالی، بانک‌ها و سازمان‌های بزرگ می‌توانند از دسته مرتبط با فعالیت خود شروع کنند. درخواست مشاوره و خدمات اختصاصی هم در همین بخش در دسترس است.'),
+      pair(screen('desktop-tiles','Business categories · Desktop','دسته‌های کسب‌وکار · دسکتاپ'),screen('mobile-tiles','Business categories · Mobile','دسته‌های کسب‌وکار · موبایل'))),
+    section('solution',t('Understand the solution','آشنایی با راهکار ابر خصوصی'),t('The private-cloud page brings together the solution’s positioning, key capabilities, available plans, and supporting service information. Distinct sections establish a hierarchy across a substantial amount of technical content.','صفحه ابر خصوصی کاربرد راهکار، قابلیت‌های اصلی، پلن‌ها و اطلاعات خدمات را کنار هم قرار می‌دهد. بخش‌بندی صفحه کمک می‌کند خواننده میان توضیح کلی و جزئیات فنی حرکت کند.'),
+      screen('intro','Private cloud for organizations','معرفی ابر خصوصی برای سازمان‌ها')+screen('capabilities','Private-cloud capabilities','قابلیت‌های ابر خصوصی')+screen('plans','Private-cloud plans','پلن‌های ابر خصوصی')),
+    section('consultation',t('Continue with a consultation','درخواست مشاوره'),t('Consultation actions connect solution exploration with a dedicated enquiry page. The page combines guidance about organizational services with forms for contacting the team.','طراحی صفحات راهکار شامل گزینه‌های درخواست مشاوره است. صفحه مشاوره، راهنمای خدمات سازمانی و فرم‌های ارتباط با تیم را در کنار هم نشان می‌دهد.'),
+      screen('guidance','Sales consultation form and service guidance','فرم مشاوره فروش و راهنمای خدمات سازمانی')),
+    section('system',t('A consistent system across detailed pages','زبان بصری مشترک در صفحه‌های راهکار'),t('Deep green, pale backgrounds, cloud illustrations, and repeated card and table treatments connect the service and solution pages. The same visual language carries through to mobile layouts.','سبز تیره، زمینه‌های روشن، تصویرسازی ابر و ساختار مشترک کارت‌ها و جدول‌ها به صفحات خدمات و راهکارها هویتی یکپارچه می‌دهند. همین عناصر در طراحی موبایل هم دیده می‌شوند.'),
+      screen('solutions','Full desktop page · Solution overview','صفحه کامل دسکتاپ · فهرست راهکارها','mh-full')+screen('private-cloud','Full desktop page · Private cloud','صفحه کامل دسکتاپ · ابر خصوصی','mh-full')),
+    section('mobile',t('Responsive solution discovery','مرور راهکارها در موبایل'),t('On mobile, the business-category tiles, capability sections, and enquiry content form a vertical browsing sequence. Matching desktop and mobile sections show how the information is reorganized for a narrower screen.','در موبایل، دسته‌های کسب‌وکار، قابلیت‌ها و محتوای مشاوره زیر هم قرار می‌گیرند. با مقایسه بخش‌های متناظر می‌توان دید که اطلاعات در عرض کمتر چگونه چیده شده‌اند.'),
+      pair(screen('capabilities','Capability strip · Desktop','نوار قابلیت‌ها · دسکتاپ'),screen('mobile-capabilities','Stacked capabilities · Mobile','فهرست قابلیت‌ها · موبایل'))+screen('mobile-solutions','Full mobile solution overview','صفحه کامل راهکارها در موبایل','mh-full')),
+    section('gallery',t('Gallery','گالری'),t('Explore supporting service pages, pricing layouts, success stories, and responsive details.','صفحات خدمات، چیدمان پلن‌ها، داستان‌های موفقیت و جزئیات طراحی موبایل را ببینید.'),pair(...[
+      ['homepage','Homepage','صفحه نخست'],['services','Service directory','فهرست خدمات'],['plans','Private-cloud pricing layout','جدول پلن‌های ابر خصوصی'],['consultation','Full consultation page','صفحه کامل مشاوره'],['stories','Success stories','داستان‌های موفقیت'],['story','Success-story detail','جزئیات داستان موفقیت'],['mobile-consultation','Mobile consultation page','صفحه مشاوره در موبایل']
+    ].map(([file,en,fa])=>screen(file,en,fa,'mh-thumb'))))
+  ];
+}

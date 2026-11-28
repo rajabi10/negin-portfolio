@@ -2,6 +2,8 @@
 
 A bilingual English/Persian product design portfolio using Negin’s original Framer design system with her soft-blue (#b6dfed), navy (#002941), and coral (#fd6e6e) palette.
 
+The local redesign opens as a desk with five featured projects. The work window includes 15 projects, with English and Persian content in `src/projects-desk.mjs`. Images for the newer showcases live in `public/assets/project-media/`. Existing published study URLs open the redesigned case window. Their full earlier presentations are available under `original/` at those URLs.
+
 ## Run locally
 
 Requires Node.js 22 or newer. There are no third-party runtime or build dependencies.
@@ -66,7 +68,3 @@ Google Search Console URL-prefix ownership for `https://neginrajabi.com/` was ve
 
 
 The Person identity links Google Scholar profile `6QAMbWYAAAAJ`, found through the signed-in Google Scholar “My profile” link for Negin's account, alongside Instagram `rbuixd` and LinkedIn `neginrajabi`. The university affiliation comes from the supplied CV. Do not add other people with the same name, invent publication/achievement claims, or treat structured data as a guarantee of ranking. Google accepted manual indexing requests only when their Search Console success dialogs were observed.
-
-### Experience updates
-
-The Experience copy in `src/content.mjs` was reconciled with the supplied November 26 CV, including 3gaam as the earlier employer. Website descriptions are concise adaptations; they introduce no outcome metrics. `node scripts/prepare-experience-deploy.mjs` patches only the Experience section of the current root, English, and Persian homepages, saving backups and checksums under ignored `output/experience-*`. Upload only those three patched pages; check the live checksums against the manifest before replacing them.

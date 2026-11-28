@@ -9,5 +9,10 @@
     "test": "node --test",
     "prepare:seo": "node scripts/prepare-seo-deploy.mjs"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@hugeicons/core-free-icons": "^4.4.0"
+  }
 }

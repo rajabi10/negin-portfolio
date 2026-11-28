@@ -1,0 +1,217 @@
+import { ariaCharkhSections } from './aria-charkh-showcase.mjs';
+import { greenticketSections } from './greenticket-showcase.mjs';
+import { nemadeshahrSections } from './nemadeshahr-showcase.mjs';
+import { novinSections } from './novin-showcase.mjs';
+import { hakanSections } from './hakan-showcase.mjs';
+import { mahoorSections } from './mahoor-showcase.mjs';
+import { icon } from './desk-icons.mjs';
+import { readFileSync } from 'node:fs';
+import { projects as published } from './content.mjs';
+
+const featured = ['paysr', 'fitters-direct', 'porsanto', 'hesabdari', 'coursera'];
+const filters = ['B2B', 'B2C', 'C2C', 'Fintech', 'Cloud', 'E-commerce'];
+const colors = {
+  paysr: ['#201d48', '#c9bcff'], 'fitters-direct': ['#dcebdc', '#174d36'],
+  porsanto: ['#e7e3f7', '#494067'], hesabdari: ['#ddedee', '#18504e'],
+  coursera: ['#e0ecfc', '#183d78'], bimehbazar: ['#efe7da', '#695332'],
+  goldtravel: ['#e0eff7', '#26506c'], reera: ['#feecd2', '#72391b'],
+  greenticket: ['#d1eab6', '#1d502d'], nemadeshahr: ['#e9e4d9', '#43372a'],
+  mahoor: ['#ece2fb', '#4a3272'], parsia: ['#d8e4f0', '#284462'],
+  'aria-charkh': ['#ffe0d6', '#7d3423'], 'novin-cloud': ['#d8edfa', '#214e71'],
+  cloud: ['#e1e8ed', '#2c4353']
+};
+const categories = {
+  bimehbazar: ['B2C', 'Fintech', 'E-commerce'], coursera: ['B2C'],
+  porsanto: ['B2B', 'Fintech'], hesabdari: ['B2B', 'B2C', 'Fintech'], goldtravel: ['B2B']
+};
+const localMedia = '/assets/project-media/';
+const art = '/assets/cases/';
+const both = (en, fa) => ({en, fa});
+const screen = (file, en, fa) => ({file, label: both(en, fa)});
+const projects = [
+  {slug:'paysr', name:'paySR', cats:['B2B','Fintech'], noun:both('Payment orchestration','مدیریت پرداخت'), summary:both('Merchant and admin tools for routing payments, monitoring transactions, and reviewing risk.','ابزارهای پذیرنده و ادمین برای مسیریابی پرداخت، پایش تراکنش‌ها و بررسی ریسک.'), candidate:true, nda:true, monogram:'paySR'},
+  {slug:'fitters-direct',name:'Fitters Direct',cats:['B2B','B2C'],noun:both('Flooring marketplace','بازار خدمات کف‌پوش'), summary:both('A shared project brief helps homeowners compare fitters and request quotes for flooring work.','صاحبان خانه با ثبت جزئیات پروژه می‌توانند نصاب‌ها را مقایسه کنند و برای اجرای کف‌پوش استعلام قیمت بگیرند.'),candidate:true, gallery:[
+    screen(localMedia+'fitters-project.jpg','Comparing fitters within a project','مقایسه نصاب‌ها در صفحه پروژه'),
+    screen(localMedia+'fitters-flow.jpg','Editing the flooring brief before requesting quotes','ویرایش مشخصات پروژه پیش از استعلام قیمت')]},
+  ...['porsanto','hesabdari','coursera','bimehbazar','goldtravel'].map(slug => {
+    const p = published.find(item=>item.slug===slug);
+    return {slug, name:p.name, cats:categories[slug], noun:both(p.en.category,p.fa.category), summary:both(p.en.description,p.fa.description), cover:'/assets/'+p.image, original:p};
+  }),
+  {slug:'parsia', name:'Parsia / A.P.T.R.', cats:['B2B'], noun:both('Renewable energy & industrial solutions','انرژی‌های تجدیدپذیر و راهکارهای صنعتی'), summary:both('A corporate website helping prospective business clients explore renewable-energy solutions and industrial services, review project experience, and request a consultation.','وب‌سایتی شرکتی که به مشتریان سازمانی کمک می‌کند راهکارهای انرژی تجدیدپذیر و خدمات صنعتی را بشناسند، پروژه‌های پیشین را بررسی کنند و درخواست مشاوره بدهند.'),gallery:[
+    screen(localMedia+'parsia-landing.jpg','Parsia Engineering’s landing page and project directory','صفحه نخست پارسیا و فهرست پروژه‌های مهندسی'),
+    screen(localMedia+'parsia-projects.jpg','Project and service pages across the engineering website','صفحات خدمات و پروژه‌های مهندسی پارسیا')]},
+  {slug:'reera',name:'Reera',cats:['C2C'],noun:both('Peer-to-peer marketplace','بازار مصرف‌کننده به مصرف‌کننده'),summary:both('A consumer-to-consumer marketplace design.','طراحی یک بازار آنلاین برای معامله میان کاربران.'),candidate:true,monogram:'Reera'},
+  {slug:'greenticket',name:'Greenticket',cats:['B2C'],noun:both('Lottery-registration service','خدمات ثبت‌نام لاتاری'),subtitle:both('A required registration journey, with room to review','ثبت‌نام با اطلاعات الزامی و فرصت بازبینی'),summary:both('A registration experience for individual and family applicants, organizing personal information, required uploads, and confirmation across desktop and mobile.','تجربه ثبت‌نام فردی و خانوادگی که ورود اطلاعات شخصی، بارگذاری مدارک لازم و تأیید نهایی را در دسکتاپ و موبایل سامان می‌دهد.'),format:both('UI/UX Showcase','نمایش طراحی رابط و تجربه کاربری'),role:null,gallery:[screen(localMedia+'greenticket/opening.webp','Individual registration summary with edit action and fictional applicant details','خلاصه ثبت‌نام فردی با اطلاعات فرضی و گزینه ویرایش')]},
+  {slug:'nemadeshahr',name:'Nemadeshahr',cats:['B2B'],noun:both('Urban design & fabrication','طراحی و ساخت المان‌های شهری'),subtitle:both('From inspiration to a project enquiry','از ایده تا درخواست اجرای پروژه'),summary:both('A portfolio-led website presenting urban sculptures, landmarks, and decorative installations, with a path from viewing completed work to requesting a similar project.','وب‌سایتی برای معرفی مجسمه‌ها، نشانه‌های شهری و آثار تزئینی که از دیدن نمونه‌کارها به درخواست اجرای پروژه‌ای مشابه می‌رسد.'),format:both('UI/UX Showcase','نمایش طراحی رابط و تجربه کاربری'),role:null,gallery:[screen(localMedia+'nemadeshahr/hero.webp','Urban sculptures on the Nemadeshahr homepage','المان‌های شهری در صفحه نخست نمادشهر')]},
+  {slug:'mahoor',name:'Mahoor Carpet',cats:['B2B','B2C'],noun:both('Bilingual website · Product catalogue','وب‌سایت دوزبانه · کاتالوگ محصولات'),summary:both('A bilingual website for a carpet manufacturer and exporter, combining brand storytelling with product exploration, detailed specifications, and customer and partnership enquiries.','وب‌سایتی دوزبانه برای یک تولیدکننده و صادرکننده فرش که روایت برند، مرور محصولات و مشخصات فنی را در کنار درخواست‌های مشتریان و شرکای تجاری قرار می‌دهد.'),role:both('Lead UI/UX Designer','طراح ارشد رابط و تجربه کاربری'),gallery:[screen(localMedia+'mahoor/hero.webp','Mahoor Carpet’s English homepage','صفحه نخست انگلیسی فرش ماهور')]},
+  {slug:'aria-charkh',name:'Aria Charkh',cats:['B2C','E-commerce'],noun:both('Bicycle e-commerce','فروشگاه اینترنتی دوچرخه'),subtitle:both('Explore the options. Inspect the details.','گزینه‌ها را ببینید و جزئیات را بررسی کنید.'),summary:both('An online bicycle and accessories store combining product discovery, technical specifications, and purchase controls across desktop and mobile.','فروشگاه اینترنتی دوچرخه و لوازم جانبی که جست‌وجوی محصول، بررسی مشخصات فنی و انتخاب برای خرید را در دسکتاپ و موبایل کنار هم می‌آورد.'),format:both('UI/UX Showcase','نمایش طراحی رابط و تجربه کاربری'),role:null,gallery:[screen(localMedia+'aria-charkh/selection.webp','Black wide-tire bicycle with size and colour selection and purchase summary','دوچرخه مشکی با تایر پهن، انتخاب رنگ و سایز و خلاصه خرید')]},
+  {slug:'novin-cloud',name:'Novin Cloud',cats:['B2B','Cloud'],noun:both('Cloud solutions','راهکارهای ابری'),summary:both('A cloud-services website that organizes its offering around business contexts, solution details, and technical services, with paths to plan selection and consultation.','وب‌سایتی برای معرفی خدمات ابری بر اساس نیاز کسب‌وکار، جزئیات راهکارها و خدمات فنی، همراه با گزینه‌های انتخاب پلن و درخواست مشاوره.'),subtitle:both('From business needs to cloud solutions','از نیاز کسب‌وکار تا راهکار ابری'),role:null,gallery:[screen(localMedia+'novin-cloud/opening.webp','Solution overview and business-category tiles','معرفی راهکارها و دسته‌های کسب‌وکار')]},
+  {slug:'cloud',name:'Hakan Server',cats:['B2B','Cloud'],noun:both('Cloud infrastructure & hosting','زیرساخت ابری و میزبانی وب'),summary:both('A cloud-server and hosting website that brings service discovery, resource configuration, and plan comparison into one experience for people choosing infrastructure for their websites and applications.','وب‌سایت خدمات ابری و میزبانی هاکان سرور به کاربران کمک می‌کند خدمات را بشناسند، منابع سرور را تنظیم کنند و پلن‌ها را برای وب‌سایت یا اپلیکیشن خود مقایسه کنند.'),role:both('Lead UI/UX Designer','طراح ارشد رابط و تجربه کاربری'),gallery:[screen(localMedia+'hakan/opening.webp','Hakan Server cloud-server page and resource configurator','صفحه سرور ابری هاکان سرور و پنل تنظیم منابع')]}
+];
+const labels = {
+  en:{all:'All',case:'Case study',show:'UI showcase',soon:'Case study coming',collection:'Projects',index:'Project categories',open:'View project',overview:'Overview',screens:'Key screens',next:'Next project',menu:'On this page',problem:'The challenge',research:'Research',design:'Design decisions',outcome:'Outcome',system:'Visual system',story:'Storyboard',archive:'Read the original study', gallery:'Gallery',prev:'Previous',forward:'Next',zoom:'Enlarge',close:'Close',pause:'Pause slideshow',play:'Play slideshow',title:'Negin Rajabi · Selected work',credit:'Design',role:'Role',collab:'Designed with Mahsa Motarjemi',creditrole:'UI/UX design', progress:'Reading progress',group:'Filter projects',conf:'Product screens are private under NDA.',pending:'Screens for this showcase are being prepared.',concept:'Concept',unlaunched:'Unlaunched',results:'projects', format:'Format'},
+  fa:{all:'همه',case:'مطالعه موردی',show:'نمایش طراحی',soon:'مطالعه موردی در دست تهیه',collection:'پروژه‌ها',index:'دسته‌بندی پروژه‌ها',open:'مشاهده پروژه',overview:'معرفی',screens:'صفحه‌های منتخب',next:'پروژه بعدی',menu:'در این صفحه',problem:'مسئله',research:'پژوهش',design:'تصمیم‌های طراحی',outcome:'نتیجه',system:'سیستم بصری',story:'استوری‌بورد',archive:'مشاهده نسخه اصلی مطالعه', gallery:'گالری',prev:'قبلی',forward:'بعدی',zoom:'بزرگ‌نمایی',close:'بستن',pause:'توقف نمایش خودکار',play:'شروع نمایش خودکار',title:'نگین رجبی · نمونه‌کارها',credit:'طراحی',role:'نقش',collab:'طراحی با همکاری مهسا مترجمی',creditrole:'طراحی رابط و تجربه کاربر',progress:'پیشرفت مطالعه',group:'فیلتر پروژه‌ها',conf:'تصاویر محصول تحت توافق محرمانگی هستند.',pending:'تصاویر این پروژه در دست آماده‌سازی هستند.',concept:'طرح مفهومی',unlaunched:'منتشرنشده',results:'پروژه', format:'قالب'}
+};
+const escape = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = (n,lang)=>n.toLocaleString(lang==='fa'?'fa-IR':'en-US');
+function category(c, lang) {
+  return lang==='fa'?({'Fintech':'فین‌تک','Cloud':'ابر','E-commerce':'تجارت الکترونیک'}[c]??c):c;
+}
+function status(p,t) {
+  if(p.nda) return 'NDA';
+  if(p.slug==='bimehbazar') return t.concept;
+  if(p.slug==='porsanto') return t.unlaunched;
+  return p.candidate?t.soon:'';
+}
+export function projectsFor(lang='en') {
+  return projects.map(p=>({slug:p.slug,name:p.name,summary:p.summary[lang],categories:p.cats,cover:p.cover??p.gallery?.[0].file??'',status:status(p,labels[lang]),featured:featured.includes(p.slug),category:p.noun[lang]}));
+}
+function tone(p){const [bg,fg]=colors[p.slug];return 'style="--pc-bg:'+bg+';--pc-fg:'+fg+'"';}
+function plate(p,lang){
+  const cover=p.cover??p.gallery?.[0].file;
+  return '<div class="pc-plate" '+tone(p)+'>'+ (cover?'<img loading="lazy" decoding="async" src="'+cover+'" alt="'+escape(p.gallery?.[0].label[lang]??p.name)+'">':'<span class="pc-print" aria-hidden="true" dir="ltr">'+escape(p.monogram??p.name)+'</span>')+'</div>';
+}
+export function renderCatalog(lang='en'){
+  const t=labels[lang];
+  const cards=projects.map((p,i)=>'<article class="pc-folder" data-project-cats="'+p.cats.join(' ')+'"><div class="pc-tab"><span>'+num(i+1,lang).padStart(2,lang==='fa'?'۰':'0')+'</span> '+escape(p.name)+'</div><div class="pc-sheet"><div class="pc-copy"><p class="pc-kicker">'+escape(p.noun[lang])+'</p><h3>'+escape(p.original?.[lang].title??p.name)+'</h3><p>'+escape(p.summary[lang])+'</p><div class="pc-tags">'+p.cats.map(c=>'<span data-category="'+escape(c)+'">'+category(c,lang)+'</span>').join('')+(status(p,t)?'<span>'+status(p,t)+'</span>':'')+'</div><a class="pc-cta" href="#case-'+p.slug+'">'+(p.original?t.case:p.gallery?.length?(p.format?.[lang]??t.show):t.open)+''+icon('external')+'</a></div>'+plate(p,lang)+'</div></article>').join('');
+  return '<div class="pc-catalog"><header class="pc-catalog-heading"><h2>'+t.collection+'</h2><span data-project-count aria-live="polite">'+num(projects.length,lang)+' '+t.results+'</span></header><div class="pc-filters" role="group" aria-label="'+t.group+'">'+['all',...filters].map(c=>'<button type="button" data-project-filter="'+c+'" aria-pressed="'+(c==='all')+'">'+(c==='all'?t.all:category(c,lang))+'<sup>'+num(c==='all'?projects.length:projects.filter(p=>p.cats.includes(c)).length,lang)+'</sup></button>').join('')+'</div><div class="pc-stack">'+cards+'</div></div>';
+}
+
+// Stable text IDs reference the bilingual transcripts of the original studies.
+const transcripts = {
+  bimehbazar: {
+    problem: ["0ae84e0272b04a8a", "c96ea492008444a2"],
+    research: ["00f68027ef9a080a", "1ac1fa92fec5ab7d", "bf0f78ab9cd012c7", "214dddbb5e57f964"],
+    design: ["d4cb40a8a85de835", "05da3e9c023cda37", "8c976a709d04f9ff", "7c72c4b6f5745a09", "dbb5b1320a6f2f30", "82467b37b70570e2"],
+    outcome: ["b24474c16a3cadc3"],
+  },
+  porsanto: {
+    research: ["fc6143510ad70882", "5bd1aa08e34e117d", "aae3064093439c86", "ad93b4e917a2d9bf"],
+    problem: ["1eedf05ab9046399", "2f142f11585a834c", "21abc5c882ab1a92", "08c4d76c18efa9d1"],
+    design: ["f07b007a281eb2ca", "28b460f04d77e3a9", "e57191b8ab2c513b", "5752f1d5caee5e39", "8b66a115a60bc686", "2a5180f4601db2a2"],
+    outcome: ["4f5effad8b337933", "e370643014e0a418", "e347a2f37903a3f8", "e5c047991c30c1c0"],
+  },
+  hesabdari: {
+    problem: ["245cac4b09c8a61c", "5d2c44c98f86044b", "0bee615500bf8fb0", "f96b954e4c72ff2c"],
+    research: ["2840d976f63beafe", "fcc40397ceb1f0d6", "33ddee76b2b78076", "4ef7da56e2e72e1a", "4e0b8c4f6e18bb7d", "82ffdd1a20809af4"],
+    design: ["931b731900e0c5b6", "5cd35769562b70fd", "259b66d6834b32fe", "af5a8ade56e6971b", "0d83b51a1813975b", "55937337c8c8daf5"],
+  },
+  coursera: {
+    problem: ["f6b70ae008cc6191", "f9fa2ccacae86ba1", "ec9e2fb9e8bae5e6"],
+    research: ["8e72626e6a60cac5", "ccd67e8489848ff1", "b085c9d2ad409eac", "9e7903cf4a695dbf", "852be9dcb53ef263"],
+    design: ["b4f7b4b7c2d19b53", "e7b375eac0269f23", "d392b0ce64857bec", "80afb88b2ca061c8", "b5e76c13b62b5b13"],
+    outcome: ["ce2d29bfe594cb8b", "23436fcdfe7f702f", "10648101fd9ee96c", "081fb83d155f3f4b"],
+  },
+  goldtravel: {
+    overview: ["da479054f3674551"],
+    design: ["cc75a73eca1fb9e3", "c5eed52d1eb144fc", "875b3e5b452f2173", "fc0bdfb4276c5b96", "820b084a427bcaa4"],
+  },
+};
+const publishedGallery={
+  bimehbazar:[
+    screen(art+'bimehbazar/before-page.webp','Original Offer page','صفحه پیشنهادهای اولیه'),
+    screen(art+'bimehbazar/after-page.webp','Redesigned Offer page','صفحه پیشنهادها پس از بازطراحی'),
+    screen(art+'bimehbazar/final-1.webp','Final interface details','جزئیات رابط نهایی')],
+  porsanto:[
+    screen(art+'porsanto-en/screen-dashboard.webp','Commission dashboard','داشبورد مدیریت پورسانت'),
+    screen(art+'porsanto-en/screen-allocation.webp','Allocating commission credits','تخصیص اعتبار پورسانت'),
+    screen(art+'porsanto-en/screen-release.webp','Releasing approved credit','آزادسازی اعتبار تأییدشده')],
+  hesabdari:[
+    screen(art+'hesabdari-en/phone-1.webp','Financial management and bank accounts','مدیریت مالی و حساب‌های بانکی'),
+    screen(art+'hesabdari-en/phone-2.webp','Balances and financial overview','موجودی و نمای کلی مالی'),
+    screen(art+'hesabdari-en/phone-3.webp','Recording transactions','ثبت تراکنش‌ها')],
+  coursera:[
+    screen(art+'7d75fcbdfc2966f649.png','Feedback on quiz mistakes','بازخورد درباره پاسخ‌های اشتباه'),
+    screen(art+'1c2d9314b4cdd4a805.png','Redesigned learning experience','تجربه یادگیری پس از بازطراحی'),
+    screen(art+'53b37f02b4718e5c75.png','Personalised learning prompts','یادآوری‌های شخصی‌سازی‌شده')],
+  goldtravel:[
+    screen(art+'12cc8a76dcf185aa6f.png','Hotel search and selection','جست‌وجو و انتخاب هتل'),
+    screen(art+'19d73197b3b4f96ea5.png','Hotel and room details','جزئیات هتل و اتاق'),
+    screen(art+'d6c993e891c040ba52.png','Flight search','جست‌وجوی پرواز'),
+    screen(art+'dc070a7c7624581e6a.png','Booking vouchers and invoices','واچر رزرو و فاکتور')]
+};
+const storyboards=[1,2,3,4].map((n,i)=>screen(art+'porsanto-en/story-'+n+'.webp',['A beneficiary calls about a delayed payment','The manager traces the payment in a spreadsheet','Checking the records','Deciding how to follow up'][i],['تماس ذی‌نفع درباره تأخیر پرداخت','پیگیری پرداخت در فایل اکسل','بررسی سوابق پرداخت','تصمیم درباره پیگیری بعدی'][i]));
+function readStudy(p,lang) {
+  const srcLang=['bimehbazar','coursera'].includes(p.slug)?'en':'fa';
+  const suffix=lang===srcLang?'text':lang;
+  return JSON.parse(readFileSync(new URL('./case-studies/'+p.slug+'.'+suffix+'.json',import.meta.url),'utf8'));
+}
+function gallery(slides,lang){
+  const t=labels[lang];
+  return '<div class="pc-gallery" data-gallery><div class="pc-slide-track">'+slides.map((s,i)=>'<figure class="pc-slide" '+(i?'hidden':'')+'><button type="button" data-zoom="'+s.file+'" aria-label="'+t.zoom+' · '+escape(s.label[lang])+'"><img loading="lazy" decoding="async" src="'+s.file+'" alt="'+escape(s.label[lang])+'"></button><figcaption>'+escape(s.label[lang])+'</figcaption></figure>').join('')+'</div>'+(slides.length>1?'<div class="pc-gallery-nav"><button type="button" data-slide-step="-1" aria-label="'+t.prev+'">‹</button><span data-slide-count>'+num(1,lang)+' / '+num(slides.length,lang)+'</span><button type="button" data-slide-step="1" aria-label="'+t.forward+'">›</button><button type="button" data-slide-pause aria-pressed="false">'+t.pause+'</button></div>':'')+'</div>';
+}
+const parsiaChapters = [
+  ['contribution', both('My contribution','نقش من'), both('UI/UX Designer. I designed most of the website’s UI in collaboration with another designer.','طراح رابط و تجربه کاربری بودم و بیشتر رابط کاربری وب‌سایت را با همکاری یک طراح دیگر طراحی کردم.')],
+  ['offering', both('Exploring the offering','معرفی خدمات'), both('The homepage introduces two main areas: solar and wind solutions, and industrial equipment supply. Dedicated pages present each offering in more detail.','صفحه نخست دو حوزه اصلی را معرفی می‌کند؛ راهکارهای انرژی خورشیدی و بادی، و تأمین تجهیزات صنعتی. هر حوزه صفحه‌ای اختصاصی برای ارائه جزئیات بیشتر دارد.')],
+  ['technical', both('Presenting technical content','ارائه محتوای فنی'), both('The renewable-energy page organizes solar, wind, and battery solutions into distinct sections, combining imagery, feature groups, and enquiry actions.','در صفحه انرژی‌های تجدیدپذیر، راهکارهای خورشیدی، بادی و ذخیره‌سازی با باتری در بخش‌های جداگانه آمده‌اند. هر بخش تصاویر، ویژگی‌ها و امکان ارسال درخواست را کنار هم قرار می‌دهد.')],
+  ['projects', both('Bringing projects into focus','معرفی پروژه‌ها'), both('The project listing provides an overview of the company’s work. Individual project pages bring together descriptions, specifications, imagery, and related projects.','فهرست پروژه‌ها تصویری کلی از کارهای شرکت می‌دهد. صفحه هر پروژه شامل شرح کار، مشخصات فنی، تصاویر و پروژه‌های مرتبط است.')],
+  ['enquiry', both('Connecting interest to an enquiry','درخواست مشاوره'), both('The contact form includes enquiry type, service selection, and a callback preference, giving visitors a way to explain what they need.','بازدیدکنندگان در فرم تماس، نوع درخواست و خدمت موردنظرشان را انتخاب می‌کنند و مشخص می‌کنند که آیا مایل به دریافت تماس هستند.')],
+  ['responsive', both('Responsive details','جزئیات طراحی موبایل'), both('Selected mobile layouts show how the desktop content adapts into a single-column presentation, with imagery, features, and actions arranged vertically.','در نمونه‌های موبایل، محتوای دسکتاپ به چیدمانی تک‌ستونه تبدیل می‌شود و تصاویر، ویژگی‌ها و دکمه‌ها زیر هم قرار می‌گیرند.')],
+  ['gallery', both('Gallery','گالری'), both('Explore additional service pages, company information, and selected mobile layouts.','صفحه‌های دیگر خدمات، معرفی شرکت و نمونه‌های منتخب موبایل را ببینید.')]
+];
+const parsiaScreens = {
+  offering: [['home', 'Homepage', 'صفحه نخست']],
+  technical: [['renewables', 'Solar, wind and battery solutions', 'راهکارهای خورشیدی، بادی و باتری']],
+  projects: [['projects', 'Project listing', 'فهرست پروژه‌ها'], ['project-detail', 'Individual project', 'جزئیات پروژه']],
+  enquiry: [['contact', 'Contact and consultation form', 'فرم تماس و مشاوره']],
+  gallery: [['equipment', 'Equipment supply and trading', 'تأمین و تجارت تجهیزات'], ['services', 'Services', 'خدمات'], ['company', 'About the company', 'درباره شرکت']]
+};
+function parsiaFigures(key, lang) {
+  return (parsiaScreens[key] ?? []).map(([file, en, fa]) => {
+    const caption = lang === 'fa' ? fa : en;
+    const url = localMedia+'parsia/'+file+'.webp';
+    return '<figure class="parsia-screen"><figcaption>'+caption+'</figcaption><div tabindex="0" role="region" aria-label="'+caption+'"><img src="'+url+'" loading="lazy" decoding="async" alt="'+caption+'"></div><a href="'+url+'" target="_blank" rel="noopener">'+both('Open full screen','مشاهده تصویر کامل')[lang]+' '+icon('external')+'</a></figure>';
+  }).join('');
+}
+function sectionsFor(p,lang) {
+  const t=labels[lang];
+  if (p.slug === 'aria-charkh') return ariaCharkhSections(lang);
+  if (p.slug === 'greenticket') return greenticketSections(lang);
+  if (p.slug === 'nemadeshahr') return nemadeshahrSections(lang);
+  if (p.slug === 'novin-cloud') return novinSections(lang);
+  if (p.slug === 'cloud') return hakanSections(lang);
+  if (p.slug === 'mahoor') return mahoorSections(lang);
+  if (p.slug === 'parsia') return parsiaChapters.map(([key, title, copy]) => ({
+    key, title:title[lang], html:'<p>'+escape(copy[lang])+'</p>'+parsiaFigures(key,lang)
+  }));
+  const sections=[];
+  const text=p.original?readStudy(p,lang):null;
+  const views=p.gallery??publishedGallery[p.slug];
+  const overview=p.original?.[lang].context??p.summary[lang];
+  sections.push(['overview','<p>'+escape(overview)+'</p>']);
+  for(const [key,ids] of Object.entries(transcripts[p.slug]??{})){
+    if(key==='overview')continue;
+    const passages=ids.map(id=>text[id]).filter(Boolean);
+    if(passages.length)sections.push([key,passages.map(sentence=>'<p>'+escape(sentence)+'</p>').join('')]);
+    if(key==='problem'&&p.slug==='porsanto') sections.push(['story',gallery(storyboards,lang)]);
+  }
+  if(views)sections.push(['screens',gallery(views,lang)]);
+  else sections.push(['screens','<p class="pc-note">'+(p.nda?t.conf:t.pending)+'</p>']);
+  if(p.slug==='fitters-direct')sections.push(['outcome','<p>'+both('Homeowners can review a project’s scope, update their requirements, and contact fitters from the same project workspace.','صاحبان خانه می‌توانند جزئیات پروژه را مرور کنند، نیازهایشان را تغییر دهند و از همان صفحه با نصاب‌ها ارتباط بگیرند.')[lang]+'</p>']);
+  const outcome=sections.findIndex(([key])=>key==='outcome');
+  if(outcome>=0)sections.push(...sections.splice(outcome,1));
+  return sections.map(([key,html])=>({key,title:t[key],html}));
+}
+const details = {
+  bimehbazar: [both('Team 9 · five product designers','تیم ۹ · پنج طراح محصول'), both('Insurance Offer page','صفحه پیشنهادهای بیمه')],
+  porsanto: [both('Negin Rajabi and Mahsa Motarjemi','نگین رجبی و مهسا مترجمی'), both('July — October 2024','ژوئیه تا اکتبر ۲۰۲۴')],
+  hesabdari: [both('Negin Rajabi and Mahsa Motarjemi','نگین رجبی و مهسا مترجمی'), both('October — December 2024','اکتبر تا دسامبر ۲۰۲۴')],
+  coursera: [both('Two designers · mentor Marzieh Nadali','دو طراح · با راهنمایی مرضیه نادعلی'), both('Five weeks','پنج هفته')],
+  goldtravel: [both('Negin Rajabi and Mahsa Motarjemi','نگین رجبی و مهسا مترجمی'), both('June 2024','ژوئن ۲۰۲۴')]
+};
+function projectDetails(p,lang){
+  if(['mahoor','cloud','novin-cloud','nemadeshahr','greenticket','aria-charkh'].includes(p.slug))return '<div><dt>'+both('Languages','زبان‌ها')[lang]+'</dt><dd>'+(p.slug!=='mahoor'?both('Persian / RTL','فارسی / راست‌به‌چپ'):both('English / Persian','انگلیسی / فارسی'))[lang]+'</dd></div><div><dt>'+both('Platform','پلتفرم')[lang]+'</dt><dd>'+(p.slug==='nemadeshahr'?both('Desktop','دسکتاپ'):both('Desktop / Mobile','دسکتاپ / موبایل'))[lang]+'</dd></div>';
+  if(!details[p.slug])return '';
+  const [team,spec]=details[p.slug];
+  const label=p.slug==='bimehbazar'?both('Scope','محدوده طراحی'):both('Timeline','زمان');
+  return '<div><dt>'+both('Team','تیم')[lang]+'</dt><dd>'+escape(team[lang])+'</dd></div><div><dt>'+label[lang]+'</dt><dd>'+escape(spec[lang])+'</dd></div>';
+}
+export function renderProject(lang,slug) {
+  const p=projects.find(project=>project.slug===slug);
+  if(!p)return '';
+  const t=labels[lang], sections=sectionsFor(p,lang),index=projects.indexOf(p), next=projects[(index+1)%projects.length];
+  const cardTitle=p.original?.[lang].title??p.name;
+  const id=key=>'study-'+p.slug+'-'+key;
+  const toc=sections.map(s=>'<button type="button" data-study-jump="'+id(s.key)+'">'+escape(s.title)+'</button>').join('');
+  return '<article class="pc-study" data-project-study><div class="pc-reading" role="progressbar" aria-label="'+t.progress+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><header class="pc-study-head"><p class="pc-kicker">'+p.noun[lang]+'</p><h2>'+escape(cardTitle)+'</h2>'+(p.subtitle?'<h3>'+escape(p.subtitle[lang])+'</h3>':'')+'<p>'+escape(p.summary[lang])+'</p><div class="pc-tags">'+p.cats.map(c=>'<span data-category="'+escape(c)+'">'+category(c,lang)+'</span>').join('')+(status(p,t)?'<span>'+status(p,t)+'</span>':'')+(p.nda?'<span>'+t.soon+'</span>':'')+'</div><dl><div><dt>'+t.format+'</dt><dd>'+(p.original?t.case:p.gallery?.length?(p.format?.[lang]??t.show):t.overview)+'</dd></div>'+(p.role===null?'':'<div><dt>'+t.role+'</dt><dd>'+escape(p.original?.[lang].focus??p.role?.[lang]??(p.slug==='parsia'?both('UI/UX Designer','طراح رابط و تجربه کاربری')[lang]:t.creditrole))+'</dd></div>')+projectDetails(p,lang)+'</dl>'+plate(p,lang)+'</header><div class="pc-article-layout"><aside class="pc-toc" aria-label="'+t.menu+'"><strong>'+t.menu+'</strong>'+toc+'</aside><div class="pc-chapters">'+sections.map((s,i)=>'<section id="'+id(s.key)+'" data-study-section><div class="pc-section-head"><small>'+num(i+1,lang).padStart(2,lang==='fa'?'۰':'0')+'</small><h3>'+s.title+'</h3></div>'+s.html+'</section>').join('')+(p.original?'<a class="pc-archive" href="/'+lang+'/work/'+slug+'/original/">'+t.archive+' ↗</a>':'')+'</div></div><a class="pc-next" href="#case-'+next.slug+'"><small>'+t.next+'</small><bdi>'+escape(next.name)+'</bdi><span aria-hidden="true">↗</span></a></article>';
+}
