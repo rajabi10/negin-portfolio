@@ -172,12 +172,18 @@ function stage({lang, intro, items, folder}) {
     </script>`;
 }
 
+// One studio page. `path` is where the two language versions live: 'studio/' for the preview, '' when the studio is the home page.
+function studioPage(lang, initial = '', path = 'studio/') {
+  const other = lang === 'en' ? 'fa' : 'en';
+  const tools = `<div class="studio-tools"><b aria-current="true">${lang==='en'?'EN':'فا'}</b><a data-lang href="/${other}/${path}" hreflang="${other}">${other==='en'?'EN':'فا'}</a><button data-theme aria-label="${lang==='en'?'Change theme':'تغییر حالت نمایش'}">${icon('sun')}</button><a class="available" href="#contact"><i></i>${lang==='en'?'Available for work':'آماده همکاری'}</a></div>`;
+  const pageHead = path ? head : head.replace('<meta name="robots" content="noindex">', '');
+  return renderDesk(lang, initial, {head: pageHead, stage, languagePath: path}).replace('<body>','<body>'+loader).replace('</main>','</main>'+tools);
+}
+
 for (const lang of ['en','fa']) {
   const directory = new URL('../dist/'+lang+'/studio/',import.meta.url);
   await mkdir(directory,{recursive:true});
-  const other = lang === 'en' ? 'fa' : 'en';
-  const tools = `<div class="studio-tools"><b aria-current="true">${lang==='en'?'EN':'فا'}</b><a data-lang href="/${other}/studio/" hreflang="${other}">${other==='en'?'EN':'فا'}</a><button data-theme aria-label="${lang==='en'?'Change theme':'تغییر حالت نمایش'}">${icon('sun')}</button><a class="available" href="#contact"><i></i>${lang==='en'?'Available for work':'آماده همکاری'}</a></div>`;
-  const html = renderDesk(lang,'',{head,stage, languagePath:'studio/'}).replace('<body>','<body>'+loader).replace('</main>','</main>'+tools);
+  const html = studioPage(lang);
   await writeFile(new URL('index.html',directory),html);
   const phone = new URL('phone/', directory);
   await mkdir(phone, {recursive:true});
@@ -190,4 +196,22 @@ iframe { display: block; width: min(390px, 100%); height: min(844px, 100dvh); bo
 @media (max-width: 767px) { iframe { width: 100%; height: 100dvh; } }
 </style><iframe src="../" title="${title}"></iframe></html>`);
 
+}
+
+// Production: `STUDIO_LIVE=1` (npm run build:live) makes the studio the home page and the page behind every
+// published study URL, and drops the hidden /studio/ preview copies.
+if (process.env.STUDIO_LIVE) {
+  const { enhancePage } = await import('../src/seo.mjs');
+  const { projects } = await import('../src/content.mjs');
+  const { rm } = await import('node:fs/promises');
+  const dist = new URL('../dist/', import.meta.url);
+  const put = (path, html) => writeFile(new URL(path + 'index.html', dist), enhancePage(html, '/' + path));
+  await put('', studioPage('en', '', ''));
+  for (const lang of ['en','fa']) {
+    await put(lang + '/', studioPage(lang, '', ''));
+    for (const project of projects) await put(lang + '/work/' + project.slug + '/', studioPage(lang, project.slug, ''));
+    await rm(new URL(lang + '/studio/', dist), {recursive: true, force: true});
+  }
+  for (const project of projects) await put('work/' + project.slug + '/', studioPage(project.slug === 'coursera' ? 'en' : 'fa', project.slug, ''));
+  console.log('Studio promoted to the home page for production.');
 }
