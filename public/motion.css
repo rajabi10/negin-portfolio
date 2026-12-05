@@ -1,0 +1,63 @@
+/* Motion for the studio: the desk entrance, window and page transitions, and small feedback on controls.
+   Everything here is skipped when the visitor prefers reduced motion or has paused motion. */
+
+/* Theme switch: the new theme spreads out in a circle from the toggle. */
+html.theme-vt::view-transition-old(root) { animation: none; }
+html.theme-vt::view-transition-new(root) { animation: theme-reveal .65s cubic-bezier(.4,0,.2,1); }
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 100%)); }
+  to { clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 100%)); }
+}
+
+/* Project list <-> project page: the cover travels, everything else cross-fades. */
+html:not(.theme-vt)::view-transition-old(root),
+html:not(.theme-vt)::view-transition-new(root) { animation-duration: .32s; }
+::view-transition-group(pc-hero) { animation-duration: .55s; animation-timing-function: cubic-bezier(.3,.85,.25,1); }
+::view-transition-old(pc-hero), ::view-transition-new(pc-hero) { height: 100%; object-fit: cover; object-position: left center; }
+.pc-no-enter { animation: none !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Desk entrance. */
+  html.intro-play .studio :where(.studio-widget, .studio-item, .intro .hello, .intro h1 > span, .intro p, .intro .chips, .studio-portrait),
+  html.intro-play #dock { animation: desk-rise .7s cubic-bezier(.2,.8,.2,1) backwards; }
+  html.intro-play .studio .studio-widget { animation-delay: .05s; }
+  html.intro-play .studio .studio-widget + .studio-widget { animation-delay: .12s; }
+  html.intro-play .studio .intro .hello { animation-delay: .18s; }
+  html.intro-play .studio .intro h1 > span { animation-name: desk-title; animation-duration: .85s; animation-delay: .26s; }
+  html.intro-play .studio .intro h1 > span + span { animation-delay: .36s; }
+  html.intro-play .studio .intro p { animation-delay: .5s; }
+  html.intro-play .studio .intro .chips { animation-delay: .58s; }
+  html.intro-play .studio .studio-portrait { animation-name: desk-portrait; animation-duration: .9s; animation-delay: .3s; }
+  html.intro-play .studio > .studio-item { animation-name: desk-drop; animation-duration: .6s;
+    animation-timing-function: cubic-bezier(.3,1.45,.5,1); animation-delay: calc(.55s + var(--row, 0) * .09s); }
+  html.intro-play #dock { animation-name: dock-rise; animation-delay: .7s; }
+
+  /* Small panels. */
+  html[data-motion=running] .studio-drawer:not([hidden]) { animation: panel-pop .26s cubic-bezier(.2,.9,.3,1.15); transform-origin: top; }
+  html[data-motion=running] .studio-menu:not([hidden]) { animation: panel-pop .16s cubic-bezier(.2,.9,.3,1); }
+  html[data-motion=running] .pc-lightbox[open] { animation: lightbox-in .3s cubic-bezier(.2,.8,.2,1); }
+  html[data-motion=running] .pc-lightbox[open]::backdrop { animation: fade-in .3s; }
+
+  /* Buttons and cards. */
+  .pc-cta { transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s, filter .18s; }
+  .pc-cta svg { transition: transform .22s cubic-bezier(.2,.8,.2,1); }
+  .pc-cta:is(:hover, :focus-visible) { transform: translateY(-1px); box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .pc-cta:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
+  [dir=rtl] .pc-cta:is(:hover, :focus-visible) svg { transform: translate(-2px, -2px); }
+  .pc-cta:active { transform: translateY(0) scale(.97); box-shadow: none; }
+  .pc-folder > .pc-sheet { transition: translate .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
+  .pc-folder:hover > .pc-sheet { translate: 0 -3px; box-shadow: 0 14px 30px #0000001f; }
+  .pc-plate img { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .pc-filters button { transition: color .18s, box-shadow .25s; }
+  .pc-next span { display: inline-block; transition: transform .22s cubic-bezier(.2,.8,.2,1); }
+  .pc-next:is(:hover, :focus-visible) span { transform: translate(3px, -3px); }
+  .pc-toc button { transition: color .18s, background-color .18s; }
+}
+@keyframes desk-rise { from { opacity: 0; translate: 0 16px; } }
+@keyframes desk-title { from { opacity: 0; translate: 0 38%; filter: blur(6px); } }
+@keyframes desk-portrait { from { opacity: 0; translate: 0 34px; scale: .97; } }
+@keyframes desk-drop { from { opacity: 0; translate: 0 -22px; scale: .7; } }
+@keyframes dock-rise { from { opacity: 0; translate: 0 26px; } }
+@keyframes panel-pop { from { opacity: 0; transform: translateY(-6px) scale(.96); } }
+@keyframes lightbox-in { from { opacity: 0; transform: scale(.94); } }
+@keyframes fade-in { from { opacity: 0; } }

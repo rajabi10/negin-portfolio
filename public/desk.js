@@ -68,8 +68,13 @@
       try { localStorage.setItem('portfolio-theme', theme); } catch {}
       syncTheme();
     }
-    if (document.startViewTransition && motionOK()) document.startViewTransition(apply);
-    else apply();
+    if (!document.startViewTransition || !motionOK()) { apply(); return; }
+    // The new theme spreads out in a circle from the button that was pressed.
+    const box = button.getBoundingClientRect();
+    root.style.setProperty('--vt-x', box.left + box.width / 2 + 'px');
+    root.style.setProperty('--vt-y', box.top + box.height / 2 + 'px');
+    root.classList.add('theme-vt');
+    document.startViewTransition(apply).finished.finally(() => root.classList.remove('theme-vt'));
   }
   syncTheme();
   syncMotion();
@@ -166,14 +171,64 @@
       duration: entering ? 400 : 300, easing: 'cubic-bezier(.2,.8,.2,1)'
     });
   }
-  function setRoute(next, initial = false) {
+  const visibleBox = element => {
+    if (!element?.isConnected || !element.getClientRects().length) return null;
+    const box = element.getBoundingClientRect();
+    return box.width && box.bottom > 0 && box.top < innerHeight ? box : null;
+  };
+  // A window grows out of the folder or dock key that opened it, and shrinks back into it.
+  function zoomPane(pane, source, fallback, entering) {
+    if (!motionOK() || !pane.animate) return null;
+    const to = pane.getBoundingClientRect();
+    const from = desktop.matches ? visibleBox(source) || visibleBox(fallback) : null;
+    const edge = from
+      ? 'translate(' + ((from.left + from.right - to.left - to.right) / 2) + 'px, ' +
+        ((from.top + from.bottom - to.top - to.bottom) / 2) + 'px) scale(.1)'
+      : 'translateY(28px) scale(.98)';
+    return entering
+      ? pane.animate([{opacity: 0, transform: edge}, {opacity: 1, offset: .45}, {opacity: 1, transform: 'none'}],
+          {duration: 440, easing: 'cubic-bezier(.2,.9,.25,1)'})
+      : pane.animate([{opacity: 1, transform: 'none'}, {opacity: 1, offset: .4}, {opacity: 0, transform: edge}],
+          {duration: 280, easing: 'cubic-bezier(.5,0,.8,.3)'});
+  }
+  let workScroll = 0;
+  let pendingRoute = null;
+  // Between the project list and a project page, the cover image travels from the card to the page header.
+  function swap(next, commit) {
+    const before = route;
+    if (pendingRoute === next) return;
+    const forward = before === 'work' && next.startsWith('case-');
+    const back = before.startsWith('case-') && next === 'work';
+    if (!(forward || back) || !document.startViewTransition || !motionOK()) { commit(false); return; }
+    const slug = (forward ? next : before).slice(5);
+    const cardPlate = () => windows.get('work')?.querySelector('.pc-folder a[href="#case-' + slug + '"]')
+      ?.closest('.pc-folder')?.querySelector('.pc-plate');
+    const headPlate = () => windows.get('case-' + slug)?.querySelector('.pc-study-head .pc-plate');
+    const from = forward ? cardPlate() : headPlate();
+    if (visibleBox(from)) from.style.viewTransitionName = 'pc-hero';
+    let to = null;
+    pendingRoute = next;
+    document.startViewTransition(() => {
+      pendingRoute = null;
+      from?.style.removeProperty('view-transition-name');
+      commit(true);
+      to = forward ? headPlate() : cardPlate();
+      if (!to) return;
+      to.classList.add('pc-content-revealed', 'pc-no-enter');
+      if (visibleBox(to)) to.style.viewTransitionName = 'pc-hero';
+    }).finished.finally(() => to?.style.removeProperty('view-transition-name'));
+  }
+  function setRoute(next, initial = false, plain = false) {
     if (!initial && route === next) return;
     const before = route;
     const old = windows.get(before);
     const pane = windows.get(next);
     let dir = dockOrder.indexOf(underlying(next)) >= dockOrder.indexOf(underlying(before)) ? 1 : -1;
     if (root.dir === 'rtl') dir *= -1;
+    const minimised = Boolean(minimising);
     if (minimising) { minimising.cancel(); minimising = null; }
+    if (before === 'work' && next.startsWith('case-')) workScroll = old?.querySelector('.window-body')?.scrollTop ?? 0;
+    const opener = returnFocus;
     fullscreen(false);
     closeMenu();
     closePeek();
@@ -181,7 +236,7 @@
     if (old) {
       old.inert = true;
       old.getAnimations?.().forEach(animation => animation.cancel());
-      const exit = pane && animatePane(old, -dir, false);
+      const exit = plain || minimised ? null : pane ? animatePane(old, -dir, false) : zoomPane(old, opener, dockKey(before), false);
       if (exit) exit.onfinish = () => { if (route !== before) old.hidden = true; };
       else old.hidden = true;
     }
@@ -193,9 +248,12 @@
       pane.getAnimations?.().forEach(animation => animation.cancel());
       pane.hidden = false;
       pane.inert = false;
-      if (!initial) animatePane(pane, dir, true);
+      if (!initial && !plain) {
+        if (old) animatePane(pane, dir, true);
+        else zoomPane(pane, opener, dockKey(next), true);
+      }
       const scroller = pane.querySelector('.window-body, [data-window-body]');
-      if (scroller) scroller.scrollTop = 0;
+      if (scroller) scroller.scrollTop = next === 'work' && before.startsWith('case-') ? workScroll : 0;
       const heading = pane.querySelector('h1,h2,[role="heading"]') || pane;
       heading.tabIndex = -1;
       heading.focus({preventScroll: true});
@@ -227,7 +285,7 @@
     url.searchParams.delete('project');
     url.hash = next === 'desk' ? '' : next;
     history.pushState(null, '', url);
-    setRoute(next);
+    swap(next, plain => setRoute(next, false, plain));
   }
   function minimise() {
     const pane = windows.get(route);
@@ -248,8 +306,9 @@
       key.animate([{translate:'0 0'}, {translate:'0 -7px'}, {translate:'0 0'}], {duration: 650});
     };
   }
-  window.addEventListener('hashchange', () => setRoute(routeHash()));
-  window.addEventListener('popstate', () => setRoute(routeHash()));
+  const follow = () => { const next = routeHash(); swap(next, plain => setRoute(next, false, plain)); };
+  window.addEventListener('hashchange', follow);
+  window.addEventListener('popstate', follow);
   setRoute(routeHash(), true);
 
   if (curves && portrait) {

@@ -2,7 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { renderDesk } from '../src/desk.mjs';
 import { icon } from '../src/desk-icons.mjs';
 
-const head = `<meta name="robots" content="noindex"><link rel="stylesheet" href="/studio-hints.css"><style>
+const head = `<meta name="robots" content="noindex"><link rel="stylesheet" href="/studio-hints.css"><link rel="stylesheet" href="/motion.css"><style>
 #desk:before{background-image:radial-gradient(circle,color-mix(in srgb,var(--accent) 60%,var(--ink)) 1.4px,transparent 2px);opacity:.85}
 #stage.studio{width:min(94%,1700px);min-height:740px;height:100svh;padding:0;position:relative}
 .studio .intro{inset-inline-start:12%;top:49%;width:47%}

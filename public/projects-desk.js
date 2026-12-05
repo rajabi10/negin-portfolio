@@ -97,6 +97,12 @@
       }
       for(const tab of catalog.querySelectorAll('[data-project-filter]'))tab.setAttribute('aria-pressed',String(tab===button));
       catalog.querySelector('[data-project-count]').textContent=number(count)+(fa?' پروژه':' projects');
+      // The matching cards settle in one after another.
+      if(!reduced.matches && document.documentElement.dataset.motion!=='paused'){
+        [...catalog.querySelectorAll('[data-project-cats]:not([hidden])')].slice(0,6).forEach((card,i)=>card.animate(
+          [{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],
+          {duration:420,delay:i*55,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
+      }
     }else if(button.hasAttribute('data-study-jump')){
       const target=document.getElementById(button.dataset.studyJump);
       target?.scrollIntoView({block:'start',behavior:reduced.matches||document.documentElement.dataset.motion==='paused'?'instant':'smooth'});
