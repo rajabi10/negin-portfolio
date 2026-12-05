@@ -32,6 +32,10 @@ const localMedia = '/assets/project-media/';
 const art = '/assets/cases/';
 const both = (en, fa) => ({en, fa});
 const screen = (file, en, fa) => ({file, label: both(en, fa)});
+// Designed hero images for the imported case studies.
+const heroes = {
+  porsanto:{file:both(localMedia+'porsanto/hero.webp',localMedia+'porsanto/hero-fa.webp'),alt:both('Every commission. Traceable. The Porsanto dashboard and the screen for releasing allocated commission credit.','هر پورسانت، قابل پیگیری. داشبورد پورسانتو و صفحه آزادسازی اعتبار تخصیص‌داده‌شده.')}
+};
 const projects = [
   {slug:'paysr', name:'paySR', cats:['B2B','Fintech'], noun:both('Payment orchestration','مدیریت پرداخت'), summary:both('Merchant and admin tools for routing payments, monitoring transactions, and reviewing risk.','ابزارهای پذیرنده و ادمین برای مسیریابی پرداخت، پایش تراکنش‌ها و بررسی ریسک.'), candidate:true, nda:true, monogram:'paySR'},
   {slug:'fitters-direct',name:'Fitters Direct',cats:['B2B','B2C'],
@@ -50,7 +54,7 @@ const projects = [
     gallery:[screen(localMedia+'fitters-customer/overview-detail.webp','Fitter profile overview','معرفی نصاب')]},
   ...['porsanto','hesabdari','coursera','bimehbazar','goldtravel'].map(slug => {
     const p = published.find(item=>item.slug===slug);
-    return {slug, name:p.name, cats:categories[slug], noun:both(p.en.category,p.fa.category), summary:both(p.en.description,p.fa.description), cover:'/assets/'+p.image, original:p};
+    return {slug, name:p.name, cats:categories[slug], noun:both(p.en.category,p.fa.category), summary:both(p.en.description,p.fa.description), cover:'/assets/'+p.image, original:p, hero:heroes[slug]};
   }),
   {slug:'parsia', name:'Parsia / A.P.T.R.', cats:['B2B'], noun:both('Renewable energy & industrial solutions','انرژی‌های تجدیدپذیر و راهکارهای صنعتی'), summary:both('A corporate website helping prospective business clients explore renewable-energy solutions and industrial services, review project experience, and request a consultation.','وب‌سایتی شرکتی که به مشتریان سازمانی کمک می‌کند راهکارهای انرژی تجدیدپذیر و خدمات صنعتی را بشناسند، پروژه‌های پیشین را بررسی کنند و درخواست مشاوره بدهند.'),gallery:[
     screen(localMedia+'parsia-landing.jpg','Parsia Engineering’s landing page and project directory','صفحه نخست پارسیا و فهرست پروژه‌های مهندسی'),
