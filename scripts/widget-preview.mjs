@@ -2,7 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { renderDesk } from '../src/desk.mjs';
 import { icon } from '../src/desk-icons.mjs';
 
-const head = `<meta name="robots" content="noindex"><style>
+const head = `<meta name="robots" content="noindex"><link rel="stylesheet" href="/studio-hints.css"><style>
 #desk:before{background-image:radial-gradient(circle,color-mix(in srgb,var(--accent) 60%,var(--ink)) 1.4px,transparent 2px);opacity:.85}
 #stage.studio{width:min(94%,1700px);min-height:740px;height:100svh;padding:0;position:relative}
 .studio .intro{inset-inline-start:12%;top:49%;width:47%}
@@ -115,7 +115,7 @@ function stage({lang, intro, items, folder}) {
     <section class="studio-drawer" id="studio-drawer" hidden><header><strong>${fa?'پروژه‌های بیشتر':'More projects'}</strong><button data-close-drawer aria-label="${fa?'بستن':'Close'}">${icon('close')}</button></header><div class="studio-files">${files}</div></section>
     <div id="project-options" class="studio-menu" role="menu" aria-label="${fa?'گزینه‌های پروژه':'Project options'}" hidden><button role="menuitemcheckbox" data-stack aria-checked="false" hidden>${fa?'چیدمان پشته‌ای':'Use Stacks'}</button><button role="menuitem" data-view>${fa?'مشاهده پروژه':'View project'}</button><button role="menuitem" data-remove>${fa?'حذف از میز کار':'Remove from desktop'}</button></div>
     <span class="studio-coordinates" dir="ltr" aria-hidden="true" hidden></span>
-    <script defer src="/studio-folders.js"></script>
+    <script defer src="/studio-folders.js"></script><script defer src="/studio-hints.js"></script>
     ${intro}<img class="studio-portrait" src="/assets/desk/negin-illustrated.webp" alt="${fa?'تصویر نگین':'Portrait of Negin'}">
     <div class="portrait-wrap">
       <img src="/assets/desk/negin-illustrated.webp" alt="${fa?'تصویر نگین':'Portrait of Negin'}">
