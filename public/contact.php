@@ -124,7 +124,8 @@ $encoded = chunk_split(base64_encode($body), 76, "\r\n");
 try {
     if (!takeSlot()) reply(429, false, 'Please try again later.', 'لطفاً کمی بعد دوباره تلاش کنید.');
     if (!$smtp) {
-        if (!mail($recipient, 'Portfolio enquiry', $encoded, implode("\r\n", $headers), '-f' . $user)) throw new RuntimeException('Mail unavailable');
+        // No envelope-sender argument: hosts that disable escapeshellcmd reject it.
+        if (!mail($recipient, 'Portfolio enquiry', $encoded, implode("\r\n", $headers))) throw new RuntimeException('Mail unavailable');
         reply(200, true, 'Message sent. Thank you!', 'پیام شما ارسال شد. ممنونم!');
     }
     $tls = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true, 'peer_name' => $host]]);
