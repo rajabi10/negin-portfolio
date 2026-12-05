@@ -36,7 +36,8 @@ const screen = (file, en, fa) => ({file, label: both(en, fa)});
 const heroes = {
   porsanto:{file:both(localMedia+'porsanto/hero.webp',localMedia+'porsanto/hero-fa.webp'),alt:both('Every commission. Traceable. The Porsanto dashboard and the screen for releasing allocated commission credit.','هر پورسانت، قابل پیگیری. داشبورد پورسانتو و صفحه آزادسازی اعتبار تخصیص‌داده‌شده.')},
   hesabdari:{file:both(localMedia+'hesabdari/hero.webp',localMedia+'hesabdari/hero-fa.webp'),alt:both('Log it today. Keep the streak. The Hesab.Link home screen, rewards points and the daily logging streak.','امروز ثبت کن، رکوردت را حفظ کن. صفحه خانه حساب‌لینک، امتیازها و رکورد ثبت روزانه.')},
-  coursera:{file:both(localMedia+'coursera/hero.webp',localMedia+'coursera/hero-fa.webp'),alt:both('Small nudges. Finished courses. The My Learning page with a progress nudge, and the learner level badges.','یادآوری‌های کوچک، دوره‌های تمام‌شده. صفحه یادگیری من با یادآوری پیشرفت و نشان‌های سطح یادگیرنده.')}
+  coursera:{file:both(localMedia+'coursera/hero.webp',localMedia+'coursera/hero-fa.webp'),alt:both('Small nudges. Finished courses. The My Learning page with a progress nudge, and the learner level badges.','یادآوری‌های کوچک، دوره‌های تمام‌شده. صفحه یادگیری من با یادآوری پیشرفت و نشان‌های سطح یادگیرنده.')},
+  bimehbazar:{file:both(localMedia+'bimehbazar/hero.webp',localMedia+'bimehbazar/hero-fa.webp'),alt:both('Clearer offers. Confident buyers. The insurance offer page before and after the redesign, and the new filters.','پیشنهاد روشن‌تر، خرید مطمئن‌تر. صفحه پیشنهادهای بیمه پیش و پس از بازطراحی و فیلترهای جدید.')}
 };
 const projects = [
   {slug:'paysr', name:'paySR', cats:['B2B','Fintech'], noun:both('Payment orchestration','مدیریت پرداخت'), summary:both('Merchant and admin tools for routing payments, monitoring transactions, and reviewing risk.','ابزارهای پذیرنده و ادمین برای مسیریابی پرداخت، پایش تراکنش‌ها و بررسی ریسک.'), candidate:true, nda:true, monogram:'paySR'},

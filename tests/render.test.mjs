@@ -122,7 +122,7 @@ test('Bimeh Bazar study is local, bilingual and keeps its team credits', () => {
   assert.ok(renderOriginalStudy({ lang: 'fa', project, root: '../../../' }).includes('بیمه‌بازار'));
   const home = renderPage({ lang: 'en', root: '../' });
   assert.ok(home.includes('/en/work/bimehbazar/original/'));
-  assert.ok(home.includes('bimehbazar-screen.png'));
+  assert.ok(home.includes('project-media/bimehbazar/hero.webp'));
 });
 
 test('English Porsanto is the native responsive study while Persian keeps the original', () => {
