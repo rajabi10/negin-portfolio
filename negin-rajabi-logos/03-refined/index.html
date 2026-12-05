@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Negin Rajabi — 03 Soft geometric, refined</title>
+<link rel="icon" href="svg/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --navy: #001b2c; --light: #f5f7f8; --coral: #fd6e6e; --blue: #b6dfed;
+    --ink: #001b2c; --muted: #4d5d68; --rule: #dde3e7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #eceff1; color: var(--ink); font: 15px/1.55 system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 1180px; margin: 0 auto; padding: 64px 40px 120px; }
+  svg { display: block; overflow: visible; }
+
+  header { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 48px; }
+  .eyebrow { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  h1 { font-size: 52px; line-height: 1; letter-spacing: -.035em; font-weight: 650; }
+  h1 span { color: var(--coral); }
+  header p { color: var(--muted); max-width: 470px; }
+
+  section { margin-top: 72px; }
+  h2 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; margin-bottom: 18px; display: flex; gap: 12px; align-items: baseline; }
+  h2 em { font-style: normal; color: var(--coral); }
+  .lede { color: var(--muted); max-width: 640px; margin: -8px 0 22px; }
+
+  .panel { border-radius: 24px; display: grid; place-items: center; position: relative; overflow: hidden; }
+  .on-light { background: var(--light); color: var(--navy); }
+  .on-navy { background: var(--navy); color: var(--light); }
+  .on-blue { background: var(--blue); color: var(--navy); }
+  .on-coral { background: var(--coral); color: var(--navy); }
+  .tag { position: absolute; left: 22px; top: 18px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .hero .panel { aspect-ratio: 16 / 10; }
+  .hero svg { width: 74%; }
+
+  .compare { display: grid; grid-template-columns: 300px 1fr; gap: 16px; }
+  .compare .panel { min-height: 340px; }
+  .before svg { width: 150px; }
+  .construct svg { width: 78%; }
+  .changes { margin-top: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; font-size: 13.5px; color: var(--muted); }
+  .changes b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 4px; font-size: 14px; }
+
+  .grid4 { display: grid; grid-template-columns: 1.6fr 1fr; grid-auto-rows: 240px; gap: 16px; }
+  .grid4 .panel:nth-child(1) svg { width: 78%; }
+  .grid4 .panel:nth-child(2) svg { width: 56%; }
+  .grid4 .panel:nth-child(3) svg { width: 66%; }
+  .grid4 .panel:nth-child(4) svg { width: 34%; }
+
+  .sizes { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; }
+  .sizes .panel { min-height: 240px; }
+  .row { display: flex; align-items: end; gap: 28px; }
+  .row figure { display: grid; justify-items: center; gap: 10px; font-size: 11px; letter-spacing: .06em; opacity: .75; }
+  .appicon { width: 132px; height: 132px; border-radius: 30px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,27,44,.25); }
+  .appicon svg { width: 100%; height: 100%; }
+
+  .loaders { display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; }
+  .loaders .main { grid-row: span 2; min-height: 520px; }
+  .loaders .main .ld { width: 150px; --nr-ink: var(--light); }
+  .loaders .alt { min-height: 252px; }
+  .loaders .alt .ld { width: 92px; }
+  .pick { position: absolute; right: 20px; top: 16px; background: var(--coral); color: var(--navy); font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; padding: 5px 10px; border-radius: 99px; }
+  .cap { position: absolute; left: 22px; right: 22px; bottom: 18px; font-size: 13px; line-height: 1.45; opacity: .8; }
+  .cap b { font-weight: 600; opacity: 1; }
+  .light-strip { display: flex; gap: 10px; position: absolute; left: 22px; bottom: 104px; }
+  .light-strip .mini { width: 84px; height: 84px; border-radius: 16px; background: var(--light); display: grid; place-items: center; }
+  .light-strip .mini .ld { width: 46px; --nr-ink: var(--navy); }
+  .pct { font: 600 13px/1 system-ui; letter-spacing: .04em; margin-top: 14px; text-align: center; font-variant-numeric: tabular-nums; }
+
+  /* Assemble loader */
+  .asm .pc { fill: currentColor; stroke: currentColor; stroke-width: 4; stroke-linejoin: round; transform-box: fill-box; animation: asm 2.6s cubic-bezier(.7,0,.2,1) infinite both; }
+  .asm .p1 { transform-origin: 50% 100%; --from: scaleY(0); }
+  .asm .p2 { transform-origin: 0 0; --from: scale(0, 1); animation-delay: .12s; }
+  .asm .p3 { transform-origin: 50% 0; --from: scaleY(0); animation-delay: .24s; }
+  .asm .p4 { transform-origin: 0 50%; --from: scale(0, .6); animation-delay: .36s; fill: var(--coral); stroke: var(--coral); animation-name: asm, asm-ink; }
+  @keyframes asm { 0% { transform: var(--from); opacity: 0 } 20% { transform: none; opacity: 1 } 70% { transform: none; opacity: 1 } 88%, 100% { transform: var(--from); opacity: 0 } }
+  @keyframes asm-ink { 0%, 34% { fill: var(--coral); stroke: var(--coral) } 50%, 100% { fill: currentColor; stroke: currentColor } }
+
+  /* Progress loader */
+  .prog .ghost { fill: none; stroke: currentColor; stroke-opacity: .28; stroke-width: 1.5; stroke-linejoin: round; }
+  .prog .solid { fill: currentColor; stroke: currentColor; stroke-width: 4; stroke-linejoin: round; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .asm .pc { animation: none; fill: currentColor; stroke: currentColor; }
+  }
+
+  .files { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 24px; font-size: 13.5px; }
+  .files a { color: var(--ink); text-decoration-color: var(--coral); text-underline-offset: 3px; }
+  .files span { color: var(--muted); }
+
+  @media (max-width: 860px) {
+    header, .hero, .compare, .grid4, .sizes, .loaders { grid-template-columns: 1fr; }
+    .changes, .files { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="-2 -2 110 104"><path d="M0 100V0H18C18 22 28 36 46 40V0H64V30H84A21 21 0 0 1 89.57 71.25L106 100H88L72 72H64V100H46C46 78 36 64 18 60V100ZM64 43H82A8 8 0 0 1 82 59H64Z" fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></symbol>
+    <symbol id="lockup-h" viewBox="-2.00 -2.00 577.67 104.00"><use href="#mark-raw"/><g transform="translate(138.00 72.00)"><path d="M34.92 0V-20.65Q34.92 -23.1 34.51 -25.69Q34.11 -28.27 32.96 -30.49Q31.81 -32.71 29.73 -34.07Q27.65 -35.43 24.31 -35.43Q22.13 -35.43 20.18 -34.71Q18.24 -33.99 16.78 -32.39Q15.32 -30.8 14.49 -28.19Q13.65 -25.59 13.65 -21.86L8.59 -23.76Q8.59 -29.48 10.73 -33.85Q12.87 -38.23 16.88 -40.68Q20.88 -43.13 26.56 -43.13Q30.92 -43.13 33.87 -41.73Q36.83 -40.33 38.67 -38.05Q40.52 -35.78 41.49 -33.09Q42.47 -30.41 42.82 -27.84Q43.17 -25.28 43.17 -23.33V0ZM5.41 0V-42H12.68V-29.87H13.65V0ZM70 1.17Q63.74 1.17 59.01 -1.57Q54.29 -4.32 51.66 -9.24Q49.04 -14.16 49.04 -20.65Q49.04 -27.53 51.62 -32.59Q54.21 -37.64 58.84 -40.41Q63.47 -43.17 69.61 -43.17Q76.03 -43.17 80.54 -40.19Q85.05 -37.22 87.29 -31.73Q89.52 -26.25 89.06 -18.71H80.93V-21.66Q80.85 -28.97 78.15 -32.47Q75.44 -35.97 69.92 -35.97Q63.82 -35.97 60.74 -32.12Q57.67 -28.27 57.67 -21Q57.67 -14.08 60.74 -10.29Q63.82 -6.49 69.61 -6.49Q73.42 -6.49 76.2 -8.22Q78.98 -9.96 80.54 -13.18L88.51 -10.66Q86.06 -5.02 81.08 -1.92Q76.11 1.17 70 1.17ZM55.03 -18.71V-25.04H85.01V-18.71ZM113.67 19.83Q110.29 19.83 107.12 18.78Q103.95 17.73 101.34 15.69Q98.74 13.65 97.03 10.66L104.53 6.84Q105.89 9.53 108.42 10.77Q110.95 12.02 113.75 12.02Q117.21 12.02 119.66 10.79Q122.11 9.57 123.38 7.12Q124.64 4.67 124.6 1.05V-10.69H125.57V-42H132.77V1.13Q132.77 2.8 132.65 4.32Q132.53 5.83 132.22 7.35Q131.33 11.59 128.82 14.35Q126.31 17.11 122.44 18.47Q118.57 19.83 113.67 19.83ZM113.05 1.17Q107.18 1.17 102.92 -1.75Q98.66 -4.67 96.35 -9.7Q94.03 -14.74 94.03 -21.04Q94.03 -27.38 96.37 -32.38Q98.7 -37.37 103 -40.27Q107.29 -43.17 113.21 -43.17Q119.16 -43.17 123.22 -40.27Q127.28 -37.37 129.36 -32.36Q131.44 -27.34 131.44 -21.04Q131.44 -14.74 129.34 -9.72Q127.24 -4.71 123.16 -1.77Q119.08 1.17 113.05 1.17ZM114.18 -6.18Q118.18 -6.18 120.71 -8.09Q123.24 -9.99 124.41 -13.34Q125.57 -16.68 125.57 -21.04Q125.57 -25.39 124.39 -28.74Q123.2 -32.08 120.73 -33.95Q118.26 -35.82 114.45 -35.82Q110.41 -35.82 107.8 -33.83Q105.19 -31.85 103.93 -28.51Q102.67 -25.16 102.67 -21.04Q102.67 -16.88 103.93 -13.51Q105.19 -10.15 107.74 -8.17Q110.29 -6.18 114.18 -6.18ZM143.03 -48.88V-56.78H151.16V-48.88ZM143.03 0V-42H151.16V0ZM190.91 0V-20.65Q190.91 -23.1 190.5 -25.69Q190.09 -28.27 188.94 -30.49Q187.79 -32.71 185.71 -34.07Q183.63 -35.43 180.29 -35.43Q178.11 -35.43 176.17 -34.71Q174.22 -33.99 172.76 -32.39Q171.31 -30.8 170.47 -28.19Q169.63 -25.59 169.63 -21.86L164.58 -23.76Q164.58 -29.48 166.72 -33.85Q168.86 -38.23 172.86 -40.68Q176.87 -43.13 182.54 -43.13Q186.9 -43.13 189.86 -41.73Q192.81 -40.33 194.66 -38.05Q196.51 -35.78 197.48 -33.09Q198.45 -30.41 198.8 -27.84Q199.15 -25.28 199.15 -23.33V0ZM161.39 0V-42H168.66V-29.87H169.63V0ZM220.46 0V-42H227.69V-31.81L226.68 -33.13Q227.46 -35.16 228.71 -36.85Q229.95 -38.54 231.58 -39.63Q233.18 -40.79 235.14 -41.44Q237.11 -42.08 239.17 -42.21Q241.23 -42.35 243.13 -42V-34.38Q241.07 -34.92 238.56 -34.69Q236.06 -34.46 233.96 -33.09Q231.97 -31.81 230.83 -29.98Q229.68 -28.16 229.17 -25.92Q228.67 -23.68 228.67 -21.19V0ZM259.82 1.17Q255.15 1.17 252 -0.56Q248.85 -2.29 247.24 -5.15Q245.62 -8.01 245.62 -11.43Q245.62 -14.62 246.75 -17.03Q247.88 -19.44 250.09 -21.14Q252.31 -22.83 255.54 -23.88Q258.34 -24.69 261.88 -25.32Q265.42 -25.94 269.33 -26.48Q273.23 -27.03 277.08 -27.57L274.13 -25.94Q274.21 -30.88 272.05 -33.27Q269.89 -35.66 264.64 -35.66Q261.33 -35.66 258.57 -34.12Q255.81 -32.59 254.72 -29.05L247.14 -31.38Q248.69 -36.79 253.07 -39.98Q257.44 -43.17 264.72 -43.17Q270.36 -43.17 274.54 -41.24Q278.72 -39.32 280.66 -35.16Q281.67 -33.09 281.91 -30.8Q282.14 -28.51 282.14 -25.86V0H274.94V-9.61L276.34 -8.36Q273.74 -3.54 269.71 -1.19Q265.69 1.17 259.82 1.17ZM261.26 -5.48Q264.72 -5.48 267.21 -6.71Q269.69 -7.93 271.21 -9.84Q272.73 -11.74 273.19 -13.81Q273.86 -15.67 273.95 -18.01Q274.05 -20.34 274.05 -21.74L276.69 -20.77Q272.84 -20.18 269.69 -19.72Q266.54 -19.25 264 -18.8Q261.45 -18.36 259.47 -17.73Q257.79 -17.15 256.49 -16.33Q255.19 -15.52 254.43 -14.35Q253.67 -13.18 253.67 -11.51Q253.67 -9.88 254.49 -8.5Q255.31 -7.12 256.98 -6.3Q258.65 -5.48 261.26 -5.48ZM284.24 18.67V10.97H286.38Q289.61 10.97 291.1 9.41Q292.6 7.86 292.6 4.63V-42H300.77V7.93Q300.77 13.07 297.95 15.87Q295.13 18.67 289.88 18.67ZM292.6 -48.88V-56.78H300.77V-48.88ZM322.35 1.17Q317.68 1.17 314.53 -0.56Q311.38 -2.29 309.77 -5.15Q308.16 -8.01 308.16 -11.43Q308.16 -14.62 309.28 -17.03Q310.41 -19.44 312.63 -21.14Q314.84 -22.83 318.07 -23.88Q320.87 -24.69 324.41 -25.32Q327.95 -25.94 331.86 -26.48Q335.77 -27.03 339.62 -27.57L336.66 -25.94Q336.74 -30.88 334.58 -33.27Q332.42 -35.66 327.17 -35.66Q323.87 -35.66 321.11 -34.12Q318.34 -32.59 317.26 -29.05L309.67 -31.38Q311.23 -36.79 315.6 -39.98Q319.98 -43.17 327.25 -43.17Q332.89 -43.17 337.07 -41.24Q341.25 -39.32 343.19 -35.16Q344.21 -33.09 344.44 -30.8Q344.67 -28.51 344.67 -25.86V0H337.48V-9.61L338.88 -8.36Q336.27 -3.54 332.25 -1.19Q328.22 1.17 322.35 1.17ZM323.79 -5.48Q327.25 -5.48 329.74 -6.71Q332.23 -7.93 333.74 -9.84Q335.26 -11.74 335.73 -13.81Q336.39 -15.67 336.49 -18.01Q336.58 -20.34 336.58 -21.74L339.23 -20.77Q335.38 -20.18 332.23 -19.72Q329.08 -19.25 326.53 -18.8Q323.98 -18.36 322 -17.73Q320.33 -17.15 319.02 -16.33Q317.72 -15.52 316.96 -14.35Q316.21 -13.18 316.21 -11.51Q316.21 -9.88 317.02 -8.5Q317.84 -7.12 319.51 -6.3Q321.18 -5.48 323.79 -5.48ZM373.1 1.17Q367.07 1.17 362.99 -1.77Q358.91 -4.71 356.81 -9.72Q354.71 -14.74 354.71 -21.04Q354.71 -27.34 356.79 -32.36Q358.87 -37.37 362.93 -40.27Q366.99 -43.17 372.94 -43.17Q378.86 -43.17 383.15 -40.27Q387.45 -37.37 389.78 -32.38Q392.12 -27.38 392.12 -21.04Q392.12 -14.74 389.8 -9.7Q387.49 -4.67 383.23 -1.75Q378.97 1.17 373.1 1.17ZM353.34 0V-56H361.51V-30.22H360.58V0ZM371.97 -6.18Q375.86 -6.18 378.41 -8.17Q380.96 -10.15 382.22 -13.51Q383.48 -16.88 383.48 -21.04Q383.48 -25.16 382.22 -28.51Q380.96 -31.85 378.35 -33.83Q375.74 -35.82 371.7 -35.82Q367.89 -35.82 365.42 -33.95Q362.95 -32.08 361.76 -28.74Q360.58 -25.39 360.58 -21.04Q360.58 -16.68 361.74 -13.34Q362.91 -9.99 365.44 -8.09Q367.97 -6.18 371.97 -6.18ZM400.05 -48.88V-56.78H408.18V-48.88ZM400.05 0V-42H408.18V0Z" fill="currentColor"/><path d="M420.23 0V-8.59H428.83V0Z" fill="var(--coral)"/></g></symbol>
+    <symbol id="lockup-s" viewBox="-2.00 -2.00 524.94 205.14"><g transform="translate(208.47 0)"><use href="#mark-raw"/></g><g transform="translate(2.00 180.22)"><path d="M41.76 0V-24.69Q41.76 -27.62 41.27 -30.71Q40.78 -33.81 39.41 -36.46Q38.04 -39.11 35.55 -40.73Q33.06 -42.36 29.06 -42.36Q26.46 -42.36 24.13 -41.5Q21.81 -40.64 20.06 -38.73Q18.32 -36.83 17.32 -33.71Q16.32 -30.6 16.32 -26.13L10.28 -28.41Q10.28 -35.25 12.83 -40.48Q15.39 -45.71 20.18 -48.64Q24.97 -51.57 31.76 -51.57Q36.97 -51.57 40.5 -49.89Q44.04 -48.22 46.24 -45.5Q48.45 -42.78 49.62 -39.57Q50.78 -36.36 51.2 -33.29Q51.62 -30.23 51.62 -27.9V0ZM6.46 0V-50.22H15.16V-35.71H16.32V0ZM83.7 1.4Q76.21 1.4 70.56 -1.88Q64.91 -5.16 61.78 -11.04Q58.64 -16.93 58.64 -24.69Q58.64 -32.92 61.73 -38.97Q64.82 -45.01 70.35 -48.31Q75.89 -51.62 83.23 -51.62Q90.91 -51.62 96.3 -48.06Q101.7 -44.5 104.37 -37.94Q107.04 -31.39 106.48 -22.37H96.77V-25.9Q96.67 -34.64 93.44 -38.83Q90.21 -43.01 83.61 -43.01Q76.31 -43.01 72.63 -38.41Q68.96 -33.81 68.96 -25.11Q68.96 -16.83 72.63 -12.3Q76.31 -7.77 83.23 -7.77Q87.79 -7.77 91.12 -9.83Q94.44 -11.9 96.3 -15.76L105.83 -12.74Q102.9 -6 96.95 -2.3Q91 1.4 83.7 1.4ZM65.8 -22.37V-29.95H101.65V-22.37ZM135.92 23.71Q131.87 23.71 128.08 22.46Q124.29 21.2 121.18 18.76Q118.06 16.32 116.02 12.74L124.99 8.18Q126.62 11.39 129.64 12.88Q132.66 14.37 136.01 14.37Q140.15 14.37 143.08 12.9Q146.01 11.44 147.52 8.51Q149.03 5.58 148.99 1.26V-12.79H150.15V-50.22H158.75V1.35Q158.75 3.35 158.61 5.16Q158.47 6.97 158.1 8.79Q157.03 13.86 154.03 17.16Q151.03 20.46 146.41 22.09Q141.78 23.71 135.92 23.71ZM135.18 1.4Q128.15 1.4 123.06 -2.09Q117.97 -5.58 115.2 -11.6Q112.44 -17.62 112.44 -25.16Q112.44 -32.74 115.23 -38.71Q118.02 -44.69 123.16 -48.15Q128.29 -51.62 135.36 -51.62Q142.48 -51.62 147.34 -48.15Q152.19 -44.69 154.68 -38.69Q157.17 -32.69 157.17 -25.16Q157.17 -17.62 154.66 -11.62Q152.15 -5.63 147.27 -2.12Q142.38 1.4 135.18 1.4ZM136.52 -7.39Q141.31 -7.39 144.34 -9.67Q147.36 -11.95 148.75 -15.95Q150.15 -19.95 150.15 -25.16Q150.15 -30.36 148.73 -34.36Q147.31 -38.36 144.36 -40.59Q141.41 -42.83 136.85 -42.83Q132.01 -42.83 128.9 -40.45Q125.78 -38.08 124.27 -34.08Q122.76 -30.09 122.76 -25.16Q122.76 -20.18 124.27 -16.16Q125.78 -12.14 128.83 -9.77Q131.87 -7.39 136.52 -7.39ZM171.03 -58.45V-67.89H180.75V-58.45ZM171.03 0V-50.22H180.75V0ZM228.27 0V-24.69Q228.27 -27.62 227.78 -30.71Q227.29 -33.81 225.92 -36.46Q224.55 -39.11 222.06 -40.73Q219.57 -42.36 215.57 -42.36Q212.97 -42.36 210.65 -41.5Q208.32 -40.64 206.58 -38.73Q204.83 -36.83 203.83 -33.71Q202.83 -30.6 202.83 -26.13L196.79 -28.41Q196.79 -35.25 199.35 -40.48Q201.9 -45.71 206.69 -48.64Q211.48 -51.57 218.27 -51.57Q223.48 -51.57 227.01 -49.89Q230.55 -48.22 232.76 -45.5Q234.96 -42.78 236.13 -39.57Q237.29 -36.36 237.71 -33.29Q238.13 -30.23 238.13 -27.9V0ZM192.98 0V-50.22H201.67V-35.71H202.83V0ZM263.61 0V-50.22H272.26V-38.04L271.05 -39.62Q271.98 -42.04 273.47 -44.06Q274.95 -46.08 276.91 -47.38Q278.81 -48.78 281.16 -49.55Q283.51 -50.31 285.98 -50.48Q288.44 -50.64 290.72 -50.22V-41.11Q288.25 -41.76 285.25 -41.48Q282.25 -41.2 279.74 -39.57Q277.37 -38.04 276 -35.85Q274.63 -33.67 274.02 -30.99Q273.42 -28.32 273.42 -25.34V0ZM310.67 1.4Q305.09 1.4 301.32 -0.67Q297.55 -2.74 295.62 -6.16Q293.69 -9.58 293.69 -13.67Q293.69 -17.48 295.04 -20.37Q296.39 -23.25 299.04 -25.27Q301.69 -27.3 305.55 -28.55Q308.9 -29.53 313.13 -30.27Q317.36 -31.02 322.04 -31.67Q326.71 -32.32 331.31 -32.97L327.78 -31.02Q327.87 -36.92 325.29 -39.78Q322.71 -42.64 316.43 -42.64Q312.48 -42.64 309.18 -40.8Q305.88 -38.97 304.57 -34.74L295.51 -37.53Q297.37 -43.99 302.6 -47.8Q307.83 -51.62 316.53 -51.62Q323.27 -51.62 328.27 -49.31Q333.27 -47.01 335.59 -42.04Q336.8 -39.57 337.08 -36.83Q337.36 -34.08 337.36 -30.92V0H328.75V-11.49L330.43 -10Q327.31 -4.23 322.5 -1.42Q317.69 1.4 310.67 1.4ZM312.39 -6.56Q316.53 -6.56 319.5 -8.02Q322.48 -9.49 324.29 -11.76Q326.1 -14.04 326.66 -16.51Q327.45 -18.74 327.57 -21.53Q327.69 -24.32 327.69 -25.99L330.85 -24.83Q326.24 -24.13 322.48 -23.58Q318.71 -23.02 315.67 -22.48Q312.62 -21.95 310.25 -21.2Q308.25 -20.51 306.69 -19.53Q305.13 -18.55 304.23 -17.16Q303.32 -15.76 303.32 -13.76Q303.32 -11.81 304.3 -10.16Q305.27 -8.51 307.27 -7.53Q309.27 -6.56 312.39 -6.56ZM339.87 22.32V13.11H342.43Q346.29 13.11 348.08 11.25Q349.87 9.39 349.87 5.53V-50.22H359.63V9.49Q359.63 15.62 356.26 18.97Q352.89 22.32 346.61 22.32ZM349.87 -58.45V-67.89H359.63V-58.45ZM385.44 1.4Q379.86 1.4 376.09 -0.67Q372.33 -2.74 370.4 -6.16Q368.47 -9.58 368.47 -13.67Q368.47 -17.48 369.81 -20.37Q371.16 -23.25 373.81 -25.27Q376.46 -27.3 380.32 -28.55Q383.67 -29.53 387.9 -30.27Q392.13 -31.02 396.81 -31.67Q401.48 -32.32 406.08 -32.97L402.55 -31.02Q402.64 -36.92 400.06 -39.78Q397.48 -42.64 391.2 -42.64Q387.25 -42.64 383.95 -40.8Q380.65 -38.97 379.35 -34.74L370.28 -37.53Q372.14 -43.99 377.37 -47.8Q382.6 -51.62 391.3 -51.62Q398.04 -51.62 403.04 -49.31Q408.04 -47.01 410.36 -42.04Q411.57 -39.57 411.85 -36.83Q412.13 -34.08 412.13 -30.92V0H403.53V-11.49L405.2 -10Q402.09 -4.23 397.27 -1.42Q392.46 1.4 385.44 1.4ZM387.16 -6.56Q391.3 -6.56 394.27 -8.02Q397.25 -9.49 399.06 -11.76Q400.88 -14.04 401.43 -16.51Q402.22 -18.74 402.34 -21.53Q402.46 -24.32 402.46 -25.99L405.62 -24.83Q401.02 -24.13 397.25 -23.58Q393.48 -23.02 390.44 -22.48Q387.39 -21.95 385.02 -21.2Q383.02 -20.51 381.46 -19.53Q379.9 -18.55 379 -17.16Q378.09 -15.76 378.09 -13.76Q378.09 -11.81 379.07 -10.16Q380.04 -8.51 382.04 -7.53Q384.04 -6.56 387.16 -6.56ZM446.12 1.4Q438.91 1.4 434.03 -2.12Q429.15 -5.63 426.64 -11.62Q424.13 -17.62 424.13 -25.16Q424.13 -32.69 426.61 -38.69Q429.1 -44.69 433.96 -48.15Q438.82 -51.62 445.94 -51.62Q453 -51.62 458.14 -48.15Q463.28 -44.69 466.07 -38.71Q468.86 -32.74 468.86 -25.16Q468.86 -17.62 466.09 -11.6Q463.33 -5.58 458.23 -2.09Q453.14 1.4 446.12 1.4ZM422.5 0V-66.96H432.26V-36.13H431.15V0ZM444.77 -7.39Q449.42 -7.39 452.47 -9.77Q455.51 -12.14 457.03 -16.16Q458.54 -20.18 458.54 -25.16Q458.54 -30.09 457.03 -34.08Q455.51 -38.08 452.4 -40.45Q449.28 -42.83 444.45 -42.83Q439.89 -42.83 436.94 -40.59Q433.98 -38.36 432.57 -34.36Q431.15 -30.36 431.15 -25.16Q431.15 -19.95 432.54 -15.95Q433.94 -11.95 436.96 -9.67Q439.98 -7.39 444.77 -7.39ZM478.35 -58.45V-67.89H488.06V-58.45ZM478.35 0V-50.22H488.06V0Z" fill="currentColor"/><path d="M502.48 0V-10.28H512.76V0Z" fill="var(--coral)"/></g></symbol>
+    <symbol id="wordmark" viewBox="-1.00 -60.90 437.67 86.10"><g transform="translate(0.00 0.00)"><path d="M34.92 0V-20.65Q34.92 -23.1 34.51 -25.69Q34.11 -28.27 32.96 -30.49Q31.81 -32.71 29.73 -34.07Q27.65 -35.43 24.31 -35.43Q22.13 -35.43 20.18 -34.71Q18.24 -33.99 16.78 -32.39Q15.32 -30.8 14.49 -28.19Q13.65 -25.59 13.65 -21.86L8.59 -23.76Q8.59 -29.48 10.73 -33.85Q12.87 -38.23 16.88 -40.68Q20.88 -43.13 26.56 -43.13Q30.92 -43.13 33.87 -41.73Q36.83 -40.33 38.67 -38.05Q40.52 -35.78 41.49 -33.09Q42.47 -30.41 42.82 -27.84Q43.17 -25.28 43.17 -23.33V0ZM5.41 0V-42H12.68V-29.87H13.65V0ZM70 1.17Q63.74 1.17 59.01 -1.57Q54.29 -4.32 51.66 -9.24Q49.04 -14.16 49.04 -20.65Q49.04 -27.53 51.62 -32.59Q54.21 -37.64 58.84 -40.41Q63.47 -43.17 69.61 -43.17Q76.03 -43.17 80.54 -40.19Q85.05 -37.22 87.29 -31.73Q89.52 -26.25 89.06 -18.71H80.93V-21.66Q80.85 -28.97 78.15 -32.47Q75.44 -35.97 69.92 -35.97Q63.82 -35.97 60.74 -32.12Q57.67 -28.27 57.67 -21Q57.67 -14.08 60.74 -10.29Q63.82 -6.49 69.61 -6.49Q73.42 -6.49 76.2 -8.22Q78.98 -9.96 80.54 -13.18L88.51 -10.66Q86.06 -5.02 81.08 -1.92Q76.11 1.17 70 1.17ZM55.03 -18.71V-25.04H85.01V-18.71ZM113.67 19.83Q110.29 19.83 107.12 18.78Q103.95 17.73 101.34 15.69Q98.74 13.65 97.03 10.66L104.53 6.84Q105.89 9.53 108.42 10.77Q110.95 12.02 113.75 12.02Q117.21 12.02 119.66 10.79Q122.11 9.57 123.38 7.12Q124.64 4.67 124.6 1.05V-10.69H125.57V-42H132.77V1.13Q132.77 2.8 132.65 4.32Q132.53 5.83 132.22 7.35Q131.33 11.59 128.82 14.35Q126.31 17.11 122.44 18.47Q118.57 19.83 113.67 19.83ZM113.05 1.17Q107.18 1.17 102.92 -1.75Q98.66 -4.67 96.35 -9.7Q94.03 -14.74 94.03 -21.04Q94.03 -27.38 96.37 -32.38Q98.7 -37.37 103 -40.27Q107.29 -43.17 113.21 -43.17Q119.16 -43.17 123.22 -40.27Q127.28 -37.37 129.36 -32.36Q131.44 -27.34 131.44 -21.04Q131.44 -14.74 129.34 -9.72Q127.24 -4.71 123.16 -1.77Q119.08 1.17 113.05 1.17ZM114.18 -6.18Q118.18 -6.18 120.71 -8.09Q123.24 -9.99 124.41 -13.34Q125.57 -16.68 125.57 -21.04Q125.57 -25.39 124.39 -28.74Q123.2 -32.08 120.73 -33.95Q118.26 -35.82 114.45 -35.82Q110.41 -35.82 107.8 -33.83Q105.19 -31.85 103.93 -28.51Q102.67 -25.16 102.67 -21.04Q102.67 -16.88 103.93 -13.51Q105.19 -10.15 107.74 -8.17Q110.29 -6.18 114.18 -6.18ZM143.03 -48.88V-56.78H151.16V-48.88ZM143.03 0V-42H151.16V0ZM190.91 0V-20.65Q190.91 -23.1 190.5 -25.69Q190.09 -28.27 188.94 -30.49Q187.79 -32.71 185.71 -34.07Q183.63 -35.43 180.29 -35.43Q178.11 -35.43 176.17 -34.71Q174.22 -33.99 172.76 -32.39Q171.31 -30.8 170.47 -28.19Q169.63 -25.59 169.63 -21.86L164.58 -23.76Q164.58 -29.48 166.72 -33.85Q168.86 -38.23 172.86 -40.68Q176.87 -43.13 182.54 -43.13Q186.9 -43.13 189.86 -41.73Q192.81 -40.33 194.66 -38.05Q196.51 -35.78 197.48 -33.09Q198.45 -30.41 198.8 -27.84Q199.15 -25.28 199.15 -23.33V0ZM161.39 0V-42H168.66V-29.87H169.63V0ZM220.46 0V-42H227.69V-31.81L226.68 -33.13Q227.46 -35.16 228.71 -36.85Q229.95 -38.54 231.58 -39.63Q233.18 -40.79 235.14 -41.44Q237.11 -42.08 239.17 -42.21Q241.23 -42.35 243.13 -42V-34.38Q241.07 -34.92 238.56 -34.69Q236.06 -34.46 233.96 -33.09Q231.97 -31.81 230.83 -29.98Q229.68 -28.16 229.17 -25.92Q228.67 -23.68 228.67 -21.19V0ZM259.82 1.17Q255.15 1.17 252 -0.56Q248.85 -2.29 247.24 -5.15Q245.62 -8.01 245.62 -11.43Q245.62 -14.62 246.75 -17.03Q247.88 -19.44 250.09 -21.14Q252.31 -22.83 255.54 -23.88Q258.34 -24.69 261.88 -25.32Q265.42 -25.94 269.33 -26.48Q273.23 -27.03 277.08 -27.57L274.13 -25.94Q274.21 -30.88 272.05 -33.27Q269.89 -35.66 264.64 -35.66Q261.33 -35.66 258.57 -34.12Q255.81 -32.59 254.72 -29.05L247.14 -31.38Q248.69 -36.79 253.07 -39.98Q257.44 -43.17 264.72 -43.17Q270.36 -43.17 274.54 -41.24Q278.72 -39.32 280.66 -35.16Q281.67 -33.09 281.91 -30.8Q282.14 -28.51 282.14 -25.86V0H274.94V-9.61L276.34 -8.36Q273.74 -3.54 269.71 -1.19Q265.69 1.17 259.82 1.17ZM261.26 -5.48Q264.72 -5.48 267.21 -6.71Q269.69 -7.93 271.21 -9.84Q272.73 -11.74 273.19 -13.81Q273.86 -15.67 273.95 -18.01Q274.05 -20.34 274.05 -21.74L276.69 -20.77Q272.84 -20.18 269.69 -19.72Q266.54 -19.25 264 -18.8Q261.45 -18.36 259.47 -17.73Q257.79 -17.15 256.49 -16.33Q255.19 -15.52 254.43 -14.35Q253.67 -13.18 253.67 -11.51Q253.67 -9.88 254.49 -8.5Q255.31 -7.12 256.98 -6.3Q258.65 -5.48 261.26 -5.48ZM284.24 18.67V10.97H286.38Q289.61 10.97 291.1 9.41Q292.6 7.86 292.6 4.63V-42H300.77V7.93Q300.77 13.07 297.95 15.87Q295.13 18.67 289.88 18.67ZM292.6 -48.88V-56.78H300.77V-48.88ZM322.35 1.17Q317.68 1.17 314.53 -0.56Q311.38 -2.29 309.77 -5.15Q308.16 -8.01 308.16 -11.43Q308.16 -14.62 309.28 -17.03Q310.41 -19.44 312.63 -21.14Q314.84 -22.83 318.07 -23.88Q320.87 -24.69 324.41 -25.32Q327.95 -25.94 331.86 -26.48Q335.77 -27.03 339.62 -27.57L336.66 -25.94Q336.74 -30.88 334.58 -33.27Q332.42 -35.66 327.17 -35.66Q323.87 -35.66 321.11 -34.12Q318.34 -32.59 317.26 -29.05L309.67 -31.38Q311.23 -36.79 315.6 -39.98Q319.98 -43.17 327.25 -43.17Q332.89 -43.17 337.07 -41.24Q341.25 -39.32 343.19 -35.16Q344.21 -33.09 344.44 -30.8Q344.67 -28.51 344.67 -25.86V0H337.48V-9.61L338.88 -8.36Q336.27 -3.54 332.25 -1.19Q328.22 1.17 322.35 1.17ZM323.79 -5.48Q327.25 -5.48 329.74 -6.71Q332.23 -7.93 333.74 -9.84Q335.26 -11.74 335.73 -13.81Q336.39 -15.67 336.49 -18.01Q336.58 -20.34 336.58 -21.74L339.23 -20.77Q335.38 -20.18 332.23 -19.72Q329.08 -19.25 326.53 -18.8Q323.98 -18.36 322 -17.73Q320.33 -17.15 319.02 -16.33Q317.72 -15.52 316.96 -14.35Q316.21 -13.18 316.21 -11.51Q316.21 -9.88 317.02 -8.5Q317.84 -7.12 319.51 -6.3Q321.18 -5.48 323.79 -5.48ZM373.1 1.17Q367.07 1.17 362.99 -1.77Q358.91 -4.71 356.81 -9.72Q354.71 -14.74 354.71 -21.04Q354.71 -27.34 356.79 -32.36Q358.87 -37.37 362.93 -40.27Q366.99 -43.17 372.94 -43.17Q378.86 -43.17 383.15 -40.27Q387.45 -37.37 389.78 -32.38Q392.12 -27.38 392.12 -21.04Q392.12 -14.74 389.8 -9.7Q387.49 -4.67 383.23 -1.75Q378.97 1.17 373.1 1.17ZM353.34 0V-56H361.51V-30.22H360.58V0ZM371.97 -6.18Q375.86 -6.18 378.41 -8.17Q380.96 -10.15 382.22 -13.51Q383.48 -16.88 383.48 -21.04Q383.48 -25.16 382.22 -28.51Q380.96 -31.85 378.35 -33.83Q375.74 -35.82 371.7 -35.82Q367.89 -35.82 365.42 -33.95Q362.95 -32.08 361.76 -28.74Q360.58 -25.39 360.58 -21.04Q360.58 -16.68 361.74 -13.34Q362.91 -9.99 365.44 -8.09Q367.97 -6.18 371.97 -6.18ZM400.05 -48.88V-56.78H408.18V-48.88ZM400.05 0V-42H408.18V0Z" fill="currentColor"/><path d="M420.23 0V-8.59H428.83V0Z" fill="var(--coral)"/></g></symbol>
+    <path id="mark-raw" d="M0 100V0H18C18 22 28 36 46 40V0H64V30H84A21 21 0 0 1 89.57 71.25L106 100H88L72 72H64V100H46C46 78 36 64 18 60V100ZM64 43H82A8 8 0 0 1 82 59H64Z" fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+  </defs>
+</svg>
+
+<main>
+<header>
+  <div>
+    <div class="eyebrow">Negin Rajabi · identity · direction 03</div>
+    <h1>Soft geometric,<br>refined<span>.</span></h1>
+  </div>
+  <p>The monogram is redrawn on a 100-unit grid, and the name is set in Manrope 600, your portfolio's own file, then converted to outlines so it no longer depends on a font. Colours come from your portfolio's DESIGN.md: navy, near-white, and coral as the one accent.</p>
+</header>
+
+<section class="hero" aria-label="Primary lockup">
+  <div class="panel on-light"><span class="tag">Light</span><svg viewBox="-2.00 -2.00 577.67 104.00"><use href="#lockup-h"/></svg></div>
+  <div class="panel on-navy"><span class="tag">Dark · site default</span><svg viewBox="-2.00 -2.00 577.67 104.00"><use href="#lockup-h"/></svg></div>
+</section>
+
+<section>
+  <h2>What changed <em>before → after</em></h2>
+  <div class="compare">
+    <div class="panel on-light before"><span class="tag">Before</span>
+      <svg viewBox="6 6 96 88"><g fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M10 90 V10 H30 C34 30 42 38 50 40 V10 H64 V90 H50 C46 68 40 56 30 52 V90 Z"/><path fill-rule="evenodd" d="M60 30 H74 C88 30 96 39 96 50 C96 59 91 65 85 68 L98 90 H82 L71 72 H60 Z M66 44 H73 C78 44 81 47 81 51 C81 55 78 58 73 58 H66 Z"/></g></svg>
+    </div>
+    <div class="panel on-light construct"><span class="tag">After · construction</span>
+      <svg viewBox="-2.00 -2.00 577.67 104.00">
+        <use href="#lockup-h"/>
+        <g stroke="var(--coral)" stroke-width=".5" fill="none">
+          <path d="M-40 0H2000M-40 30H2000M-40 72H2000M-40 100H2000" stroke-dasharray="2 2"/>
+          <path d="M18 -8V108M46 -8V108M64 -8V108" stroke-dasharray="2 2"/>
+        </g>
+        <g fill="var(--coral)" style="font: 600 5px system-ui; letter-spacing:.2px" text-anchor="end">
+          <text x="-8" y="2">0</text><text x="-8" y="32">30</text><text x="-8" y="74">72</text><text x="-8" y="102">100</text>
+        </g>
+        <g fill="var(--coral)" style="font: 600 5px system-ui; letter-spacing:.2px" text-anchor="middle">
+          <text x="9" y="114">18</text><text x="55" y="114">18</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="changes">
+    <div><b>Equal stems</b>Both N stems are now 18 units. Before, they were 20 and 14, so the mark leaned left.</div>
+    <div><b>Mirrored notches</b>The two curved cuts that make the N's diagonal are the same curve turned 180°, so the diagonal reads as one confident band.</div>
+    <div><b>An R that belongs</b>A true round bowl with a D-shaped counter. The leg comes out of the bowl's curve, not a corner.</div>
+    <div><b>Name tied to the mark</b>The name's x-height equals the R's bowl, so the two line up exactly. Tightened tracking and a coral full stop.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Lockups</h2>
+  <div class="grid4">
+    <div class="panel on-light"><span class="tag">Horizontal</span><svg viewBox="-2.00 -2.00 577.67 104.00"><use href="#lockup-h"/></svg></div>
+    <div class="panel on-navy"><span class="tag">Stacked</span><svg viewBox="-2.00 -2.00 524.94 205.14"><use href="#lockup-s"/></svg></div>
+    <div class="panel on-blue"><span class="tag">Wordmark</span><svg viewBox="-1.00 -60.90 437.67 86.10"><use href="#wordmark"/></svg></div>
+    <div class="panel on-coral"><span class="tag">Mark</span><svg viewBox="-2 -2 110 104"><use href="#mark"/></svg></div>
+  </div>
+</section>
+
+<section>
+  <h2>Small sizes</h2>
+  <div class="sizes">
+    <div class="panel on-light"><span class="tag">Mark</span>
+      <div class="row">
+        <figure><svg width="64" height="60.5"><use href="#mark"/></svg>64</figure>
+        <figure><svg width="32" height="30.3"><use href="#mark"/></svg>32</figure>
+        <figure><svg width="20" height="19"><use href="#mark"/></svg>20</figure>
+        <figure><svg width="16" height="15.2"><use href="#mark"/></svg>16</figure>
+      </div>
+    </div>
+    <div class="panel on-light"><span class="tag">Favicon</span>
+      <div class="row">
+        <figure><img src="svg/favicon.svg" width="48" height="48" alt="">48</figure>
+        <figure><img src="svg/favicon.svg" width="32" height="32" alt="">32</figure>
+        <figure><img src="svg/favicon.svg" width="16" height="16" alt="">16</figure>
+      </div>
+    </div>
+    <div class="panel on-blue"><span class="tag">App icon</span><div class="appicon"><img src="svg/app-icon.svg" alt="" width="132" height="132"></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Loading animation <em>from the mark</em></h2>
+  <p class="lede">Three loaders built from the mark. I picked <b>Trace → fill</b>. It starts from the outlined monogram your site uses today, and the coral line matches your site's rule that coral carries motion. With reduced motion turned on, it becomes a slow fade in and out.</p>
+  <div class="loaders">
+    <div class="panel on-navy main">
+      <span class="pick">Recommended</span><span class="tag">01 · Trace → fill · 2.8s loop</span>
+      <div class="ld"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 124 116" role="img" aria-label="Loading">
+<title>Loading</title>
+<style>
+  .nr-ink { fill: var(--nr-ink, #001b2c); stroke: var(--nr-ink, #001b2c); }
+  .nr-line { fill: none; stroke: var(--nr-accent, #fd6e6e); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round;
+             stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: nr-trace 2.8s cubic-bezier(.65,0,.35,1) infinite; }
+  .nr-line.c { animation-name: nr-trace-c; }
+  .nr-rise { animation: nr-rise 2.8s cubic-bezier(.7,0,.2,1) infinite; }
+  .nr-all { animation: nr-out 2.8s ease-in-out infinite; }
+  @keyframes nr-trace   { 0% { stroke-dashoffset: 1; opacity: 1 } 42% { stroke-dashoffset: 0; opacity: 1 } 72% { opacity: 1 } 84%, 100% { stroke-dashoffset: 0; opacity: 0 } }
+  @keyframes nr-trace-c { 0%, 18% { stroke-dashoffset: 1; opacity: 1 } 42% { stroke-dashoffset: 0; opacity: 1 } 72% { opacity: 1 } 84%, 100% { stroke-dashoffset: 0; opacity: 0 } }
+  @keyframes nr-rise    { 0%, 36% { transform: translateY(112px) } 70%, 100% { transform: translateY(0) } }
+  @keyframes nr-out     { 0%, 86% { opacity: 1; transform: none } 100% { opacity: 0; transform: translateY(-3px) } }
+  @media (prefers-reduced-motion: reduce) {
+    .nr-line { display: none }
+    .nr-rise { animation: none; transform: none }
+    .nr-all { animation: nr-breathe 2.4s ease-in-out infinite alternate }
+    @keyframes nr-breathe { from { opacity: 1 } to { opacity: .45 } }
+  }
+</style>
+<defs><clipPath id="nr-rise-clip"><rect class="nr-rise" x="-8" y="-6" width="124" height="112"/></clipPath></defs>
+<g class="nr-all">
+  <g clip-path="url(#nr-rise-clip)"><path class="nr-ink" d="M0 100V0H18C18 22 28 36 46 40V0H64V30H84A21 21 0 0 1 89.57 71.25L106 100H88L72 72H64V100H46C46 78 36 64 18 60V100ZM64 43H82A8 8 0 0 1 82 59H64Z" fill-rule="evenodd" stroke-width="4" stroke-linejoin="round"/></g>
+  <path class="nr-line" pathLength="1" d="M0 100V0H18C18 22 28 36 46 40V0H64V30H84A21 21 0 0 1 89.57 71.25L106 100H88L72 72H64V100H46C46 78 36 64 18 60V100Z"/>
+  <path class="nr-line c" pathLength="1" d="M64 43H82A8 8 0 0 1 82 59H64Z"/>
+</g>
+</svg>
+</div>
+      <div class="light-strip"><div class="mini"><div class="ld"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 124 116" role="img" aria-label="Loading">
+<title>Loading</title>
+<style>
+  .nr-ink { fill: var(--nr-ink, #001b2c); stroke: var(--nr-ink, #001b2c); }
+  .nr-line { fill: none; stroke: var(--nr-accent, #fd6e6e); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round;
+             stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: nr-trace 2.8s cubic-bezier(.65,0,.35,1) infinite; }
+  .nr-line.c { animation-name: nr-trace-c; }
+  .nr-rise { animation: nr-rise 2.8s cubic-bezier(.7,0,.2,1) infinite; }
+  .nr-all { animation: nr-out 2.8s ease-in-out infinite; }
+  @keyframes nr-trace   { 0% { stroke-dashoffset: 1; opacity: 1 } 42% { stroke-dashoffset: 0; opacity: 1 } 72% { opacity: 1 } 84%, 100% { stroke-dashoffset: 0; opacity: 0 } }
+  @keyframes nr-trace-c { 0%, 18% { stroke-dashoffset: 1; opacity: 1 } 42% { stroke-dashoffset: 0; opacity: 1 } 72% { opacity: 1 } 84%, 100% { stroke-dashoffset: 0; opacity: 0 } }
+  @keyframes nr-rise    { 0%, 36% { transform: translateY(112px) } 70%, 100% { transform: translateY(0) } }
+  @keyframes nr-out     { 0%, 86% { opacity: 1; transform: none } 100% { opacity: 0; transform: translateY(-3px) } }
+  @media (prefers-reduced-motion: reduce) {
+    .nr-line { display: none }
+    .nr-rise { animation: none; transform: none }
+    .nr-all { animation: nr-breathe 2.4s ease-in-out infinite alternate }
+    @keyframes nr-breathe { from { opacity: 1 } to { opacity: .45 } }
+  }
+</style>
+<defs><clipPath id="nr-rise-clip"><rect class="nr-rise" x="-8" y="-6" width="124" height="112"/></clipPath></defs>
+<g class="nr-all">
+  <g clip-path="url(#nr-rise-clip)"><path class="nr-ink" d="M0 100V0H18C18 22 28 36 46 40V0H64V30H84A21 21 0 0 1 89.57 71.25L106 100H88L72 72H64V100H46C46 78 36 64 18 60V100ZM64 43H82A8 8 0 0 1 82 59H64Z" fill-rule="evenodd" stroke-width="4" stroke-linejoin="round"/></g>
+  <path class="nr-line" pathLength="1" d="M0 100V0H18C18 22 28 36 46 40V0H64V30H84A21 21 0 0 1 89.57 71.25L106 100H88L72 72H64V100H46C46 78 36 64 18 60V100Z"/>
+  <path class="nr-line c" pathLength="1" d="M64 43H82A8 8 0 0 1 82 59H64Z"/>
+</g>
+</svg>
+</div></div></div>
+      <p class="cap"><b>The coral outline draws itself, the solid mark fills it from the bottom, then the line fades and the mark gently exits.</b> It's a single file, <code>svg/loader-trace-fill.svg</code>, that works as an inline SVG or an &lt;img&gt;. Set <code>--nr-ink</code> to change the mark colour.</p>
+    </div>
+    <div class="panel on-light alt"><span class="tag">02 · Assemble</span>
+      <svg class="ld asm" viewBox="-6 -6 120 112">
+        <path class="pc p1" d="M0 0H18V100H0Z"/><path class="pc p2" d="M18 0C18 22 28 36 46 40V100C46 78 36 64 18 60Z"/><path class="pc p3" d="M46 0H64V100H46Z"/><path class="pc p4" fill-rule="evenodd" d="M64 30H84A21 21 0 0 1 89.57 71.25L106 100H88L72 72H64ZM64 43H82A8 8 0 0 1 82 59H64Z"/>
+      </svg>
+      <p class="cap">The strokes build in writing order and the R lands in coral. It's livelier and works well for short waits.</p>
+    </div>
+    <div class="panel on-light alt prog"><span class="tag">03 · Progress fill</span>
+      <div>
+        <svg class="ld" viewBox="-6 -6 120 112">
+          <defs><clipPath id="pclip"><rect id="prect" x="-6" y="-6" width="120" height="112" style="transform: translateY(112px)"/></clipPath></defs>
+          <path class="ghost" d="M0 100V0H18C18 22 28 36 46 40V0H64V30H84A21 21 0 0 1 89.57 71.25L106 100H88L72 72H64V100H46C46 78 36 64 18 60V100ZM64 43H82A8 8 0 0 1 82 59H64Z"/>
+          <g clip-path="url(#pclip)"><path class="solid" fill-rule="evenodd" d="M0 100V0H18C18 22 28 36 46 40V0H64V30H84A21 21 0 0 1 89.57 71.25L106 100H88L72 72H64V100H46C46 78 36 64 18 60V100ZM64 43H82A8 8 0 0 1 82 59H64Z"/></g>
+        </svg>
+        <div class="pct" id="pct">0%</div>
+      </div>
+      <p class="cap">Fills to a real percentage. Use it when you know the progress, such as heavy case-study images.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Files <em>in svg/</em></h2>
+  <div class="files">
+    <a href="svg/lockup-horizontal-navy.svg">lockup-horizontal-navy.svg</a>
+    <a href="svg/lockup-horizontal-white.svg">lockup-horizontal-white.svg</a>
+    <a href="svg/lockup-stacked-navy.svg">lockup-stacked-navy.svg</a>
+    <a href="svg/lockup-stacked-white.svg">lockup-stacked-white.svg</a>
+    <a href="svg/wordmark-navy.svg">wordmark-navy.svg</a>
+    <a href="svg/wordmark-white.svg">wordmark-white.svg</a>
+    <a href="svg/nr-mark-navy.svg">nr-mark-navy.svg</a>
+    <a href="svg/nr-mark-white.svg">nr-mark-white.svg</a>
+    <a href="svg/nr-mark-coral.svg">nr-mark-coral.svg</a>
+    <a href="svg/favicon.svg">favicon.svg</a>
+    <a href="svg/app-icon.svg">app-icon.svg</a>
+    <a href="svg/loader-trace-fill.svg">loader-trace-fill.svg</a>
+  </div>
+</section>
+</main>
+
+<script>
+  // Progress-fill demo: eases 0 → 100%, holds, repeats. Static at 100% under reduced motion.
+  (() => {
+    const rect = document.getElementById('prect'), out = document.getElementById('pct');
+    const set = p => { rect.style.transform = `translateY(${(1 - p) * 112}px)`; out.textContent = Math.round(p * 100) + '%'; };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { set(1); return; }
+    const dur = 3200, hold = 700; let t0 = performance.now();
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    const tick = now => {
+      const t = (now - t0) / dur;
+      if (t >= 1 + hold / dur) { t0 = now; set(0); }
+      else set(ease(Math.min(t, 1)) * (t < 1 ? 1 : 1));
+      if (!document.hidden) requestAnimationFrame(tick); else setTimeout(() => requestAnimationFrame(tick), 500);
+    };
+    requestAnimationFrame(tick);
+  })();
+</script>
+</body>
+</html>

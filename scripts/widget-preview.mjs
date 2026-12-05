@@ -116,6 +116,22 @@ const head = `<meta name="robots" content="noindex">${loaderGate}<link rel="styl
   .studio-portrait{inset-inline-start:59%;width:25%;height:min(62%,880px);bottom:87px}
   .studio-widgets{inset-inline-start:10%;top:clamp(96px,11vh,150px)}
 }
+/* Phone spacing: 8px inside a group, 16px between related blocks, 32px between sections, one 16px side margin. */
+@media(max-width:767px){
+  .studio .intro h1{margin-top:12px}
+  .studio-contact{margin-top:16px}
+  .studio-explore{margin:16px auto 32px}
+  .studio .intro .chips{margin:0 0 16px;gap:8px}
+  .studio-widgets{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:none;margin:0}
+  .studio-widget{width:auto;min-height:100px;padding:14px 16px}
+  .studio-avail{grid-column:1/-1;min-height:0;grid-template-columns:1fr auto;column-gap:16px;align-items:center;padding-block:16px}
+  .studio-avail small{grid-area:1/1}.studio-avail span{grid-area:2/1}
+  .studio-avail strong{grid-area:1/2/3/3;font-size:30px}
+  .mobile-board{margin-top:32px;padding-inline:4%;gap:12px}
+  .mobile-board>aside{margin-block:12px}
+  .mobile-projects header{margin-bottom:24px}
+  .mobile-projects>div{gap:10px}
+}
 </style>`;
 
 function stage({lang, intro, items, folder}) {

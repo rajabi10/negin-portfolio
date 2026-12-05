@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Negin Rajabi — Logo Explorations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #ECEFF1;
+    --ink: #16161A;
+    --muted: #6B6A66;
+    --rule: #D6D3CB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 64px 48px 96px;
+  }
+  header { max-width: 1240px; margin: 0 auto 56px; display: flex; justify-content: space-between; align-items: end; gap: 32px; }
+  header h1 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 44px; line-height: 1; letter-spacing: -0.01em; }
+  header p { max-width: 460px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+
+  .original { max-width: 1240px; margin: 0 auto 40px; display: flex; align-items: center; gap: 20px; font-size: 13px; color: var(--muted); }
+  .original .chip { width: 64px; height: 64px; border-radius: 12px; background: #1E1E22; display: grid; place-items: center; }
+
+  .board { max-width: 1240px; margin: 0 auto 40px; background: #fff; border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 1fr 360px; }
+  .board + .board { margin-top: 28px; }
+  .hero { padding: 40px 48px 48px; display: flex; flex-direction: column; gap: 40px; }
+  .meta { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .meta b { color: var(--ink); font-weight: 500; }
+  .stage { flex: 1; display: grid; place-items: center; min-height: 260px; }
+  .side { display: grid; grid-template-rows: 1fr 1fr auto; border-left: 1px solid var(--rule); }
+  .side > div { display: grid; place-items: center; padding: 28px; }
+  .side .dark { color: #F3F1EC; }
+  .sizes { display: flex !important; justify-content: center; align-items: end; gap: 22px; border-top: 1px solid var(--rule); }
+  .sizes figure { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+  .notes { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding: 22px 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; font-size: 13px; line-height: 1.55; color: var(--muted); }
+  .notes h2 { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); font-weight: 500; margin-bottom: 6px; }
+
+  .lockup { display: flex; align-items: center; color: var(--ink); }
+  .lockup svg { display: block; flex: none; }
+  .word { white-space: nowrap; }
+  .sizes svg { color: var(--ink); }
+
+  /* A — Monoline */
+  .A .lockup { gap: 30px; }
+  .A .word { font-family: Jost, sans-serif; font-weight: 400; font-size: 30px; letter-spacing: 0.32em; text-transform: uppercase; line-height: 1; padding-left: 30px; border-left: 1.5px solid currentColor; }
+  .A .stack { flex-direction: column; gap: 18px; }
+  .A .stack .word { font-size: 13px; padding-left: 0; border: 0; letter-spacing: 0.34em; margin-right: -0.34em; }
+  .A .side .dark { background: #1C1C20; }
+
+  /* B — High-contrast ligature */
+  .B .lockup { gap: 26px; color: #1D2340; }
+  .B .word { font-family: "Instrument Serif", serif; font-size: 64px; line-height: 0.9; letter-spacing: -0.015em; }
+  .B .word i { font-style: italic; }
+  .B .stack { flex-direction: column; gap: 14px; color: #F3EBDD; }
+  .B .stack .word { font-size: 28px; }
+  .B .side .dark { background: #1D2340; }
+  .B .hero { background: #EEF3F6; }
+
+  /* C — Soft geometric */
+  .C .lockup { gap: 22px; color: #1A1A1A; }
+  .C .word { font-family: Manrope, sans-serif; font-weight: 700; font-size: 46px; letter-spacing: -0.045em; line-height: 1; }
+  .C .word span { color: #8A63F0; }
+  .C .stack { flex-direction: column; gap: 14px; color: #fff; }
+  .C .stack .word { font-size: 22px; }
+  .C .stack .word span { color: #C9B6FF; }
+  .C .side .dark { background: #8A63F0; }
+  .B .word { white-space: normal; }
+  .B .stack .word, .B .side .word { white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- A — Monoline: one even stroke, N and R share the centre stem -->
+    <symbol id="markA" viewBox="2 2 92 96">
+      <g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 90 V10 L50 90 V10"/>
+        <path d="M50 36 H69 A16 16 0 0 1 69 68 H50"/>
+        <path d="M65 68 L87 90"/>
+      </g>
+    </symbol>
+
+    <!-- B — High-contrast: thin hairline, heavy diagonal, R hung from shared stem -->
+    <symbol id="markB" viewBox="4 6 98 88">
+      <g fill="currentColor">
+        <rect x="8" y="10" width="6" height="80"/>
+        <polygon points="8,10 24,10 62,90 46,90"/>
+        <rect x="46" y="10" width="16" height="80"/>
+        <path fill-rule="evenodd" d="M60 34 H74 C86 34 94 41 94 50 C94 59 86 66 74 66 H60 Z M62 39 H72 C78 39 81 44 81 50 C81 56 78 61 72 61 H62 Z"/>
+        <polygon points="70,62 81,62 98,90 86,90"/>
+      </g>
+    </symbol>
+
+    <!-- C — Soft geometric: the original's curved notches, balanced and filled -->
+    <symbol id="markC" viewBox="6 6 96 88">
+      <g fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+        <path d="M10 90 V10 H30 C34 30 42 38 50 40 V10 H64 V90 H50 C46 68 40 56 30 52 V90 Z"/>
+        <path fill-rule="evenodd" d="M60 30 H74 C88 30 96 39 96 50 C96 59 91 65 85 68 L98 90 H82 L71 72 H60 Z M66 44 H73 C78 44 81 47 81 51 C81 55 78 58 73 58 H66 Z"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <h1>Negin Rajabi<br><span style="font-style:italic">logo explorations</span></h1>
+  <p>Three directions that keep your NR idea, where the N's right stem is also the R's stem, and tighten the drawing and the name type around it. Each board shows the main lockup, a stacked version on a dark background, and favicon sizes.</p>
+</header>
+
+<div class="original">
+  <div class="chip"><img src="original.png" width="40" alt="Original NR mark"></div>
+  <span>Original. A good idea held back by uneven outline weight, loose curves and no wordmark.</span>
+</div>
+
+<!-- A -->
+<section class="board A">
+  <div class="hero">
+    <div class="meta"><span><b>01</b> &nbsp;Monoline</span><span>Jost 400 · tracked caps</span></div>
+    <div class="stage">
+      <div class="lockup">
+        <svg width="112" height="122"><use href="#markA"/></svg>
+        <div class="word">Negin Rajabi</div>
+      </div>
+    </div>
+  </div>
+  <div class="side">
+    <div><div class="lockup stack"><svg width="64" height="70"><use href="#markA"/></svg><div class="word">Negin Rajabi</div></div></div>
+    <div class="dark"><div class="lockup stack" style="color:#F3F1EC"><svg width="64" height="70"><use href="#markA"/></svg><div class="word">Negin Rajabi</div></div></div>
+    <div class="sizes">
+      <figure><svg width="48" height="52"><use href="#markA"/></svg>48</figure>
+      <figure><svg width="32" height="35"><use href="#markA"/></svg>32</figure>
+      <figure><svg width="16" height="17"><use href="#markA"/></svg>16</figure>
+    </div>
+  </div>
+  <div class="notes">
+    <div><h2>Mark</h2>Your outline idea as a single even stroke. It is one continuous N, with the R's bowl and leg hanging off the shared stem at x-height.</div>
+    <div><h2>Type</h2>Geometric Jost in wide-tracked caps, so the name has the same calm, even rhythm as the stroke. The hairline rule separates mark from name.</div>
+    <div><h2>Feels</h2>Precise and quiet, like an architect or studio. It works best large, or in one colour on photography.</div>
+  </div>
+</section>
+
+<!-- B -->
+<section class="board B">
+  <div class="hero">
+    <div class="meta"><span><b>02</b> &nbsp;High contrast</span><span>Instrument Serif · roman + italic</span></div>
+    <div class="stage">
+      <div class="lockup">
+        <svg width="128" height="115"><use href="#markB"/></svg>
+        <div class="word">Negin<br><i>Rajabi</i></div>
+      </div>
+    </div>
+  </div>
+  <div class="side">
+    <div style="background:#EEF3F6"><div class="lockup" style="gap:14px"><svg width="54" height="48"><use href="#markB"/></svg><div class="word" style="font-size:30px">Negin <i>Rajabi</i></div></div></div>
+    <div class="dark"><div class="lockup stack"><svg width="70" height="63"><use href="#markB"/></svg><div class="word">Negin <i>Rajabi</i></div></div></div>
+    <div class="sizes" style="--ink:#1D2340">
+      <figure><svg width="48" height="43"><use href="#markB"/></svg>48</figure>
+      <figure><svg width="32" height="29"><use href="#markB"/></svg>32</figure>
+      <figure><svg width="16" height="15"><use href="#markB"/></svg>16</figure>
+    </div>
+  </div>
+  <div class="notes">
+    <div><h2>Mark</h2>Draws the monogram the way a serif typeface would: a hairline left stem, a heavy diagonal, and a thick shared stem. The R's bowl thins at top and bottom.</div>
+    <div><h2>Type</h2>Instrument Serif with "Rajabi" in italic, so the surname reads as a signature. The contrast in the letters matches the contrast in the mark.</div>
+    <div><h2>Feels</h2>Editorial and confident, at home on a portfolio, a business card or a book jacket.</div>
+  </div>
+</section>
+
+<!-- C -->
+<section class="board C">
+  <div class="hero">
+    <div class="meta"><span><b>03</b> &nbsp;Soft geometric</span><span>Manrope 700 · tight lowercase</span></div>
+    <div class="stage">
+      <div class="lockup">
+        <svg width="116" height="106"><use href="#markC"/></svg>
+        <div class="word">negin rajabi<span>.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="side">
+    <div><div class="lockup stack" style="color:#1A1A1A"><svg width="64" height="58"><use href="#markC"/></svg><div class="word">negin rajabi<span style="color:#8A63F0">.</span></div></div></div>
+    <div class="dark"><div class="lockup stack"><svg width="64" height="58"><use href="#markC"/></svg><div class="word">negin rajabi<span>.</span></div></div></div>
+    <div class="sizes">
+      <figure><svg width="48" height="44"><use href="#markC"/></svg>48</figure>
+      <figure><svg width="32" height="29"><use href="#markC"/></svg>32</figure>
+      <figure><svg width="16" height="15"><use href="#markC"/></svg>16</figure>
+    </div>
+  </div>
+  <div class="notes">
+    <div><h2>Mark</h2>The closest to your original. It keeps the curved notches that form the N's diagonal and the teardrop R counter, now filled solid, balanced and with softened corners.</div>
+    <div><h2>Type</h2>Manrope bold in lowercase with tight tracking, so the name sits as one friendly unit. The violet full stop is the single accent colour.</div>
+    <div><h2>Feels</h2>Warm, modern and product-minded. It holds up best at small sizes, like an app icon or favicon.</div>
+  </div>
+</section>
+
+</body>
+</html>
