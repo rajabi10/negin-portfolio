@@ -223,9 +223,9 @@ html:not([data-theme=dark]) .chips span::before { background: currentColor; opac
 /* NDA: a solid badge with a lock, in both themes. */
 :is(.pc-nda, .nda, .mobile-projects button .mobile-nda) { display: inline-flex; align-items: center; gap: 4px }
 html:not([data-theme=dark]) :is(.pc-tags span.pc-nda, .pc-tab-nda, .nda, .mobile-projects button .mobile-nda) {
-  background: #18181b; color: #fff; border: 1px solid #18181b; font-weight: 700;
+  background: #b4471b; color: #fff; border: 1px solid #b4471b; font-weight: 700;
 }
 html[data-theme=dark] :is(.pc-tags span.pc-nda, .pc-tab-nda, .nda, .mobile-projects button .mobile-nda) {
-  background: #f1ece3; color: #161616; border-color: #f1ece3;
+  background: #f29a5c; color: #1d0f06; border-color: #f29a5c;
 }
 :is(.pc-nda, .pc-tab-nda, .nda, .mobile-nda) .lock-icon { width: 1em; height: 1em; flex: none }
