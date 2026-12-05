@@ -35,7 +35,8 @@ const screen = (file, en, fa) => ({file, label: both(en, fa)});
 // Designed hero images for the imported case studies.
 const heroes = {
   porsanto:{file:both(localMedia+'porsanto/hero.webp',localMedia+'porsanto/hero-fa.webp'),alt:both('Every commission. Traceable. The Porsanto dashboard and the screen for releasing allocated commission credit.','هر پورسانت، قابل پیگیری. داشبورد پورسانتو و صفحه آزادسازی اعتبار تخصیص‌داده‌شده.')},
-  hesabdari:{file:both(localMedia+'hesabdari/hero.webp',localMedia+'hesabdari/hero-fa.webp'),alt:both('Log it today. Keep the streak. The Hesab.Link home screen, rewards points and the daily logging streak.','امروز ثبت کن، رکوردت را حفظ کن. صفحه خانه حساب‌لینک، امتیازها و رکورد ثبت روزانه.')}
+  hesabdari:{file:both(localMedia+'hesabdari/hero.webp',localMedia+'hesabdari/hero-fa.webp'),alt:both('Log it today. Keep the streak. The Hesab.Link home screen, rewards points and the daily logging streak.','امروز ثبت کن، رکوردت را حفظ کن. صفحه خانه حساب‌لینک، امتیازها و رکورد ثبت روزانه.')},
+  coursera:{file:both(localMedia+'coursera/hero.webp',localMedia+'coursera/hero-fa.webp'),alt:both('Small nudges. Finished courses. The My Learning page with a progress nudge, and the learner level badges.','یادآوری‌های کوچک، دوره‌های تمام‌شده. صفحه یادگیری من با یادآوری پیشرفت و نشان‌های سطح یادگیرنده.')}
 };
 const projects = [
   {slug:'paysr', name:'paySR', cats:['B2B','Fintech'], noun:both('Payment orchestration','مدیریت پرداخت'), summary:both('Merchant and admin tools for routing payments, monitoring transactions, and reviewing risk.','ابزارهای پذیرنده و ادمین برای مسیریابی پرداخت، پایش تراکنش‌ها و بررسی ریسک.'), candidate:true, nda:true, monogram:'paySR'},
