@@ -13,7 +13,7 @@ const head = `<meta name="robots" content="noindex"><link rel="stylesheet" href=
 .studio-widget{width:clamp(106px,10vw,150px);aspect-ratio:1;display:grid;align-content:space-between;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--surface);box-shadow:inset 0 1px #ffffff16}
 .studio-widget small{font:600 11px/1.3 Lato,sans-serif;letter-spacing:.02em}
 .studio-widget strong{font:600 clamp(26px,3vw,46px)/1 Manrope,sans-serif;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
-.studio-widget span{font-size:12px;line-height:1.2}.studio-date{background:#163d76;color:#fff;border-color:#345984}
+.studio-widget span{font-size:12px;line-height:1.2}.studio-date{background:var(--accent);color:#fff;border-color:color-mix(in srgb,var(--accent) 78%,#fff)}
 /* Coordinates are relative to the desktop canvas. */
 .studio-item{position:absolute;z-index:4;inset-inline-start:var(--start);top:var(--top);width:96px;display:grid;justify-items:center;gap:7px;padding:6px;text-align:center;line-height:1.2;font-family:inherit;font-size:14px;font-weight:700;color:var(--ink);touch-action:none;user-select:none;cursor:grab;border-radius:12px}
 .studio-item .folder-art{width:72px}
