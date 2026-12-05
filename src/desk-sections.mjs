@@ -28,7 +28,7 @@ export function renderSection(lang, key) {
       <h3>${word('AI in my workflow', 'هوش مصنوعی در کار من')}</h3>
       <p>${word('At Ronexer, I use Claude to review UX flows and refine interface copy before handoff.', 'در رونکسر از کلود برای بررسی مسیرهای کاربر و بازنویسی متن‌های رابط کاربری پیش از تحویل طرح استفاده می‌کنم.')}</p>
       <a class="ds-text-link" href="#work">${t.viewWork} <span aria-hidden="true">↗</span></a></section>
-      <aside><div class="ds-portrait">${portrait('negin-illustrated')}</div><dl class="ds-facts"><dt>${word('Based in','محل زندگی')}</dt><dd>${location}</dd><dt>${word('Working with','همکاری با')}</dt><dd>Flooring Surgeons · Ronexer</dd></dl>
+      <aside><div class="ds-portrait">${portrait('negin-illustrated')}</div><dl class="ds-facts"><dt>${word('Available','نحوه همکاری')}</dt><dd>${word('Remote · Worldwide','دورکاری · سراسر جهان')}</dd><dt>${word('Working with','همکاری با')}</dt><dd>Flooring Surgeons · Ronexer</dd></dl>
       ${skills()}<a class="ds-text-link" href="#contact">${t.footerHeading} <span aria-hidden="true">↗</span></a></aside></div>`);
   }
   if (key === 'experience') {
