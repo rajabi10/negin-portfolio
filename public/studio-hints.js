@@ -20,10 +20,9 @@
     set: (key, value) => { try { localStorage.setItem(key, value); } catch {} }
   };
   const keys = {demo:'studio-hint-demo-v1', dragged:'studio-hint-dragged-v1', opened:'studio-hint-opened-v1'};
-  const hasLayout = () => {
-    try { return Object.keys(JSON.parse(store.get('studio-folder-layout-v1')) || {}).length > 0; } catch { return false; }
-  };
-  let discovered = store.get(keys.dragged) === 'true' || hasLayout();
+  // Add ?demo to the URL to replay the cursor demo.
+  const forced = new URLSearchParams(location.search).has('demo');
+  let discovered = !forced && store.get(keys.dragged) === 'true';
 
   // "+N" badge on More projects, kept in sync with the drawer contents.
   const badge = document.createElement('span');
@@ -119,13 +118,15 @@
     const real = event => {
       if (!event.isTrusted) return;
       // Browsers send pointermove when content moves under a still mouse; only real movement counts.
-      if (event.type === 'pointermove' && lastPointer && Math.hypot(event.clientX - lastPointer.x, event.clientY - lastPointer.y) < 4) return;
+      // A small nudge of the mouse or trackpad shouldn't cut the demo short.
+      if (event.type === 'pointermove' && lastPointer && Math.hypot(event.clientX - lastPointer.x, event.clientY - lastPointer.y) < 40) return;
       stop();
     };
     const listeners = ['pointermove','pointerdown','wheel','keydown','touchstart'];
     for (const type of listeners) addEventListener(type, real, {passive:true, capture:true});
     addEventListener('hashchange', stop);
-    store.set(keys.demo, 'done');
+    const attempts = Number(store.get(keys.demo + '-tries')) || 0;
+    store.set(keys.demo + '-tries', String(attempts + 1));
 
     try {
       const cursor = document.createElement('div');
@@ -202,8 +203,10 @@
         play(tip, [{opacity:1}, {opacity:0}], {duration:250}, signal),
         play(cursor, [{opacity:1}, {opacity:0}], {duration:420}, signal)
       ]);
+      store.set(keys.demo, 'done');
     } catch {
-      // Cancelled by the visitor: they are already exploring.
+      // Cancelled by the visitor; try again on a later visit, at most twice.
+      if (attempts + 1 >= 2) store.set(keys.demo, 'done');
     } finally {
       for (const type of listeners) removeEventListener(type, real, {capture:true});
       removeEventListener('hashchange', stop);
@@ -214,18 +217,23 @@
     }
   }
 
-  // Start once the visitor has been on the desk for a moment with the mouse at rest.
-  if (store.get(keys.demo) !== 'done' && !discovered) {
+  // Start once the mouse has rested for a moment, or after a few seconds on the desk at the latest.
+  const pending = () => forced || store.get(keys.demo) !== 'done';
+  if (pending() && !discovered) {
     let idle;
-    const arm = () => {
-      clearTimeout(idle);
-      idle = setTimeout(() => {
-        if (demo || discovered || store.get(keys.demo) === 'done') return;
-        if (!desktop.matches || calm() || document.hidden || !onDesk() || !drawer.hidden) { arm(); return; }
-        removeEventListener('pointermove', arm);
-        runDemo();
-      }, 1400);
+    const loaded = performance.now();
+    const start = () => {
+      if (demo || discovered || !pending()) return;
+      if (!desktop.matches || calm() || document.hidden || !onDesk() || !drawer.hidden) { arm(); return; }
+      removeEventListener('pointermove', arm);
+      runDemo();
     };
-    setTimeout(() => { addEventListener('pointermove', arm, {passive:true}); arm(); }, 1200);
+    const arm = () => {
+      const late = performance.now() - loaded > 6000;
+      if (late && idle) return;
+      clearTimeout(idle);
+      idle = setTimeout(() => { idle = null; start(); }, late ? 300 : 1200);
+    };
+    setTimeout(() => { addEventListener('pointermove', arm, {passive:true}); arm(); }, 1500);
   }
 })();
