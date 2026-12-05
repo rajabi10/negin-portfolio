@@ -123,7 +123,7 @@ function stage({lang, intro, items, folder}) {
   ).join('');
   return `<div id="stage" class="studio" tabindex="0" aria-label="${fa?'میز کار':'Desktop canvas'}">
     <div class="studio-widgets"><div class="studio-widget studio-date"><small data-day></small><strong data-date></strong><span data-month></span></div>
-    <div class="studio-widget"><small>${fa?'تهران':'Tehran'}</small><strong dir="ltr" data-tehran-clock></strong><span>${fa?'زمان محلی':'Local time'}</span></div></div>
+    <div class="studio-widget"><small data-local-city>${fa?'زمان شما':'Your time'}</small><strong dir="ltr" data-local-clock></strong><span data-overlap>${fa?'دورکار · سراسر جهان':'Remote · Worldwide'}</span></div></div>
     ${projects}
     <button class="studio-item" data-item="more" aria-controls="studio-drawer" aria-expanded="false" style="--folder:#7494bf;--start:81%;--top:22%;--row:3"><span class="studio-stack" aria-hidden="true">${folder.repeat(3)}</span><b>${fa?'پروژه‌های بیشتر':'More projects'}</b></button>
     <section class="studio-drawer" id="studio-drawer" hidden><header><strong>${fa?'پروژه‌های بیشتر':'More projects'}</strong><button data-close-drawer aria-label="${fa?'بستن':'Close'}">${icon('close')}</button></header><div class="studio-files">${files}</div></section>
@@ -138,7 +138,7 @@ function stage({lang, intro, items, folder}) {
     <a class="studio-explore" href="#mobile-projects">${fa?'برای دیدن پروژه‌ها پایین بروید':'Scroll to explore'} ↓</a></div>
     <script>
     function updateCalendar(){
-      const parts = new Intl.DateTimeFormat(document.documentElement.lang,{timeZone:'Asia/Tehran',weekday:'long',day:'numeric',month:'long',year:'numeric'}).formatToParts(new Date());
+      const parts = new Intl.DateTimeFormat(document.documentElement.lang,{weekday:'long',day:'numeric',month:'long',year:'numeric'}).formatToParts(new Date());
       const part = name => parts.find(item => item.type === name).value;
       document.querySelector('[data-day]').textContent=part('weekday');
       document.querySelector('[data-date]').textContent=part('day');

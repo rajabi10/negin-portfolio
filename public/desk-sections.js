@@ -1,17 +1,33 @@
 (() => {
   const fa = document.documentElement.lang === 'fa';
   const say = (en, persian) => fa ? persian : en;
-  const clockFormat = new Intl.DateTimeFormat(fa ? 'fa-IR' : 'en-GB', {
-    timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-  });
-  const hourFormat = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Tehran', hour:'2-digit',hourCycle:'h23'});
+  // Everything here is shown in the visitor's own timezone, which the browser reports without asking.
+  const clockFormat = new Intl.DateTimeFormat(fa ? 'fa-IR' : 'en-GB', {hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  const city = zone.includes('/') ? zone.split('/').pop().replace(/_/g, ' ') : '';
+  // Usual working window in UTC minutes (06:30 to 16:30), compared with a 9:00 to 18:00 day where the visitor is.
+  const WORK = [390, 990], DAY = [540, 1080];
+  function sharedHours(now) {
+    const offset = -now.getTimezoneOffset();
+    let best = 0;
+    for (const shift of [-1440, 0, 1440]) {
+      const start = WORK[0] + offset + shift, end = WORK[1] + offset + shift;
+      best = Math.max(best, Math.min(end, DAY[1]) - Math.max(start, DAY[0]));
+    }
+    return Math.round(best / 30) / 2;
+  }
+  function overlapText(now) {
+    const hours = sharedHours(now);
+    const count = hours.toLocaleString(fa ? 'fa-IR' : 'en-US');
+    if (hours >= 7) return say('Full workday overlap', 'هم‌پوشانی کامل روز کاری');
+    if (hours >= 3) return say(count + 'h shared workday', count + ' ساعت کاری مشترک');
+    return say('Flexible hours · async', 'ساعات منعطف · ناهم‌زمان');
+  }
   function updateClock() {
     const now = new Date();
-    const hour = Number(hourFormat.format(now));
-    document.querySelectorAll('[data-tehran-clock]').forEach(el => { el.textContent = clockFormat.format(now); });
-    document.querySelectorAll('[data-tehran-status]').forEach(el => {
-      el.textContent = hour >= 9 && hour < 23 ? say('Likely online','احتمالاً آنلاین') : say('Outside usual hours','بیرون از ساعات معمول');
-    });
+    document.querySelectorAll('[data-local-clock]').forEach(el => { el.textContent = clockFormat.format(now); });
+    document.querySelectorAll('[data-local-city]').forEach(el => { if (city && !fa) el.textContent = city; });
+    document.querySelectorAll('[data-overlap]').forEach(el => { el.textContent = overlapText(now); });
   }
   updateClock();
   setInterval(updateClock, 30000);
