@@ -22,6 +22,7 @@ html:not(.theme-vt)::view-transition-new(root) { animation-duration: .32s; }
   html.intro-play #dock { animation: desk-rise .7s cubic-bezier(.2,.8,.2,1) backwards; }
   html.intro-play .studio .studio-widget { animation-delay: .05s; }
   html.intro-play .studio .studio-widget + .studio-widget { animation-delay: .12s; }
+  html.intro-play .studio .studio-widget + .studio-widget + .studio-widget { animation-delay: .19s; }
   html.intro-play .studio .intro .hello { animation-delay: .18s; }
   html.intro-play .studio .intro h1 > span { animation-name: desk-title; animation-duration: .85s; animation-delay: .26s; }
   html.intro-play .studio .intro h1 > span + span { animation-delay: .36s; }

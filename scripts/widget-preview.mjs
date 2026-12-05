@@ -2,7 +2,14 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { renderDesk } from '../src/desk.mjs';
 import { icon } from '../src/desk-icons.mjs';
 
-const head = `<meta name="robots" content="noindex"><link rel="stylesheet" href="/studio-hints.css"><link rel="stylesheet" href="/motion.css"><style>
+// NR monogram loader. theme.js has already decided whether the desk entrance plays; the loader rides on
+// that decision, shows once per visit, and starts the entrance as it leaves. See public/nr-loader.css.
+const MARK_OUTER = 'M0 100V0H18C18 22 28 36 46 40V0H64V30H84A21 21 0 0 1 89.57 71.25L106 100H88L72 72H64V100H46C46 78 36 64 18 60V100Z';
+const MARK_COUNTER = 'M64 43H82A8 8 0 0 1 82 59H64Z';
+const loaderGate = `<link rel="stylesheet" href="/nr-loader.css"><script>(()=>{const d=document.documentElement;try{if(!d.classList.contains('intro-play')||matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('nr-loaded'))return;sessionStorage.setItem('nr-loaded','1')}catch{return}d.classList.replace('intro-play','nr-loading')})()</script>`;
+const loader = `<div id="nr-loader" aria-hidden="true"><svg viewBox="-8 -8 124 116"><defs><clipPath id="nr-rise"><rect class="nr-rise" x="-8" y="-6" width="124" height="112"/></clipPath></defs><g class="nr-mark"><g clip-path="url(#nr-rise)"><path class="nr-fill" fill-rule="evenodd" d="${MARK_OUTER}${MARK_COUNTER}"/></g><path class="nr-line" pathLength="1" d="${MARK_OUTER}"/><path class="nr-line nr-counter" pathLength="1" d="${MARK_COUNTER}"/></g></svg></div><script>(()=>{const d=document.documentElement,el=document.getElementById('nr-loader');if(!d.classList.contains('nr-loading')){el.remove();return}const t0=performance.now();let done=false;const finish=()=>{if(done)return;done=true;d.classList.add('nr-leaving','intro-play');setTimeout(()=>{d.classList.remove('nr-loading','nr-leaving');el.remove()},500)};const ready=()=>setTimeout(finish,Math.max(0,1950-(performance.now()-t0)));if(document.readyState==='complete')ready();else addEventListener('load',ready,{once:true});setTimeout(finish,5000)})()</script>`;
+
+const head = `<meta name="robots" content="noindex">${loaderGate}<link rel="stylesheet" href="/studio-hints.css"><link rel="stylesheet" href="/motion.css"><style>
 #desk:before{background-image:radial-gradient(circle,color-mix(in srgb,var(--accent) 60%,var(--ink)) 1.4px,transparent 2px);opacity:.85}
 #stage.studio{width:min(94%,1700px);min-height:740px;height:100svh;padding:0;position:relative}
 .studio .intro{inset-inline-start:12%;top:49%;width:47%}
@@ -13,7 +20,7 @@ const head = `<meta name="robots" content="noindex"><link rel="stylesheet" href=
 .studio-widget{width:clamp(106px,10vw,150px);aspect-ratio:1;display:grid;align-content:space-between;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--surface);box-shadow:inset 0 1px #ffffff16}
 .studio-widget small{font:600 11px/1.3 Lato,sans-serif;letter-spacing:.02em}
 .studio-widget strong{font:600 clamp(26px,3vw,46px)/1 Manrope,sans-serif;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
-.studio-widget span{font-size:12px;line-height:1.2}.studio-date{background:var(--accent);color:#fff;border-color:color-mix(in srgb,var(--accent) 78%,#fff)}
+.studio-widget span{font-size:12px;line-height:1.2}.studio-avail{color:inherit;text-decoration:none}.studio-avail small{display:flex;align-items:center;gap:6px}.studio-avail strong{font-size:clamp(21px,2.3vw,34px);letter-spacing:-.04em}html[lang=fa] .studio-avail strong{letter-spacing:0}.studio-avail:is(:hover,:focus-visible){border-color:var(--accent)}.studio-date{background:var(--accent);color:#fff;border-color:color-mix(in srgb,var(--accent) 78%,#fff)}
 /* Coordinates are relative to the desktop canvas. */
 .studio-item{position:absolute;z-index:4;inset-inline-start:var(--start);top:var(--top);width:96px;display:grid;justify-items:center;gap:7px;padding:6px;text-align:center;line-height:1.2;font-family:inherit;font-size:14px;font-weight:700;color:var(--ink);touch-action:none;user-select:none;cursor:grab;border-radius:12px}
 .studio-item .folder-art{width:72px}
@@ -123,7 +130,8 @@ function stage({lang, intro, items, folder}) {
   ).join('');
   return `<div id="stage" class="studio" tabindex="0" aria-label="${fa?'میز کار':'Desktop canvas'}">
     <div class="studio-widgets"><div class="studio-widget studio-date"><small data-day></small><strong data-date></strong><span data-month></span></div>
-    <div class="studio-widget"><small data-local-city>${fa?'زمان شما':'Your time'}</small><strong dir="ltr" data-local-clock></strong><span data-overlap>${fa?'دورکار · سراسر جهان':'Remote · Worldwide'}</span></div></div>
+    <div class="studio-widget"><small data-local-city>${fa?'زمان شما':'Your time'}</small><strong dir="ltr" data-local-clock></strong><span data-overlap>${fa?'زمان محلی شما':'Your local time'}</span></div>
+    <a class="studio-widget studio-avail" href="#contact"><small><i class="status-dot"></i>${fa?'آماده همکاری':'Available now'}</small><strong>${fa?'دورکار':'Remote'}</strong><span>${fa?'سراسر جهان · تمام‌وقت':'Worldwide · Full-time'}</span></a></div>
     ${projects}
     <button class="studio-item" data-item="more" aria-controls="studio-drawer" aria-expanded="false" style="--folder:#7494bf;--start:81%;--top:22%;--row:3"><span class="studio-stack" aria-hidden="true">${folder.repeat(3)}</span><b>${fa?'پروژه‌های بیشتر':'More projects'}</b></button>
     <section class="studio-drawer" id="studio-drawer" hidden><header><strong>${fa?'پروژه‌های بیشتر':'More projects'}</strong><button data-close-drawer aria-label="${fa?'بستن':'Close'}">${icon('close')}</button></header><div class="studio-files">${files}</div></section>
@@ -153,7 +161,7 @@ for (const lang of ['en','fa']) {
   await mkdir(directory,{recursive:true});
   const other = lang === 'en' ? 'fa' : 'en';
   const tools = `<div class="studio-tools"><b aria-current="true">${lang==='en'?'EN':'فا'}</b><a data-lang href="/${other}/studio/" hreflang="${other}">${other==='en'?'EN':'فا'}</a><button data-theme aria-label="${lang==='en'?'Change theme':'تغییر حالت نمایش'}">${icon('sun')}</button><a class="available" href="#contact"><i></i>${lang==='en'?'Available for work':'آماده همکاری'}</a></div>`;
-  const html = renderDesk(lang,'',{head,stage, languagePath:'studio/'}).replace('</main>','</main>'+tools);
+  const html = renderDesk(lang,'',{head,stage, languagePath:'studio/'}).replace('<body>','<body>'+loader).replace('</main>','</main>'+tools);
   await writeFile(new URL('index.html',directory),html);
   const phone = new URL('phone/', directory);
   await mkdir(phone, {recursive:true});

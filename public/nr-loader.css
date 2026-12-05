@@ -1,0 +1,35 @@
+/* Studio loader: the NR monogram traces itself, fills from the bottom, then hands over to the desk entrance.
+   It only shows while html has .nr-loading, which the head script sets once per visit when the entrance
+   would play anyway (motion allowed, not paused, no deep link). Without JavaScript it never appears. */
+#nr-loader { display: none; }
+html.nr-loading { overflow: hidden; }
+html.nr-loading #nr-loader {
+  --nr-ink: var(--ink);
+  --nr-line: var(--accent);
+  position: fixed; inset: 0; z-index: 1000;
+  display: grid; place-items: center;
+  background: var(--paper);
+}
+html[data-theme=dark].nr-loading #nr-loader { --nr-line: color-mix(in srgb, var(--accent) 45%, #fff); }
+#nr-loader svg { width: clamp(64px, 9vmin, 104px); height: auto; overflow: visible; }
+
+#nr-loader .nr-fill { fill: var(--nr-ink); stroke: var(--nr-ink); stroke-width: 4; stroke-linejoin: round; }
+#nr-loader .nr-line {
+  fill: none; stroke: var(--nr-line); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round;
+  stroke-dasharray: 1 1; stroke-dashoffset: 1;
+  animation: nr-trace .95s cubic-bezier(.65, 0, .35, 1) .1s forwards, nr-fade .35s ease 1.7s forwards;
+}
+#nr-loader .nr-line.nr-counter { animation-delay: .45s, 1.7s; animation-duration: .6s, .35s; }
+#nr-loader .nr-rise { transform: translateY(112px); animation: nr-rise 1s cubic-bezier(.7, 0, .2, 1) .8s forwards; }
+/* If the page is still loading after the mark is drawn, it breathes until it can go. */
+#nr-loader .nr-mark { animation: nr-breathe 1.4s ease-in-out 2.1s infinite alternate; }
+
+html.nr-leaving #nr-loader { animation: nr-leave .5s cubic-bezier(.4, 0, .2, 1) forwards; }
+html.nr-leaving #nr-loader svg { animation: nr-lift .5s cubic-bezier(.4, 0, .2, 1) forwards; }
+
+@keyframes nr-trace { to { stroke-dashoffset: 0; } }
+@keyframes nr-fade { to { opacity: 0; } }
+@keyframes nr-rise { to { transform: none; } }
+@keyframes nr-breathe { to { opacity: .5; } }
+@keyframes nr-leave { to { opacity: 0; visibility: hidden; } }
+@keyframes nr-lift { to { transform: translateY(-8px) scale(.94); } }
