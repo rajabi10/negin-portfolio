@@ -15,7 +15,7 @@ html[data-theme=dark].nr-loading #nr-loader { --nr-line: color-mix(in srgb, var(
 
 #nr-loader .nr-fill { fill: var(--nr-ink); stroke: var(--nr-ink); stroke-width: 4; stroke-linejoin: round; }
 #nr-loader .nr-line {
-  fill: none; stroke: var(--nr-line); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round;
+  fill: none; stroke: var(--nr-line); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round;
   stroke-dasharray: 1 1; stroke-dashoffset: 1;
   animation: nr-trace .95s cubic-bezier(.65, 0, .35, 1) .1s forwards, nr-fade .35s ease 1.7s forwards;
 }
