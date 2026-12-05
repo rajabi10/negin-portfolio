@@ -69,6 +69,8 @@ html[data-theme="dark"] .pc-folder {
 .pc-sheet .pc-plate{min-height:210px;aspect-ratio:auto}
 .pc-plate img{display:block;max-width:90%;width:90%;height:100%;position:absolute;inset:0;margin:auto;object-fit:contain;padding:clamp(12px,2vw,24px);transition:transform .35s ease}
 .pc-folder:hover .pc-plate img{transform:scale(1.025)}
+.pc-plate.is-hero img{width:100%;max-width:none;padding:0;object-fit:cover;object-position:left center}
+.pc-study-head .pc-plate.is-hero{height:auto;aspect-ratio:16/9}
 .pc-print{font-weight:800;font-size:clamp(42px,6vw,96px);letter-spacing:-.095em;line-height:1;position:relative;isolation:isolate}
 .pc-plate:has(.pc-print)::before,.pc-plate:has(.pc-print)::after{content:"";position:absolute;width:75%;aspect-ratio:1;border:1px solid currentColor;opacity:.24;border-radius:50%;transform:translate(56%,-40%)}
 .pc-plate:has(.pc-print)::after{width:94%;transform:translate(47%,-32%)}

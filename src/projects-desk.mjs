@@ -39,6 +39,7 @@ const projects = [
     subtitle:both('Making scope, estimates and payment expectations explicit','شفاف کردن محدوده کار، برآورد هزینه و شرایط پرداخت'),
     summary:both('Fitters Direct connects customers with flooring professionals. In the fitter workspace, a customer’s request becomes a quote that defines the work, its price and when invoices can be issued.','فیترز دایرکت مشتریان را به نصاب‌های کف‌پوش وصل می‌کند. نصاب در پنل خود درخواست مشتری را به پیشنهاد قیمتی تبدیل می‌کند که محدوده کار، هزینه و زمان صدور صورت‌حساب را مشخص می‌کند.'),
     format:both('Case study','مطالعه موردی'),role:both('Product Designer','طراح محصول'),
+    hero:{file:both(localMedia+'fitters-direct/hero.webp',localMedia+'fitters-direct/hero-fa.webp'),alt:both('Fixed or hourly. One quote. The quote builder’s pricing choice and staged invoice schedule.','ثابت یا ساعتی، یک پیشنهاد قیمت. انتخاب روش قیمت‌گذاری و زمان‌بندی مرحله‌ای صورت‌حساب در ابزار ساخت پیشنهاد.')},
     gallery:[screen(localMedia+'fitters-direct/opening.webp','Create quote · Project details and pricing method','تنظیم پیشنهاد قیمت · جزئیات پروژه و روش قیمت‌گذاری')]},
   {slug:'fitters-customer',name:'Fitters Direct · Customer experience',cats:['B2C'],
     noun:both('Customer experience · Responsive web','تجربه مشتری · وب واکنش‌گرا'),
@@ -85,7 +86,7 @@ function status(p,t) {
   return p.candidate?t.soon:'';
 }
 export function projectsFor(lang='en') {
-  return projects.map(p=>({slug:p.slug,name:p.name,summary:p.summary[lang],categories:p.cats,cover:p.cover??p.gallery?.[0].file??'',status:status(p,labels[lang]),featured:featured.includes(p.slug),category:p.noun[lang]}));
+  return projects.map(p=>({slug:p.slug,name:p.name,summary:p.summary[lang],categories:p.cats,cover:p.hero?.file[lang]??p.cover??p.gallery?.[0].file??'',status:status(p,labels[lang]),featured:featured.includes(p.slug),category:p.noun[lang]}));
 }
 function tone(p){const [bg,fg]=colors[p.slug];return 'style="--pc-bg:'+bg+';--pc-fg:'+fg+'"';}
 function plate(p,lang){
@@ -93,6 +94,8 @@ function plate(p,lang){
     const screens = [['results','Search results','نتایج جست‌وجو'],['overview-detail','Fitter profile','پروفایل نصاب'],['service','Quote request','درخواست قیمت']];
     return '<div class="customer-journey">'+screens.map(([file,en,fa])=>'<img loading="lazy" src="'+localMedia+'fitters-customer/'+file+'.webp" alt="'+both(en,fa)[lang]+'">').join('')+'</div>';
   }
+  // A designed hero image fills the plate edge to edge.
+  if (p.hero) return '<div class="pc-plate is-hero" '+tone(p)+'><img loading="lazy" decoding="async" src="'+p.hero.file[lang]+'" alt="'+escape(p.hero.alt[lang])+'"></div>';
   const cover=p.cover??p.gallery?.[0].file;
   return '<div class="pc-plate" '+tone(p)+'>'+ (cover?'<img loading="lazy" decoding="async" src="'+cover+'" alt="'+escape(p.gallery?.[0].label[lang]??p.name)+'">':'<span class="pc-print" aria-hidden="true" dir="ltr">'+escape(p.monogram??p.name)+'</span>')+'</div>';
 }

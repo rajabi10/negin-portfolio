@@ -53,7 +53,7 @@ export function fittersSections(lang) {
       image('labour','Hourly labour, approval limit and additional costs','دستمزد ساعتی، سقف مجاز و هزینه‌های جانبی')),
     section('invoicing',t('Separating the price from the invoice schedule','تعیین زمان صدور صورت‌حساب'),
       t('After setting the price, the fitter chooses a single invoice at completion or staged billing. In the same section they set quote validity and can enter a discount, exclusions or payment terms.','پس از تعیین قیمت، نصاب بین صدور یک صورت‌حساب در پایان کار یا صدور مرحله‌ای انتخاب می‌کند. در همین بخش می‌تواند اعتبار پیشنهاد، تخفیف، موارد خارج از محدوده و شرایط پرداخت را مشخص کند.'),
-      image('stages','Hourly staged billing · Triggers and calculation rules','صورت‌حساب مرحله‌ای کار ساعتی · زمان صدور و مبنای محاسبه')+table+
+      image(t('invoicing-hero','invoicing-hero-fa'),'Staged invoices · When each invoice is created','صورت‌حساب مرحله‌ای · زمان ایجاد هر صورت‌حساب')+table+
       p('Completing a milestone creates a draft from actual unbilled hours and approved costs. The fitter can review it before sending. This depends on accurate records of hours, approvals and previous invoices so the same work is billed only once.','با پایان یک مرحله، از ساعات واقعی صورت‌حساب‌نشده و هزینه‌های تأییدشده پیش‌نویسی ساخته می‌شود که نصاب پیش از ارسال بررسی می‌کند. برای اینکه کار دوباره محاسبه نشود، ثبت دقیق ساعات، تأییدها و صورت‌حساب‌های قبلی ضروری است.')+
       image('mobile','Mobile · Each invoice stage has its own card','موبایل · هر مرحله صورت‌حساب در یک کارت مستقل','mh-full')),
     section('review',t('Bringing the offer together before sending','مرور پیشنهاد پیش از ارسال'),
