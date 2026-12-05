@@ -41,9 +41,29 @@
     }
   },4500);
 
+  const revealObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || !entry.intersectionRect.height) continue;
+      entry.target.classList.add('pc-revealed');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll('.pc-folder')
+    .forEach(element => revealObserver.observe(element));
+
   for(const study of document.querySelectorAll('[data-project-study]')) {
     const viewport = study.closest('.window-body');
     if(!viewport) continue;
+    // Each project scrolls inside its own window.
+    const chapterObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('pc-content-revealed');
+        chapterObserver.unobserve(entry.target);
+      }
+    }, {root: viewport, rootMargin: '0px 0px -24px 0px'});
+    study.querySelectorAll('.pc-study-head dl > div, .pc-study-head > .pc-plate, [data-study-section] > *, .pc-next')
+      .forEach(element => chapterObserver.observe(element));
     const track = study.querySelector('.pc-reading');
     const nav = [...study.querySelectorAll('[data-study-jump]')];
     const sections = [...study.querySelectorAll('[data-study-section]')];

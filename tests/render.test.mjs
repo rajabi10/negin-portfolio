@@ -11,7 +11,7 @@ test('English and Persian render complete, crawlable content with matching proje
     assert.ok(html.includes(`lang="${lang}" dir="${lang === 'fa' ? 'rtl' : 'ltr'}"`));
     assert.ok(html.includes(copy[lang].aboutRoles[0].bio));
     assert.equal((html.match(/class="desk-folder /g) || []).length, 5);
-    assert.equal((html.match(/data-project-cats=/g) || []).length, 15);
+    assert.equal((html.match(/data-project-cats=/g) || []).length, 17);
     assert.ok(html.includes('data-project-filter="Fintech"'));
     assert.ok(html.includes('data-window="case-fitters-direct"'));
     for (const project of projects) assert.ok(html.includes(`/${lang}/work/${project.slug}/original/`));

@@ -1,3 +1,7 @@
+import { customerSections } from './fitters-customer.mjs';
+import { fittersSections } from './fitters-study.mjs';
+import { lingomasterSections } from './lingomaster-study.mjs';
+import { reeraSections } from './reera-study.mjs';
 import { ariaCharkhSections } from './aria-charkh-showcase.mjs';
 import { greenticketSections } from './greenticket-showcase.mjs';
 import { nemadeshahrSections } from './nemadeshahr-showcase.mjs';
@@ -11,10 +15,10 @@ import { projects as published } from './content.mjs';
 const featured = ['paysr', 'fitters-direct', 'porsanto', 'hesabdari', 'coursera'];
 const filters = ['B2B', 'B2C', 'C2C', 'Fintech', 'Cloud', 'E-commerce'];
 const colors = {
-  paysr: ['#201d48', '#c9bcff'], 'fitters-direct': ['#dcebdc', '#174d36'],
+  'fitters-customer': ['#e1ede5', '#22573c'], paysr: ['#201d48', '#c9bcff'], 'fitters-direct': ['#dcebdc', '#174d36'],
   porsanto: ['#e7e3f7', '#494067'], hesabdari: ['#ddedee', '#18504e'],
   coursera: ['#e0ecfc', '#183d78'], bimehbazar: ['#efe7da', '#695332'],
-  goldtravel: ['#e0eff7', '#26506c'], reera: ['#feecd2', '#72391b'],
+  lingomaster: ['#e7f0fa', '#255282'], goldtravel: ['#e0eff7', '#26506c'], reera: ['#feecd2', '#72391b'],
   greenticket: ['#d1eab6', '#1d502d'], nemadeshahr: ['#e9e4d9', '#43372a'],
   mahoor: ['#ece2fb', '#4a3272'], parsia: ['#d8e4f0', '#284462'],
   'aria-charkh': ['#ffe0d6', '#7d3423'], 'novin-cloud': ['#d8edfa', '#214e71'],
@@ -30,9 +34,18 @@ const both = (en, fa) => ({en, fa});
 const screen = (file, en, fa) => ({file, label: both(en, fa)});
 const projects = [
   {slug:'paysr', name:'paySR', cats:['B2B','Fintech'], noun:both('Payment orchestration','مدیریت پرداخت'), summary:both('Merchant and admin tools for routing payments, monitoring transactions, and reviewing risk.','ابزارهای پذیرنده و ادمین برای مسیریابی پرداخت، پایش تراکنش‌ها و بررسی ریسک.'), candidate:true, nda:true, monogram:'paySR'},
-  {slug:'fitters-direct',name:'Fitters Direct',cats:['B2B','B2C'],noun:both('Flooring marketplace','بازار خدمات کف‌پوش'), summary:both('A shared project brief helps homeowners compare fitters and request quotes for flooring work.','صاحبان خانه با ثبت جزئیات پروژه می‌توانند نصاب‌ها را مقایسه کنند و برای اجرای کف‌پوش استعلام قیمت بگیرند.'),candidate:true, gallery:[
-    screen(localMedia+'fitters-project.jpg','Comparing fitters within a project','مقایسه نصاب‌ها در صفحه پروژه'),
-    screen(localMedia+'fitters-flow.jpg','Editing the flooring brief before requesting quotes','ویرایش مشخصات پروژه پیش از استعلام قیمت')]},
+  {slug:'fitters-direct',name:'Fitters Direct',cats:['B2B','B2C'],
+    noun:both('Professional services marketplace · Fitter workspace','بازار خدمات تخصصی · پنل نصاب'),
+    subtitle:both('Making scope, estimates and payment expectations explicit','شفاف کردن محدوده کار، برآورد هزینه و شرایط پرداخت'),
+    summary:both('Fitters Direct connects customers with flooring professionals. In the fitter workspace, a customer’s request becomes a quote that defines the work, its price and when invoices can be issued.','فیترز دایرکت مشتریان را به نصاب‌های کف‌پوش وصل می‌کند. نصاب در پنل خود درخواست مشتری را به پیشنهاد قیمتی تبدیل می‌کند که محدوده کار، هزینه و زمان صدور صورت‌حساب را مشخص می‌کند.'),
+    format:both('Case study','مطالعه موردی'),role:both('Product Designer','طراح محصول'),
+    gallery:[screen(localMedia+'fitters-direct/opening.webp','Create quote · Project details and pricing method','تنظیم پیشنهاد قیمت · جزئیات پروژه و روش قیمت‌گذاری')]},
+  {slug:'fitters-customer',name:'Fitters Direct · Customer experience',cats:['B2C'],
+    noun:both('Customer experience · Responsive web','تجربه مشتری · وب واکنش‌گرا'),
+    subtitle:both('Helping customers find a fitter and explain their project','یافتن نصاب و شرح پروژه از نگاه مشتری'),
+    summary:both('I designed the customer experience across fitter discovery, profiles and a guided quote request. The aim was to give customers enough information to make an informed enquiry while collecting useful project context for the fitter.','مسیر پیدا کردن نصاب، بررسی پروفایل و درخواست گام‌به‌گام قیمت را طراحی کردم تا مشتری بتواند آگاهانه استعلام بگیرد و نصاب اطلاعات اولیه لازم برای بررسی پروژه را داشته باشد.'),
+    role:both('Product Designer','طراح محصول'),format:both('Case study','مطالعه موردی'),
+    gallery:[screen(localMedia+'fitters-customer/overview-detail.webp','Fitter profile overview','معرفی نصاب')]},
   ...['porsanto','hesabdari','coursera','bimehbazar','goldtravel'].map(slug => {
     const p = published.find(item=>item.slug===slug);
     return {slug, name:p.name, cats:categories[slug], noun:both(p.en.category,p.fa.category), summary:both(p.en.description,p.fa.description), cover:'/assets/'+p.image, original:p};
@@ -40,7 +53,12 @@ const projects = [
   {slug:'parsia', name:'Parsia / A.P.T.R.', cats:['B2B'], noun:both('Renewable energy & industrial solutions','انرژی‌های تجدیدپذیر و راهکارهای صنعتی'), summary:both('A corporate website helping prospective business clients explore renewable-energy solutions and industrial services, review project experience, and request a consultation.','وب‌سایتی شرکتی که به مشتریان سازمانی کمک می‌کند راهکارهای انرژی تجدیدپذیر و خدمات صنعتی را بشناسند، پروژه‌های پیشین را بررسی کنند و درخواست مشاوره بدهند.'),gallery:[
     screen(localMedia+'parsia-landing.jpg','Parsia Engineering’s landing page and project directory','صفحه نخست پارسیا و فهرست پروژه‌های مهندسی'),
     screen(localMedia+'parsia-projects.jpg','Project and service pages across the engineering website','صفحات خدمات و پروژه‌های مهندسی پارسیا')]},
-  {slug:'reera',name:'Reera',cats:['C2C'],noun:both('Peer-to-peer marketplace','بازار مصرف‌کننده به مصرف‌کننده'),summary:both('A consumer-to-consumer marketplace design.','طراحی یک بازار آنلاین برای معامله میان کاربران.'),candidate:true,monogram:'Reera'},
+  {slug:'lingomaster', name:'Lingomaster', cats:['B2C'], noun:both('EdTech','فناوری آموزشی'),
+    subtitle:both('From choosing a tutor to managing lessons','از انتخاب مدرس تا مدیریت جلسات'),
+    summary:both('Lingomaster is an English-learning platform intended for a Chinese audience. It connects tutor discovery, lesson reservations, assessments, learning resources and student class management.','لینگومستر پلتفرمی برای یادگیری انگلیسی است که برای مخاطبان چینی طراحی شده است. زبان‌آموزان می‌توانند مدرس پیدا کنند، کلاس رزرو کنند و به آزمون‌ها، منابع آموزشی و سوابق جلسات خود دسترسی داشته باشند.'),
+    format:both('Case study','مطالعه موردی'), role:both('UI/UX Designer · Shared project ownership','طراح رابط و تجربه کاربری · مسئولیت مشترک پروژه'),
+    gallery:[screen(localMedia+'lingomaster/profile-overview.webp','Tutor introduction and booking choices','معرفی مدرس و گزینه‌های رزرو کلاس')]},
+  {slug:'reera',name:'Reera',cats:['C2C'],noun:both('Classifieds marketplace','بازار آگهی‌های آنلاین'),subtitle:both('Designing the journey from creating a listing to making an enquiry','طراحی مسیر از ثبت آگهی تا درخواست اطلاعات'),summary:both('A desktop and mobile property-listing journey within a multi-category marketplace, from entering the details to evaluating a property and managing the listing.','مسیر ثبت و بررسی آگهی ملک در یک بازار چنددسته‌ای، از وارد کردن اطلاعات تا بررسی ملک و مدیریت آگهی در دسکتاپ و موبایل.'),format:both('Case study','مطالعه موردی'),role:both('UI/UX design','طراحی رابط و تجربه کاربری'),gallery:[screen(localMedia+'reera/overview.webp','Property photos, price and enquiry action','تصاویر ملک، قیمت و گزینه تماس')]},
   {slug:'greenticket',name:'Greenticket',cats:['B2C'],noun:both('Lottery-registration service','خدمات ثبت‌نام لاتاری'),subtitle:both('A required registration journey, with room to review','ثبت‌نام با اطلاعات الزامی و فرصت بازبینی'),summary:both('A registration experience for individual and family applicants, organizing personal information, required uploads, and confirmation across desktop and mobile.','تجربه ثبت‌نام فردی و خانوادگی که ورود اطلاعات شخصی، بارگذاری مدارک لازم و تأیید نهایی را در دسکتاپ و موبایل سامان می‌دهد.'),format:both('UI/UX Showcase','نمایش طراحی رابط و تجربه کاربری'),role:null,gallery:[screen(localMedia+'greenticket/opening.webp','Individual registration summary with edit action and fictional applicant details','خلاصه ثبت‌نام فردی با اطلاعات فرضی و گزینه ویرایش')]},
   {slug:'nemadeshahr',name:'Nemadeshahr',cats:['B2B'],noun:both('Urban design & fabrication','طراحی و ساخت المان‌های شهری'),subtitle:both('From inspiration to a project enquiry','از ایده تا درخواست اجرای پروژه'),summary:both('A portfolio-led website presenting urban sculptures, landmarks, and decorative installations, with a path from viewing completed work to requesting a similar project.','وب‌سایتی برای معرفی مجسمه‌ها، نشانه‌های شهری و آثار تزئینی که از دیدن نمونه‌کارها به درخواست اجرای پروژه‌ای مشابه می‌رسد.'),format:both('UI/UX Showcase','نمایش طراحی رابط و تجربه کاربری'),role:null,gallery:[screen(localMedia+'nemadeshahr/hero.webp','Urban sculptures on the Nemadeshahr homepage','المان‌های شهری در صفحه نخست نمادشهر')]},
   {slug:'mahoor',name:'Mahoor Carpet',cats:['B2B','B2C'],noun:both('Bilingual website · Product catalogue','وب‌سایت دوزبانه · کاتالوگ محصولات'),summary:both('A bilingual website for a carpet manufacturer and exporter, combining brand storytelling with product exploration, detailed specifications, and customer and partnership enquiries.','وب‌سایتی دوزبانه برای یک تولیدکننده و صادرکننده فرش که روایت برند، مرور محصولات و مشخصات فنی را در کنار درخواست‌های مشتریان و شرکای تجاری قرار می‌دهد.'),role:both('Lead UI/UX Designer','طراح ارشد رابط و تجربه کاربری'),gallery:[screen(localMedia+'mahoor/hero.webp','Mahoor Carpet’s English homepage','صفحه نخست انگلیسی فرش ماهور')]},
@@ -58,6 +76,9 @@ function category(c, lang) {
   return lang==='fa'?({'Fintech':'فین‌تک','Cloud':'ابر','E-commerce':'تجارت الکترونیک'}[c]??c):c;
 }
 function status(p,t) {
+  if(['fitters-direct','fitters-customer'].includes(p.slug)) return t===labels.fa?'در حال توسعه و آزمون':'In development · Testing underway';
+  if(p.slug==='lingomaster') return t===labels.fa?'طراحی تکمیل شده · تا جایی که می‌دانیم منتشر نشده':'Design completed · Unlaunched to our knowledge';
+  if(p.slug==='reera') return both('Design stage · Unlaunched','مرحله طراحی · منتشرنشده')[t===labels.fa?'fa':'en'];
   if(p.nda) return 'NDA';
   if(p.slug==='bimehbazar') return t.concept;
   if(p.slug==='porsanto') return t.unlaunched;
@@ -68,12 +89,21 @@ export function projectsFor(lang='en') {
 }
 function tone(p){const [bg,fg]=colors[p.slug];return 'style="--pc-bg:'+bg+';--pc-fg:'+fg+'"';}
 function plate(p,lang){
+  if (p.slug === 'fitters-customer') {
+    const screens = [['results','Search results','نتایج جست‌وجو'],['overview-detail','Fitter profile','پروفایل نصاب'],['service','Quote request','درخواست قیمت']];
+    return '<div class="customer-journey">'+screens.map(([file,en,fa])=>'<img loading="lazy" src="'+localMedia+'fitters-customer/'+file+'.webp" alt="'+both(en,fa)[lang]+'">').join('')+'</div>';
+  }
   const cover=p.cover??p.gallery?.[0].file;
   return '<div class="pc-plate" '+tone(p)+'>'+ (cover?'<img loading="lazy" decoding="async" src="'+cover+'" alt="'+escape(p.gallery?.[0].label[lang]??p.name)+'">':'<span class="pc-print" aria-hidden="true" dir="ltr">'+escape(p.monogram??p.name)+'</span>')+'</div>';
 }
+function folderTab(p,index,lang) {
+  const number = num(index + 1,lang).padStart(2,lang === 'fa' ? '۰' : '0');
+  const badge = p.nda ? '<small class="pc-tab-nda" dir="ltr"><i aria-hidden="true">🔒</i> NDA</small>' : '';
+  return '<div class="pc-tab"><span>'+number+'</span><bdi>'+escape(p.name)+'</bdi>'+badge+'</div>';
+}
 export function renderCatalog(lang='en'){
   const t=labels[lang];
-  const cards=projects.map((p,i)=>'<article class="pc-folder" data-project-cats="'+p.cats.join(' ')+'"><div class="pc-tab"><span>'+num(i+1,lang).padStart(2,lang==='fa'?'۰':'0')+'</span> '+escape(p.name)+'</div><div class="pc-sheet"><div class="pc-copy"><p class="pc-kicker">'+escape(p.noun[lang])+'</p><h3>'+escape(p.original?.[lang].title??p.name)+'</h3><p>'+escape(p.summary[lang])+'</p><div class="pc-tags">'+p.cats.map(c=>'<span data-category="'+escape(c)+'">'+category(c,lang)+'</span>').join('')+(status(p,t)?'<span>'+status(p,t)+'</span>':'')+'</div><a class="pc-cta" href="#case-'+p.slug+'">'+(p.original?t.case:p.gallery?.length?(p.format?.[lang]??t.show):t.open)+''+icon('external')+'</a></div>'+plate(p,lang)+'</div></article>').join('');
+  const cards=projects.map((p,i)=>'<article class="pc-folder" data-project-cats="'+p.cats.join(' ')+'">'+folderTab(p,i,lang)+'<div class="pc-sheet"><div class="pc-copy"><p class="pc-kicker">'+escape(p.noun[lang])+'</p><h3>'+escape(p.original?.[lang].title??p.name)+'</h3><p>'+escape(p.summary[lang])+'</p><div class="pc-tags">'+p.cats.map(c=>'<span data-category="'+escape(c)+'">'+category(c,lang)+'</span>').join('')+(status(p,t)?'<span>'+status(p,t)+'</span>':'')+'</div><a class="pc-cta" href="#case-'+p.slug+'">'+(p.original?t.case:p.gallery?.length?(p.format?.[lang]??t.show):t.open)+''+icon('external')+'</a></div>'+plate(p,lang)+'</div></article>').join('');
   return '<div class="pc-catalog"><header class="pc-catalog-heading"><h2>'+t.collection+'</h2><span data-project-count aria-live="polite">'+num(projects.length,lang)+' '+t.results+'</span></header><div class="pc-filters" role="group" aria-label="'+t.group+'">'+['all',...filters].map(c=>'<button type="button" data-project-filter="'+c+'" aria-pressed="'+(c==='all')+'">'+(c==='all'?t.all:category(c,lang))+'<sup>'+num(c==='all'?projects.length:projects.filter(p=>p.cats.includes(c)).length,lang)+'</sup></button>').join('')+'</div><div class="pc-stack">'+cards+'</div></div>';
 }
 
@@ -165,6 +195,10 @@ function parsiaFigures(key, lang) {
 }
 function sectionsFor(p,lang) {
   const t=labels[lang];
+  if (p.slug === 'fitters-customer') return customerSections(lang);
+  if (p.slug === 'fitters-direct') return fittersSections(lang);
+  if (p.slug === 'lingomaster') return lingomasterSections(lang);
+  if (p.slug === 'reera') return reeraSections(lang);
   if (p.slug === 'aria-charkh') return ariaCharkhSections(lang);
   if (p.slug === 'greenticket') return greenticketSections(lang);
   if (p.slug === 'nemadeshahr') return nemadeshahrSections(lang);
@@ -187,7 +221,6 @@ function sectionsFor(p,lang) {
   }
   if(views)sections.push(['screens',gallery(views,lang)]);
   else sections.push(['screens','<p class="pc-note">'+(p.nda?t.conf:t.pending)+'</p>']);
-  if(p.slug==='fitters-direct')sections.push(['outcome','<p>'+both('Homeowners can review a project’s scope, update their requirements, and contact fitters from the same project workspace.','صاحبان خانه می‌توانند جزئیات پروژه را مرور کنند، نیازهایشان را تغییر دهند و از همان صفحه با نصاب‌ها ارتباط بگیرند.')[lang]+'</p>']);
   const outcome=sections.findIndex(([key])=>key==='outcome');
   if(outcome>=0)sections.push(...sections.splice(outcome,1));
   return sections.map(([key,html])=>({key,title:t[key],html}));
@@ -200,7 +233,8 @@ const details = {
   goldtravel: [both('Negin Rajabi and Mahsa Motarjemi','نگین رجبی و مهسا مترجمی'), both('June 2024','ژوئن ۲۰۲۴')]
 };
 function projectDetails(p,lang){
-  if(['mahoor','cloud','novin-cloud','nemadeshahr','greenticket','aria-charkh'].includes(p.slug))return '<div><dt>'+both('Languages','زبان‌ها')[lang]+'</dt><dd>'+(p.slug!=='mahoor'?both('Persian / RTL','فارسی / راست‌به‌چپ'):both('English / Persian','انگلیسی / فارسی'))[lang]+'</dd></div><div><dt>'+both('Platform','پلتفرم')[lang]+'</dt><dd>'+(p.slug==='nemadeshahr'?both('Desktop','دسکتاپ'):both('Desktop / Mobile','دسکتاپ / موبایل'))[lang]+'</dd></div>';
+  if(p.slug==='lingomaster') return '<div><dt>'+both('Platform','پلتفرم')[lang]+'</dt><dd>'+both('Desktop / Mobile','دسکتاپ / موبایل')[lang]+'</dd></div>';
+  if(['mahoor','cloud','novin-cloud','nemadeshahr','greenticket','aria-charkh','reera'].includes(p.slug))return '<div><dt>'+both('Languages','زبان‌ها')[lang]+'</dt><dd>'+(p.slug!=='mahoor'?both('Persian / RTL','فارسی / راست‌به‌چپ'):both('English / Persian','انگلیسی / فارسی'))[lang]+'</dd></div><div><dt>'+both('Platform','پلتفرم')[lang]+'</dt><dd>'+(p.slug==='nemadeshahr'?both('Desktop','دسکتاپ'):both('Desktop / Mobile','دسکتاپ / موبایل'))[lang]+'</dd></div>';
   if(!details[p.slug])return '';
   const [team,spec]=details[p.slug];
   const label=p.slug==='bimehbazar'?both('Scope','محدوده طراحی'):both('Timeline','زمان');
@@ -212,6 +246,6 @@ export function renderProject(lang,slug) {
   const t=labels[lang], sections=sectionsFor(p,lang),index=projects.indexOf(p), next=projects[(index+1)%projects.length];
   const cardTitle=p.original?.[lang].title??p.name;
   const id=key=>'study-'+p.slug+'-'+key;
-  const toc=sections.map(s=>'<button type="button" data-study-jump="'+id(s.key)+'">'+escape(s.title)+'</button>').join('');
-  return '<article class="pc-study" data-project-study><div class="pc-reading" role="progressbar" aria-label="'+t.progress+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><header class="pc-study-head"><p class="pc-kicker">'+p.noun[lang]+'</p><h2>'+escape(cardTitle)+'</h2>'+(p.subtitle?'<h3>'+escape(p.subtitle[lang])+'</h3>':'')+'<p>'+escape(p.summary[lang])+'</p><div class="pc-tags">'+p.cats.map(c=>'<span data-category="'+escape(c)+'">'+category(c,lang)+'</span>').join('')+(status(p,t)?'<span>'+status(p,t)+'</span>':'')+(p.nda?'<span>'+t.soon+'</span>':'')+'</div><dl><div><dt>'+t.format+'</dt><dd>'+(p.original?t.case:p.gallery?.length?(p.format?.[lang]??t.show):t.overview)+'</dd></div>'+(p.role===null?'':'<div><dt>'+t.role+'</dt><dd>'+escape(p.original?.[lang].focus??p.role?.[lang]??(p.slug==='parsia'?both('UI/UX Designer','طراح رابط و تجربه کاربری')[lang]:t.creditrole))+'</dd></div>')+projectDetails(p,lang)+'</dl>'+plate(p,lang)+'</header><div class="pc-article-layout"><aside class="pc-toc" aria-label="'+t.menu+'"><strong>'+t.menu+'</strong>'+toc+'</aside><div class="pc-chapters">'+sections.map((s,i)=>'<section id="'+id(s.key)+'" data-study-section><div class="pc-section-head"><small>'+num(i+1,lang).padStart(2,lang==='fa'?'۰':'0')+'</small><h3>'+s.title+'</h3></div>'+s.html+'</section>').join('')+(p.original?'<a class="pc-archive" href="/'+lang+'/work/'+slug+'/original/">'+t.archive+' ↗</a>':'')+'</div></div><a class="pc-next" href="#case-'+next.slug+'"><small>'+t.next+'</small><bdi>'+escape(next.name)+'</bdi><span aria-hidden="true">↗</span></a></article>';
+  const toc=sections.map(s=>'<button type="button" data-study-jump="'+id(s.key)+'">'+escape(s.tabLabel ?? s.title)+'</button>').join('');
+  return '<article class="pc-study" data-project-study><div class="pc-reading" role="progressbar" aria-label="'+t.progress+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><header class="pc-study-head">'+folderTab(p,index,lang)+'<h2>'+escape(cardTitle)+'</h2>'+(p.subtitle?'<h3>'+escape(p.subtitle[lang])+'</h3>':'')+'<p>'+escape(p.summary[lang])+'</p><div class="pc-tags">'+p.cats.map(c=>'<span data-category="'+escape(c)+'">'+category(c,lang)+'</span>').join('')+(status(p,t)?'<span>'+status(p,t)+'</span>':'')+(p.nda?'<span>'+t.soon+'</span>':'')+'</div><h3 class="pc-details-label">'+both('Project details','جزئیات پروژه')[lang]+'</h3><dl><div><dt>'+t.format+'</dt><dd>'+(p.original?t.case:p.gallery?.length?(p.format?.[lang]??t.show):t.overview)+'</dd></div>'+(p.role===null?'':'<div><dt>'+t.role+'</dt><dd>'+escape(p.original?.[lang].focus??p.role?.[lang]??(p.slug==='parsia'?both('UI/UX Designer','طراح رابط و تجربه کاربری')[lang]:t.creditrole))+'</dd></div>')+projectDetails(p,lang)+'</dl>'+plate(p,lang)+'</header><div class="pc-article-layout"><aside class="pc-toc" aria-label="'+t.menu+'"><strong>'+t.menu+'</strong>'+toc+'</aside><div class="pc-chapters">'+sections.map((s,i)=>'<section id="'+id(s.key)+'" data-study-section><div class="pc-section-head"><small>'+num(i+1,lang).padStart(2,lang==='fa'?'۰':'0')+'</small><h3>'+s.title+'</h3></div>'+s.html+'</section>').join('')+(p.original?'<a class="pc-archive" href="/'+lang+'/work/'+slug+'/original/">'+t.archive+' ↗</a>':'')+'</div></div><a class="pc-next" href="#case-'+next.slug+'"><small>'+t.next+'</small><bdi>'+escape(next.name)+'</bdi><span aria-hidden="true">↗</span></a></article>';
 }

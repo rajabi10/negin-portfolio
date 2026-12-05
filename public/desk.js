@@ -186,6 +186,7 @@
       else old.hidden = true;
     }
     document.body.classList.toggle('window-open', Boolean(pane));
+    document.body.classList.toggle('projects-open', underlying(next) === 'work');
     if (shade) shade.hidden = !pane;
     desk.inert = Boolean(pane);
     if (pane) {
@@ -223,6 +224,7 @@
     if (route === 'desk') returnFocus = folder || source || document.activeElement;
     const url = new URL(location.href);
     if (/^\/(?:(?:en|fa)\/)?work\//.test(url.pathname)) url.pathname = '/' + root.lang + '/';
+    url.searchParams.delete('project');
     url.hash = next === 'desk' ? '' : next;
     history.pushState(null, '', url);
     setRoute(next);

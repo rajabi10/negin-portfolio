@@ -11,12 +11,14 @@ const folder = '<i class="folder-art" aria-hidden="true"><i></i></i>';
 const folderColors = {
   paysr: '#347fe6',
   'fitters-direct': '#29b77c',
+  'fitters-customer': '#7f965c',
   porsanto: '#df884b',
   hesabdari: '#d45e68',
   coursera: '#d9ac42',
   bimehbazar: '#ac497c',
   goldtravel: '#e6c495',
   parsia: '#977056',
+  lingomaster: '#469eab',
   reera: '#8a69af',
   greenticket: '#9caf48',
   nemadeshahr: '#258f95',
@@ -42,7 +44,7 @@ export function renderDesk(lang, initial = '', preview) {
   const role = l('Product Designer at <b>Flooring Surgeons</b> and <b>Ronexer</b>.','طراح محصول در <b>Flooring Surgeons</b> و <b>Ronexer</b>.');
   const langLink = `<a data-lang href="/${fa?'en':'fa'}/${preview?.languagePath || ''}" hreflang="${fa?'en':'fa'}" aria-label="${l('Switch to Persian','Switch to English')}">${icon('globe')}<b>${fa?'EN':'فا'}</b></a>`;
   const socials = ['LinkedIn','Instagram','Google Scholar','Telegram'].map((name,i)=>`<a data-network="${name}" href="${profileUrls[i]}" target="_blank" rel="noopener"><i aria-hidden="true">${[icon('linkedin'),icon('instagram'),icon('scholar'),icon('telegram')][i]}</i><span><b>${name}</b><small>${[l('Work history & posts','سوابق و نوشته‌ها'),l('Design shots','نمونه طراحی‌ها'),l('Publications','مقالات'),l('Message me','ارسال پیام')][i]}</small></span><em>↗</em></a>`).join('');
-  const win = (key,title,body) => `<section class="window" data-window="${key}" id="${key}" aria-label="${escape(title)}" tabindex="-1" hidden><div class="titlebar" data-titlebar><div class="traffic"><button data-close aria-label="${l('Close','بستن')}"><span>×</span></button><button data-min aria-label="${l('Minimise','کوچک کردن')}"><span>−</span></button><button data-max aria-label="${l('Full screen','تمام‌صفحه')}"><span>⤢</span></button></div><a class="home-return" href="#desk">${l('‹ Home','خانه ›')}</a>${breadcrumb(lang,key,title)}</div><div class="window-body">${body}</div></section>`;
+  const win = (key,title,body) => `<section class="window" data-window="${key}" id="${key}" aria-label="${escape(title)}" tabindex="-1" hidden><div class="titlebar" data-titlebar><div class="traffic"><button data-close aria-label="${l('Close','بستن')}"><span>×</span></button><button data-min aria-label="${l('Minimise','کوچک کردن')}"><span>−</span></button><button data-max aria-label="${l('Full screen','تمام‌صفحه')}"><span>⤢</span></button></div><a class="home-return" href="#${key.startsWith('case-') ? 'work' : 'desk'}">${key.startsWith('case-') ? l('← Projects','← پروژه‌ها') : key === 'work' ? l('← Home','← خانه') : l('‹ Home','خانه ›')}</a>${breadcrumb(lang,key,title)}</div><div class="window-body">${body}</div></section>`;
   const windows = win('work',`~/work — ${items.length} ${l('folders','پوشه')}`,renderCatalog(lang)) + ['about','experience','contact'].map(key=>win(key,labels[key],renderSection(lang,key) + (key === 'about' ? `<div class="desk-options"><button data-motion aria-pressed="false">${icon('pause')}${l('Pause animations','توقف حرکت‌ها')}</button></div>` : ''))).join('') + items.map(p=>win('case-'+p.slug,p.name,renderProject(lang,p.slug))).join('');
   const dockKey = key => link(key,icon(key)+`<span class="tip">${labels[key]}</span>`,'dock-key');
   const intro = `<div class="intro"><div class="hello"><span>${l('Hey, I’m <b>Negin</b>','سلام، من <b>نگینم</b>')}</span>${available}</div><h1><span>${l('PRODUCT','طراح')}</span><span>${l('DESIGNER','محصول')}</span></h1><p>${l('I design complex B2B products, turning business rules into clear workflows.','محصولات B2B طراحی می‌کنم و قوانین پیچیده کسب‌وکار را به مسیرهایی روشن برای کاربران تبدیل می‌کنم.')}</p><div class="chips"><span data-category="B2B">B2B</span><span data-category="Fintech">${l('Fintech','فین‌تک')}</span><span data-category="Design systems">${l('Design systems','سیستم طراحی')}</span></div></div>`;
