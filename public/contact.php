@@ -107,13 +107,11 @@ $password = getenv('PORTFOLIO_SMTP_PASSWORD') ?: '';
 $recipient = getenv('PORTFOLIO_INBOX') ?: '';
 $smtp = $password && filter_var($user, FILTER_VALIDATE_EMAIL) && filter_var($recipient, FILTER_VALIDATE_EMAIL) && filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME);
 if (!$smtp) {
-    // Without SMTP settings, hand the message to the server's own mail system.
-    // The sender is the site's mailbox, so SPF and DKIM for the domain apply.
+    // Without SMTP settings, hand the message to the server's own mail system on localhost.
+    // PHP's mail() reports success on this host but the message never arrives.
+    $host = 'localhost';
     $user = 'info@neginrajabi.com';
     $recipient = 'negin171378@gmail.com, info@neginrajabi.com';
-    if (!function_exists('mail')) {
-        reply(503, false, 'Email delivery is unavailable. Please use the email link on the contact page.', 'ارسال پیام در دسترس نیست. لطفاً از لینک ایمیل صفحه ارتباط استفاده کنید.');
-    }
 }
 $body = "From: $name <$email>\nPhone: $phone\nSubject: $subject\n\n$message";
 $domain = substr(strrchr($user, '@'), 1);
@@ -123,23 +121,22 @@ $encoded = chunk_split(base64_encode($body), 76, "\r\n");
 
 try {
     if (!takeSlot()) reply(429, false, 'Please try again later.', 'لطفاً کمی بعد دوباره تلاش کنید.');
-    if (!$smtp) {
-        // No envelope-sender argument: hosts that disable escapeshellcmd reject it.
-        if (!mail($recipient, 'Portfolio enquiry', $encoded, implode("\r\n", $headers))) throw new RuntimeException('Mail unavailable');
-        reply(200, true, 'Message sent. Thank you!', 'پیام شما ارسال شد. ممنونم!');
-    }
     $tls = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true, 'peer_name' => $host]]);
-    $socket = stream_socket_client('tls://' . $host . ':465', $errno, $error, 8, STREAM_CLIENT_CONNECT, $tls);
+    $socket = $smtp
+        ? stream_socket_client('tls://' . $host . ':465', $errno, $error, 8, STREAM_CLIENT_CONNECT, $tls)
+        : stream_socket_client('tcp://localhost:25', $errno, $error, 8);
     if (!$socket) throw new RuntimeException('Mail server unavailable');
     try {
         stream_set_timeout($socket, 10);
         expectCode($socket, [220]);
         command($socket, 'EHLO ' . $domain, [250]);
-        command($socket, 'AUTH LOGIN', [334]);
-        command($socket, base64_encode($user), [334]);
-        command($socket, base64_encode($password), [235]);
+        if ($smtp) {
+            command($socket, 'AUTH LOGIN', [334]);
+            command($socket, base64_encode($user), [334]);
+            command($socket, base64_encode($password), [235]);
+        }
         command($socket, 'MAIL FROM:<' . $user . '>', [250]);
-        command($socket, 'RCPT TO:<' . $recipient . '>', [250, 251]);
+        foreach (explode(', ', $recipient) as $to) command($socket, 'RCPT TO:<' . $to . '>', [250, 251]);
         command($socket, 'DATA', [354]);
         command($socket, implode("\r\n", array_merge($headers, ["To: $recipient", 'Subject: Portfolio enquiry'])) . "\r\n\r\n" . $encoded . '.', [250]);
     } finally { fclose($socket); }
