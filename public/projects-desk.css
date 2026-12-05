@@ -285,10 +285,9 @@ html:not([data-theme=dark]) .pc-tags span {
   }
   .pc-tab-nda {
     display:inline-flex; align-items:center; gap:3px; flex:none;
-    padding:4px 7px; border-radius:999px; background:#fafafa; color:#222;
+    padding:4px 7px; border-radius:999px;
     font-size:.6875rem; font-weight:700; line-height:1.25;
   }
-  .pc-tab-nda i { font-style:normal }
   .pc-study-head h2 { font-size:clamp(1.875rem,6vw,2.5rem); line-height:1.12 }
   .pc-study-head > h3:not(.pc-details-label) { font-size:1.125rem; line-height:1.4; margin-block:8px }
   .pc-chapters p, .pc-study-head > p { font-size:1rem; line-height:1.6 }

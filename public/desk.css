@@ -168,7 +168,7 @@ html:not([data-theme=dark]) #dock .dock-key {
 }
 html:not([data-theme=dark]) #dock .dock-key[data-active] { box-shadow:inset 0 0 0 1px #17171740,0 2px 4px #17171717 }
 
-html[data-theme=dark] :is(.pc-tags span, .chips span, .available, .nda, .mobile-projects button .mobile-nda) {
+html[data-theme=dark] :is(.pc-tags span:not(.pc-nda), .chips span, .available) {
   color: var(--badge-tone, #cab596);
   background: color-mix(in srgb, var(--badge-tone, #cab596) 13%, #191a1c);
   border-color: color-mix(in srgb, var(--badge-tone, #cab596) 24%, #191a1c);
@@ -201,3 +201,31 @@ html[data-theme=dark] .chips span::before { background: currentColor; opacity: .
     display:inline-flex; align-items:center; position:static; min-height:44px; padding:0 4px;
   }
 }
+
+/* Light mode: category badges get their own tone, as in dark mode. */
+html:not([data-theme=dark]) :is(.pc-tags span:not(.pc-nda), .chips span, .available) {
+  color: var(--badge-ink, #6b5634);
+  background: color-mix(in srgb, var(--badge-ink, #6b5634) 9%, #fff);
+  border-color: color-mix(in srgb, var(--badge-ink, #6b5634) 22%, #fff);
+}
+html:not([data-theme=dark]) {
+  & .available { --badge-ink: #2f7044; }
+  & [data-category="Design systems"] { --badge-ink: #6a4b8c; }
+  & [data-category="B2B"] { --badge-ink: #2e5d93; }
+  & [data-category="B2C"] { --badge-ink: #1f6e66; }
+  & [data-category="C2C"] { --badge-ink: #5b6626; }
+  & [data-category="Fintech"] { --badge-ink: #2f7044; }
+  & [data-category="Cloud"] { --badge-ink: #276a89; }
+  & [data-category="E-commerce"] { --badge-ink: #7a4a83; }
+}
+html:not([data-theme=dark]) .chips span::before { background: currentColor; opacity: .72; }
+
+/* NDA: a solid badge with a lock, in both themes. */
+:is(.pc-nda, .nda, .mobile-projects button .mobile-nda) { display: inline-flex; align-items: center; gap: 4px }
+html:not([data-theme=dark]) :is(.pc-tags span.pc-nda, .pc-tab-nda, .nda, .mobile-projects button .mobile-nda) {
+  background: #18181b; color: #fff; border: 1px solid #18181b; font-weight: 700;
+}
+html[data-theme=dark] :is(.pc-tags span.pc-nda, .pc-tab-nda, .nda, .mobile-projects button .mobile-nda) {
+  background: #f1ece3; color: #161616; border-color: #f1ece3;
+}
+:is(.pc-nda, .pc-tab-nda, .nda, .mobile-nda) .lock-icon { width: 1em; height: 1em; flex: none }
