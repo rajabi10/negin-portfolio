@@ -41,7 +41,7 @@ const heroes = {
   goldtravel:{file:both(localMedia+'goldtravel/hero.webp',localMedia+'goldtravel/hero-fa.webp'),alt:both('Hotels. Flights. One desk. The Gold Travel flight search and hotel results pages.','هتل و پرواز، یک میز رزرو. صفحه‌های جست‌وجوی پرواز و نتایج هتل در گلد تراول.')}
 };
 const projects = [
-  {slug:'paysr', name:'paySR', cats:['B2B','Fintech'], noun:both('Payment orchestration','مدیریت پرداخت'), summary:both('Merchant and admin tools for routing payments, monitoring transactions, and reviewing risk.','ابزارهای پذیرنده و ادمین برای مسیریابی پرداخت، پایش تراکنش‌ها و بررسی ریسک.'), candidate:true, nda:true, monogram:'paySR'},
+  {slug:'paysr',hero:{file:both(localMedia+'paysr/hero.webp',localMedia+'paysr/hero-fa.webp'),alt:both('paySR case study coming soon. The project is under NDA, so the screens are withheld.','مطالعه موردی paySR به‌زودی. این پروژه تحت قرارداد محرمانگی است و تصاویر آن منتشر نمی‌شود.')}, name:'paySR', cats:['B2B','Fintech'], noun:both('Payment orchestration','مدیریت پرداخت'), summary:both('Merchant and admin tools for routing payments, monitoring transactions, and reviewing risk.','ابزارهای پذیرنده و ادمین برای مسیریابی پرداخت، پایش تراکنش‌ها و بررسی ریسک.'), candidate:true, nda:true, monogram:'paySR'},
   {slug:'fitters-direct',name:'Fitters Direct',cats:['B2B','B2C'],
     noun:both('Professional services marketplace · Fitter workspace','بازار خدمات تخصصی · پنل نصاب'),
     subtitle:both('Making scope, estimates and payment expectations explicit','شفاف کردن محدوده کار، برآورد هزینه و شرایط پرداخت'),
