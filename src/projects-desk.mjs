@@ -46,6 +46,7 @@ const projects = [
     subtitle:both('Helping customers find a fitter and explain their project','یافتن نصاب و شرح پروژه از نگاه مشتری'),
     summary:both('I designed the customer experience across fitter discovery, profiles and a guided quote request. The aim was to give customers enough information to make an informed enquiry while collecting useful project context for the fitter.','مسیر پیدا کردن نصاب، بررسی پروفایل و درخواست گام‌به‌گام قیمت را طراحی کردم تا مشتری بتواند آگاهانه استعلام بگیرد و نصاب اطلاعات اولیه لازم برای بررسی پروژه را داشته باشد.'),
     role:both('Product Designer','طراح محصول'),format:both('Case study','مطالعه موردی'),
+    hero:{file:both(localMedia+'fitters-customer/hero.webp',localMedia+'fitters-customer/hero-fa.webp'),alt:both('Compare fitters. Ask for a quote. A fitter profile, local search results and the first step of the quote request.','مقایسه نصاب‌ها، درخواست قیمت. پروفایل نصاب، نتایج جست‌وجوی محلی و اولین مرحله درخواست قیمت.')},
     gallery:[screen(localMedia+'fitters-customer/overview-detail.webp','Fitter profile overview','معرفی نصاب')]},
   ...['porsanto','hesabdari','coursera','bimehbazar','goldtravel'].map(slug => {
     const p = published.find(item=>item.slug===slug);
@@ -90,7 +91,7 @@ export function projectsFor(lang='en') {
 }
 function tone(p){const [bg,fg]=colors[p.slug];return 'style="--pc-bg:'+bg+';--pc-fg:'+fg+'"';}
 function plate(p,lang){
-  if (p.slug === 'fitters-customer') {
+  if (p.slug === 'fitters-customer' && !p.hero) {
     const screens = [['results','Search results','نتایج جست‌وجو'],['overview-detail','Fitter profile','پروفایل نصاب'],['service','Quote request','درخواست قیمت']];
     return '<div class="customer-journey">'+screens.map(([file,en,fa])=>'<img loading="lazy" src="'+localMedia+'fitters-customer/'+file+'.webp" alt="'+both(en,fa)[lang]+'">').join('')+'</div>';
   }
