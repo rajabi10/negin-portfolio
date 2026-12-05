@@ -31,6 +31,11 @@ html:not(.theme-vt)::view-transition-new(root) { animation-duration: .32s; }
   html.intro-play .studio > .studio-item { animation-name: desk-drop; animation-duration: .6s;
     animation-timing-function: cubic-bezier(.3,1.45,.5,1); animation-delay: calc(.55s + var(--row, 0) * .09s); }
   html.intro-play #dock { animation-name: dock-rise; animation-delay: .7s; }
+  /* Phone layout: the portrait, contact button and scroll hint join the entrance. */
+  html.intro-play .studio :where(.portrait-wrap, .studio-contact, .studio-explore) { animation: desk-rise .7s cubic-bezier(.2,.8,.2,1) backwards; }
+  html.intro-play .studio .portrait-wrap { animation-name: desk-portrait; animation-duration: .9s; animation-delay: .3s; }
+  html.intro-play .studio .studio-contact { animation-delay: .66s; }
+  html.intro-play .studio .studio-explore { animation-delay: .8s; }
 
   /* Small panels. */
   html[data-motion=running] .studio-drawer:not([hidden]) { animation: panel-pop .26s cubic-bezier(.2,.9,.3,1.15); transform-origin: top; }
