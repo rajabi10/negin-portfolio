@@ -47,10 +47,16 @@
     const visible = ordered.filter(item => item.parentElement === stage);
     const rowHeight = Math.max(...visible.map(item => item.offsetHeight)) + 12;
     const rows = Math.max(1, Math.floor((Math.min(stage.clientHeight, innerHeight) - 150) / rowHeight));
+    // Match the edge margin of the default folder column on large screens.
+    const edge = stage.clientWidth >= 1600 ? Math.min(56, Math.max(28, stage.clientWidth * .024)) : 12;
+    const top = stage.clientWidth >= 1600 ? Math.min(150, Math.max(96, innerHeight * .11)) : 64;
     return visible.map((item, index) => ({
       item,
-      x: stage.clientWidth - item.offsetWidth - 12 - Math.floor(index / rows) * 106,
-      y: 64 + index % rows * rowHeight
+      // Stacks sit on the far side from the intro: right in English, left in Persian.
+      x: document.documentElement.dir === 'rtl'
+        ? edge + Math.floor(index / rows) * 106
+        : stage.clientWidth - item.offsetWidth - edge - Math.floor(index / rows) * 106,
+      y: top + index % rows * rowHeight
     }));
   }
   function arrangeStacks() {

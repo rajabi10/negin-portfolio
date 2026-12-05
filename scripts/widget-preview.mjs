@@ -95,6 +95,20 @@ const head = `<meta name="robots" content="noindex"><link rel="stylesheet" href=
   @keyframes portrait-sway{from{transform:rotate(-2deg) translateY(1px)}to{transform:rotate(2deg) translateY(-2px)}}
 }
 @media(max-width:390px){#dock .dock-long svg{display:none}}
+/* Large desktops: use the whole screen like a real desktop. Folders line up along
+   the edge, and the intro and portrait grow and sit centred in the remaining space. */
+@media(min-width:1600px){
+  #stage.studio{width:100%}
+  #stage.studio>.studio-item:not(.studio-origin){inset-inline-start:auto;inset-inline-end:clamp(28px,2.4vw,56px);top:calc(clamp(96px,11vh,150px) + var(--row) * clamp(124px,13vh,160px))}
+  .studio .intro{inset-inline-start:10%;top:51%;translate:0 -50%;width:46%}
+  .studio .intro h1{font-size:clamp(115px,min(7.6vw,13vh),190px)}
+  .studio .intro p{font-size:clamp(21px,1.05vw,25px);max-width:36ch}
+  .studio .intro .hello>span{font-size:clamp(32px,1.75vw,42px)}
+  .studio .intro .available{font-size:clamp(14px,.75vw,17px);padding:5px 12px}
+  .studio .intro .chips span{font-size:clamp(13px,.7vw,16px);padding:6px 13px}
+  .studio-portrait{inset-inline-start:59%;width:25%;height:min(62%,880px);bottom:87px}
+  .studio-widgets{inset-inline-start:10%;top:clamp(96px,11vh,150px)}
+}
 </style>`;
 
 function stage({lang, intro, items, folder}) {
@@ -102,7 +116,7 @@ function stage({lang, intro, items, folder}) {
   const featured = ['fitters-direct','porsanto','hesabdari'];
   const projects = featured.map((slug, i) => {
     const project = items.find(item => item.slug === slug);
-    return `<a class="studio-item" draggable="false" data-item="${slug}" href="#case-${slug}" style="--folder:${project.folderColor};--start:${41+i*13}%;--top:${i%2?22:16}%">${folder}<b dir="auto">${project.name}</b></a>`;
+    return `<a class="studio-item" draggable="false" data-item="${slug}" href="#case-${slug}" style="--folder:${project.folderColor};--start:${41+i*13}%;--top:${i%2?22:16}%;--row:${i}">${folder}<b dir="auto">${project.name}</b></a>`;
   }).join('');
   const files = items.filter(project => !featured.includes(project.slug)).map(project =>
     `<div class="studio-item" data-extra data-item="${project.slug}" style="--folder:${project.folderColor}"><a class="studio-project-link" draggable="false" href="#case-${project.slug}">${folder}<bdi>${project.name}</bdi></a><button type="button" class="folder-options" aria-label="${fa?'گزینه‌های بیشتر برای':'More options for'} ${project.name}" aria-haspopup="menu" aria-controls="project-options" aria-expanded="false">${icon('more')}</button></div>`
@@ -111,7 +125,7 @@ function stage({lang, intro, items, folder}) {
     <div class="studio-widgets"><div class="studio-widget studio-date"><small data-day></small><strong data-date></strong><span data-month></span></div>
     <div class="studio-widget"><small>${fa?'تهران':'Tehran'}</small><strong dir="ltr" data-tehran-clock></strong><span>${fa?'زمان محلی':'Local time'}</span></div></div>
     ${projects}
-    <button class="studio-item" data-item="more" aria-controls="studio-drawer" aria-expanded="false" style="--folder:#7494bf;--start:81%;--top:22%"><span class="studio-stack" aria-hidden="true">${folder.repeat(3)}</span><b>${fa?'پروژه‌های بیشتر':'More projects'}</b></button>
+    <button class="studio-item" data-item="more" aria-controls="studio-drawer" aria-expanded="false" style="--folder:#7494bf;--start:81%;--top:22%;--row:3"><span class="studio-stack" aria-hidden="true">${folder.repeat(3)}</span><b>${fa?'پروژه‌های بیشتر':'More projects'}</b></button>
     <section class="studio-drawer" id="studio-drawer" hidden><header><strong>${fa?'پروژه‌های بیشتر':'More projects'}</strong><button data-close-drawer aria-label="${fa?'بستن':'Close'}">${icon('close')}</button></header><div class="studio-files">${files}</div></section>
     <div id="project-options" class="studio-menu" role="menu" aria-label="${fa?'گزینه‌های پروژه':'Project options'}" hidden><button role="menuitemcheckbox" data-stack aria-checked="false" hidden>${fa?'چیدمان پشته‌ای':'Use Stacks'}</button><button role="menuitem" data-view>${fa?'مشاهده پروژه':'View project'}</button><button role="menuitem" data-remove>${fa?'حذف از میز کار':'Remove from desktop'}</button></div>
     <span class="studio-coordinates" dir="ltr" aria-hidden="true" hidden></span>
