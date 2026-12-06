@@ -82,6 +82,8 @@ const openings={"paysr": {"title": ["One place to route, monitor and review paym
 for (const p of projects) {
   // Confirmed by Negin: she was the designer on these four.
   if(['greenticket','nemadeshahr','aria-charkh','novin-cloud'].includes(p.slug)) p.role=both('UI/UX Designer','طراح رابط و تجربه کاربری');
+  // Confirmed by Negin: the Parsia site is live at parsia-eng.com.
+  if(p.slug==='parsia') p.statusText=both('Live','منتشرشده');
   const o=openings[p.slug]; if(!o) continue;
   const pair=a=>both(a[0],a[1]);
   p.subtitle=pair(o.title); p.summary=pair(o.summary);
@@ -270,6 +272,7 @@ function projectDetails(p,lang){
   if(p.platform) return '<div><dt>'+both('Platform','پلتفرم')[lang]+'</dt><dd>'+escape(p.platform[lang])+'</dd></div>';
   if(p.slug==='lingomaster') return '<div><dt>'+both('Platform','پلتفرم')[lang]+'</dt><dd>'+both('Desktop / Mobile','دسکتاپ / موبایل')[lang]+'</dd></div>';
   if(['mahoor','cloud','novin-cloud','nemadeshahr','greenticket','aria-charkh','reera'].includes(p.slug))return '<div><dt>'+both('Languages','زبان‌ها')[lang]+'</dt><dd>'+(p.slug!=='mahoor'?both('Persian / RTL','فارسی / راست‌به‌چپ'):both('English / Persian','انگلیسی / فارسی'))[lang]+'</dd></div><div><dt>'+both('Platform','پلتفرم')[lang]+'</dt><dd>'+(p.slug==='nemadeshahr'?both('Desktop','دسکتاپ'):both('Desktop / Mobile','دسکتاپ / موبایل'))[lang]+'</dd></div>';
+  if(p.slug==='parsia') return '<div><dt>'+both('Live site','وب‌سایت')[lang]+'</dt><dd><a href="https://parsia-eng.com/" target="_blank" rel="noopener">parsia-eng.com ↗</a></dd></div>';
   if(!details[p.slug])return '';
   const [team,spec]=details[p.slug];
   const label=p.slug==='bimehbazar'?both('Scope','محدوده طراحی'):both('Timeline','زمان');

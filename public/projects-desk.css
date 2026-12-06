@@ -306,3 +306,5 @@ html:not([data-theme=dark]) .pc-tags span {
   .mh-screen:not(.mh-full)>a:has(img) img{width:auto;max-width:100%;max-height:52svh}
   .mh-full>a,.parsia-screen>a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 }
+
+.pc-study-head dl dd a{text-decoration:underline;text-underline-offset:3px}
