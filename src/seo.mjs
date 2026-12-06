@@ -40,7 +40,8 @@ export function enhancePage(html, pathname) {
   const description = project ? decode(attr(descriptionTag || '', 'content') || project[lang].description) : lang === 'fa'
     ? 'پورتفولیوی نگین رجبی، طراح محصول و UI/UX با پیشینه توسعه فرانت‌اند؛ مطالعات موردی طراحی محصولات B2B، سیستم‌های مالی و دیزاین سیستم‌ها.'
     : 'Negin Rajabi is a product and UI/UX designer with a front-end background. Explore case studies in B2B platforms, financial workflows, and design systems.';
-  const image = `${origin}/assets/${project?.image || 'negin.png'}`;
+  // Wide cards made for link previews: the project's cover, or the home card.
+  const image = `${origin}/assets/og/${project ? `${project.slug}-${lang}` : 'home'}.jpg`;
   const person = {
     '@type': 'Person', '@id': `${origin}/#person`, name: 'Negin Rajabi',
     alternateName: ['نگین رجبی', 'Rbuixd'], url: `${origin}/`, jobTitle: 'Product Designer',
@@ -66,8 +67,8 @@ export function enhancePage(html, pathname) {
     `<link rel="canonical" href="${canonical}">`,
     ...['en', 'fa'].map(locale => `<link rel="alternate" hreflang="${locale}" href="${origin}/${locale}/${project ? `work/${project.slug}/` : ''}">`),
     `<link rel="alternate" hreflang="x-default" href="${origin}/en/${project ? `work/${project.slug}/` : ''}">`,
-    ...Object.entries({ title, description, type: 'website', url: canonical, site_name: 'Negin Rajabi', locale: lang === 'fa' ? 'fa_IR' : 'en_US', image, 'image:alt': project ? `${project.name} — Negin Rajabi` : 'Negin Rajabi, product designer' }).map(([key, value]) => `<meta property="og:${key}" content="${escape(value)}">`),
-    ...Object.entries({ card: 'summary', title, description, image, 'image:alt': project ? `${project.name} — Negin Rajabi` : 'Negin Rajabi, product designer' }).map(([key, value]) => `<meta name="twitter:${key}" content="${escape(value)}">`),
+    ...Object.entries({ title, description, type: 'website', url: canonical, site_name: 'Negin Rajabi', locale: lang === 'fa' ? 'fa_IR' : 'en_US', image, 'image:width': 1200, 'image:height': project ? 675 : 630, 'image:alt': project ? `${project.name} — Negin Rajabi` : 'Negin Rajabi, product designer' }).map(([key, value]) => `<meta property="og:${key}" content="${escape(value)}">`),
+    ...Object.entries({ card: 'summary_large_image', title, description, image, 'image:alt': project ? `${project.name} — Negin Rajabi` : 'Negin Rajabi, product designer' }).map(([key, value]) => `<meta name="twitter:${key}" content="${escape(value)}">`),
     ...profileUrls.map(url => `<link rel="me" href="${url}">`),
     `<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': graph })}</script>`,
   ].join('\n');
