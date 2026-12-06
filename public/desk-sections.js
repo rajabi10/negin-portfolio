@@ -5,8 +5,8 @@
   const clockFormat = new Intl.DateTimeFormat(fa ? 'fa-IR' : 'en-GB', {hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
   const city = zone.includes('/') ? zone.split('/').pop().replace(/_/g, ' ') : '';
-  // Usual working window in UTC minutes (06:30 to 16:30), compared with a 9:00 to 18:00 day where the visitor is.
-  const WORK = [390, 990], DAY = [540, 1080];
+  // Usual working window in UTC minutes (05:30 to 16:30, which is 09:00 to 20:00 in Tehran), compared with a 9:00 to 18:00 day where the visitor is.
+  const WORK = [330, 990], DAY = [540, 1080];
   function sharedHours(now) {
     const offset = -now.getTimezoneOffset();
     let best = 0;
