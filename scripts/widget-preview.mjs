@@ -204,8 +204,19 @@ if (process.env.STUDIO_LIVE) {
   const { enhancePage } = await import('../src/seo.mjs');
   const { projects } = await import('../src/content.mjs');
   const { rm } = await import('node:fs/promises');
+  const { readFileSync } = await import('node:fs');
   const dist = new URL('../dist/', import.meta.url);
-  const put = (path, html) => writeFile(new URL(path + 'index.html', dist), enhancePage(html, '/' + path));
+  // Browsers keep style and script files for a week, so each link carries a tag that changes with the file.
+  const { createHash } = await import('node:crypto');
+  const tags = new Map();
+  const tagged = html => html.replace(/(href|src)="\/([\w.-]+\.(?:css|js))"/g, (whole, attr, file) => {
+    if (!tags.has(file)) {
+      try { tags.set(file, createHash('sha256').update(readFileSync(new URL(file, dist))).digest('hex').slice(0, 8)); }
+      catch { tags.set(file, ''); }
+    }
+    return tags.get(file) ? `${attr}="/${file}?v=${tags.get(file)}"` : whole;
+  });
+  const put = (path, html) => writeFile(new URL(path + 'index.html', dist), tagged(enhancePage(html, '/' + path)));
   await put('', studioPage('en', '', ''));
   for (const lang of ['en','fa']) {
     await put(lang + '/', studioPage(lang, '', ''));
