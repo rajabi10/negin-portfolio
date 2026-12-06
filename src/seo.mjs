@@ -1,4 +1,8 @@
 import { projects, copy } from './content.mjs';
+import { projectsFor } from './projects-desk.mjs';
+
+// Projects that exist only in the studio still get their own address.
+const studioOnly = projectsFor('en').filter(item => !projects.some(project => project.slug === item.slug)).map(item => ({ slug: item.slug, name: item.name, en: { description: item.summary }, fa: { description: projectsFor('fa').find(other => other.slug === item.slug)?.summary || item.summary } }));
 
 export const origin = 'https://neginrajabi.com';
 export const instagramUrl = 'https://www.instagram.com/rbuixd/';
@@ -17,13 +21,14 @@ const attr = (tag, name) => tag.match(new RegExp(`\\b${name}\\s*=\\s*(["'])(.*?)
 export function pageInfo(pathname, html = '') {
   const lang = pathname.startsWith('/fa/') ? 'fa' : pathname.startsWith('/en/') ? 'en' : html.match(/<html[^>]+lang=["'](en|fa)["']/i)?.[1] || 'en';
   const slug = pathname.match(/\/work\/([^/]+)\//)?.[1];
-  const project = slug ? projects.find(item => item.slug === slug) : null;
+  const project = slug ? projects.find(item => item.slug === slug) || studioOnly.find(item => item.slug === slug) : null;
   if (slug && !project) throw new Error(`Unknown study: ${slug}`);
   return { lang, project, canonical: `${origin}/${lang}/${project ? `work/${project.slug}/` : ''}` };
 }
 
 export const pagePaths = ['/', '/en/', '/fa/', ...['en', 'fa'].flatMap(lang => projects.map(project => `/${lang}/work/${project.slug}/`)), ...projects.map(project => `/work/${project.slug}/`)];
 export const canonicalPaths = pagePaths.filter(path => path.startsWith('/en/') || path.startsWith('/fa/'));
+export const studioPaths = ['en', 'fa'].flatMap(lang => studioOnly.map(project => `/${lang}/work/${project.slug}/`));
 
 export function enhancePage(html, pathname) {
   const { lang, project, canonical } = pageInfo(pathname, html);

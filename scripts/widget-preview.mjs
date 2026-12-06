@@ -201,7 +201,7 @@ iframe { display: block; width: min(390px, 100%); height: min(844px, 100dvh); bo
 // Production: `STUDIO_LIVE=1` (npm run build:live) makes the studio the home page and the page behind every
 // published study URL, and drops the hidden /studio/ preview copies.
 if (process.env.STUDIO_LIVE) {
-  const { enhancePage } = await import('../src/seo.mjs');
+  const { enhancePage, studioPaths, canonicalPaths, origin } = await import('../src/seo.mjs');
   const { projects } = await import('../src/content.mjs');
   const { rm } = await import('node:fs/promises');
   const { readFileSync } = await import('node:fs');
@@ -221,8 +221,13 @@ if (process.env.STUDIO_LIVE) {
   for (const lang of ['en','fa']) {
     await put(lang + '/', studioPage(lang, '', ''));
     for (const project of projects) await put(lang + '/work/' + project.slug + '/', studioPage(lang, project.slug, ''));
+    for (const path of studioPaths.filter(item => item.startsWith('/' + lang + '/'))) {
+      await mkdir(new URL(path.slice(1), dist), {recursive: true});
+      await put(path.slice(1), studioPage(lang, path.split('/')[3], ''));
+    }
     await rm(new URL(lang + '/studio/', dist), {recursive: true, force: true});
   }
   for (const project of projects) await put('work/' + project.slug + '/', studioPage(project.slug === 'coursera' ? 'en' : 'fa', project.slug, ''));
+  await writeFile(new URL('sitemap.xml', dist), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...canonicalPaths, ...studioPaths].map(path => `  <url><loc>${origin}${path}</loc></url>`).join('\n')}\n</urlset>\n`);
   console.log('Studio promoted to the home page for production.');
 }
