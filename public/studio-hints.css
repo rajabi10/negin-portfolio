@@ -1,6 +1,6 @@
 /* Discovery hints for the studio desktop: hover lift, More projects peek,
    the one-time drag demo and the first-drag toast. Desktop only. */
-.studio-count{position:absolute;z-index:2;top:-9px;inset-inline-end:-12px;min-width:22px;padding:1px 6px;border-radius:10px;background:var(--accent);color:#fff;font:700 11px/1.5 Lato,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--paper);pointer-events:none}
+.studio-count{position:absolute;z-index:2;top:-9px;inset-inline-end:-12px;min-width:22px;padding:1px 6px;border-radius:10px;background:var(--accent);color:#fff;font:700 11px/1.5 Lato,'Lato Fallback',sans-serif;text-align:center;box-shadow:0 0 0 2px var(--paper);pointer-events:none}
 .studio-count[hidden]{display:none}
 
 @media(min-width:1025px) and (prefers-reduced-motion:no-preference){
@@ -31,8 +31,8 @@
 .studio-ghost-cursor.is-pressed svg{transform:scale(.82)}
 .studio-ghost-file{position:fixed;z-index:39;margin:0;pointer-events:none;transform-origin:50% 40%}
 .studio-ghost-file .folder-art{filter:drop-shadow(0 16px 14px #0005)}
-.studio-ghost-tip{position:fixed;z-index:41;left:0;top:0;pointer-events:none;white-space:nowrap;padding:5px 11px;border-radius:9px;background:var(--ink);color:var(--paper);font:700 13px/1.4 Lato,sans-serif;box-shadow:0 6px 18px #0004}
-html[lang=fa] .studio-ghost-tip{font-family:Vazirmatn,sans-serif}
+.studio-ghost-tip{position:fixed;z-index:41;left:0;top:0;pointer-events:none;white-space:nowrap;padding:5px 11px;border-radius:9px;background:var(--ink);color:var(--paper);font:700 13px/1.4 Lato,'Lato Fallback',sans-serif;box-shadow:0 6px 18px #0004}
+html[lang=fa] .studio-ghost-tip{font-family:Vazirmatn,'Vazirmatn Fallback',sans-serif}
 
 .studio-toast{position:fixed;z-index:30;left:50%;bottom:96px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:min(560px,92vw);padding:10px 10px 10px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font-size:14px;line-height:1.4;box-shadow:0 12px 32px #0004}
 .studio-toast[hidden]{display:none}

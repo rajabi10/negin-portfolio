@@ -1,6 +1,12 @@
-@font-face{font-family:Manrope;font-style:normal;font-weight:400 500;font-display:swap;src:url('./assets/manrope-400.ttf') format('truetype')}
-@font-face{font-family:Manrope;font-style:normal;font-weight:600 800;font-display:swap;src:url('./assets/manrope-600.ttf') format('truetype')}
+@font-face{font-family:Manrope;font-style:normal;font-weight:400 500;font-display:swap;src:url('./assets/manrope-400.woff2') format('woff2')}
+@font-face{font-family:Manrope;font-style:normal;font-weight:600 800;font-display:swap;src:url('./assets/manrope-600.woff2') format('woff2')}
 @font-face{font-family:Lato;font-style:normal;font-weight:400;font-display:swap;src:url('./assets/lato-400.woff2') format('woff2')}
 @font-face{font-family:Lato;font-style:normal;font-weight:700;font-display:swap;src:url('./assets/lato-700.woff2') format('woff2')}
-@font-face{font-family:Vazirmatn;font-style:normal;font-weight:400 500;font-display:swap;src:url('./assets/vazirmatn-400.ttf') format('truetype')}
-@font-face{font-family:Vazirmatn;font-style:normal;font-weight:600 800;font-display:swap;src:url('./assets/vazirmatn-700.ttf') format('truetype')}
+@font-face{font-family:Vazirmatn;font-style:normal;font-weight:400 500;font-display:swap;src:url('./assets/vazirmatn-400.woff2') format('woff2')}
+@font-face{font-family:Vazirmatn;font-style:normal;font-weight:600 800;font-display:swap;src:url('./assets/vazirmatn-700.woff2') format('woff2')}
+/* Stand-in fonts sized to match the real ones, so text does not jump when they arrive. */
+@font-face{font-family:'Lato Fallback';font-weight:400;src:local('Arial');size-adjust:97%;ascent-override:101.8%;descent-override:22%;line-gap-override:0%}
+@font-face{font-family:'Lato Fallback';font-weight:700;src:local('Arial Bold'),local('Arial-BoldMT');size-adjust:92.3%;ascent-override:107%;descent-override:23.1%;line-gap-override:0%}
+@font-face{font-family:'Manrope Fallback';src:local('Arial');size-adjust:103%;ascent-override:103.5%;descent-override:29.1%;line-gap-override:0%}
+@font-face{font-family:'Vazirmatn Fallback';font-weight:400 500;src:local('Arial');size-adjust:114.6%;ascent-override:89.5%;descent-override:46.9%;line-gap-override:0%}
+@font-face{font-family:'Vazirmatn Fallback';font-weight:600 800;src:local('Arial Bold'),local('Arial-BoldMT');size-adjust:116.6%;ascent-override:87.9%;descent-override:46.1%;line-gap-override:0%}
