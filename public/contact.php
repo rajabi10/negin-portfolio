@@ -93,6 +93,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     reply(405, false, 'Submit your message using the contact form.', 'پیام خود را از طریق فرم تماس ارسال کنید.');
 }
 if (!empty($_POST['website'])) reply(400, false, 'Unable to submit this form.', 'ارسال این فرم ممکن نیست.');
+// The page's script adds the time since the page opened. Spam bots post without it, or within a second.
+$elapsed = field('elapsed', 12);
+if (!ctype_digit($elapsed) || (int)$elapsed < 3000) {
+    reply(400, false, 'Unable to submit this form. Please use the email link.', 'ارسال این فرم ممکن نیست. لطفاً از لینک ایمیل استفاده کنید.');
+}
 $name = field('name', 120);
 $email = field('email', 254);
 $subject = field('subject', 160);

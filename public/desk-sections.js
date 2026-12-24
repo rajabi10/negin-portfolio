@@ -52,6 +52,8 @@
       status.textContent = say('Select and copy this address: ','این نشانی را انتخاب و کپی کنید: ') + button.dataset.contactCopy;
     }
   });
+  // contact.php refuses posts without this time, which stops bots that never run the page's script.
+  const openedAt = performance.now();
   document.addEventListener('submit',async event => {
     if (!event.target.matches('.ds-form')) return;
     event.preventDefault();
@@ -64,7 +66,9 @@
     fallback.hidden = true;
     button.disabled = true;
     try {
-      const response = await fetch(form.action, {method:'POST',headers:{Accept:'application/json'},body:new FormData(form)});
+      const fields = new FormData(form);
+      fields.set('elapsed', String(Math.round(performance.now() - openedAt)));
+      const response = await fetch(form.action, {method:'POST',headers:{Accept:'application/json'},body:fields});
       const result = await response.json();
       fallback.hidden = response.ok && result.sent === true;
       if (fallback.hidden) {
