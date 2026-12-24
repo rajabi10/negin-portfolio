@@ -41,9 +41,29 @@
     }
   },4500);
 
+  const revealObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || !entry.intersectionRect.height) continue;
+      entry.target.classList.add('pc-revealed');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll('.pc-folder')
+    .forEach(element => revealObserver.observe(element));
+
   for(const study of document.querySelectorAll('[data-project-study]')) {
     const viewport = study.closest('.window-body');
     if(!viewport) continue;
+    // Each project scrolls inside its own window.
+    const chapterObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('pc-content-revealed');
+        chapterObserver.unobserve(entry.target);
+      }
+    }, {root: viewport, rootMargin: '0px 0px -24px 0px'});
+    study.querySelectorAll('.pc-study-head dl > div, .pc-study-head > .pc-plate, [data-study-section] > *, .pc-next')
+      .forEach(element => chapterObserver.observe(element));
     const track = study.querySelector('.pc-reading');
     const nav = [...study.querySelectorAll('[data-study-jump]')];
     const sections = [...study.querySelectorAll('[data-study-section]')];
@@ -77,6 +97,12 @@
       }
       for(const tab of catalog.querySelectorAll('[data-project-filter]'))tab.setAttribute('aria-pressed',String(tab===button));
       catalog.querySelector('[data-project-count]').textContent=number(count)+(fa?' پروژه':' projects');
+      // The matching cards settle in one after another.
+      if(!reduced.matches && document.documentElement.dataset.motion!=='paused'){
+        [...catalog.querySelectorAll('[data-project-cats]:not([hidden])')].slice(0,6).forEach((card,i)=>card.animate(
+          [{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],
+          {duration:420,delay:i*55,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
+      }
     }else if(button.hasAttribute('data-study-jump')){
       const target=document.getElementById(button.dataset.studyJump);
       target?.scrollIntoView({block:'start',behavior:reduced.matches||document.documentElement.dataset.motion==='paused'?'instant':'smooth'});

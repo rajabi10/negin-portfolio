@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:live": "node scripts/build.mjs && STUDIO_LIVE=1 node scripts/widget-preview.mjs",
     "dev": "node scripts/dev.mjs",
     "test": "node --test",
     "prepare:seo": "node scripts/prepare-seo-deploy.mjs"

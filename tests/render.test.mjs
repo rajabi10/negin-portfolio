@@ -11,7 +11,7 @@ test('English and Persian render complete, crawlable content with matching proje
     assert.ok(html.includes(`lang="${lang}" dir="${lang === 'fa' ? 'rtl' : 'ltr'}"`));
     assert.ok(html.includes(copy[lang].aboutRoles[0].bio));
     assert.equal((html.match(/class="desk-folder /g) || []).length, 5);
-    assert.equal((html.match(/data-project-cats=/g) || []).length, 15);
+    assert.equal((html.match(/data-project-cats=/g) || []).length, 17);
     assert.ok(html.includes('data-project-filter="Fintech"'));
     assert.ok(html.includes('data-window="case-fitters-direct"'));
     for (const project of projects) assert.ok(html.includes(`/${lang}/work/${project.slug}/original/`));
@@ -122,7 +122,7 @@ test('Bimeh Bazar study is local, bilingual and keeps its team credits', () => {
   assert.ok(renderOriginalStudy({ lang: 'fa', project, root: '../../../' }).includes('بیمه‌بازار'));
   const home = renderPage({ lang: 'en', root: '../' });
   assert.ok(home.includes('/en/work/bimehbazar/original/'));
-  assert.ok(home.includes('bimehbazar-screen.png'));
+  assert.ok(home.includes('project-media/bimehbazar/hero.webp'));
 });
 
 test('English Porsanto is the native responsive study while Persian keeps the original', () => {

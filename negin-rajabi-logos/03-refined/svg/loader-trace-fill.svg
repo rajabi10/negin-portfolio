@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 124 116" width="124" height="116" role="img" aria-label="Loading">
+<title>Loading</title>
+<style>
+  .nr-ink { fill: var(--nr-ink, #001b2c); stroke: var(--nr-ink, #001b2c); }
+  .nr-line { fill: none; stroke: var(--nr-accent, #fd6e6e); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round;
+             stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: nr-trace 2.8s cubic-bezier(.65,0,.35,1) infinite; }
+  .nr-line.c { animation-name: nr-trace-c; }
+  .nr-rise { animation: nr-rise 2.8s cubic-bezier(.7,0,.2,1) infinite; }
+  .nr-all { animation: nr-out 2.8s ease-in-out infinite; }
+  @keyframes nr-trace   { 0% { stroke-dashoffset: 1; opacity: 1 } 42% { stroke-dashoffset: 0; opacity: 1 } 72% { opacity: 1 } 84%, 100% { stroke-dashoffset: 0; opacity: 0 } }
+  @keyframes nr-trace-c { 0%, 18% { stroke-dashoffset: 1; opacity: 1 } 42% { stroke-dashoffset: 0; opacity: 1 } 72% { opacity: 1 } 84%, 100% { stroke-dashoffset: 0; opacity: 0 } }
+  @keyframes nr-rise    { 0%, 36% { transform: translateY(112px) } 70%, 100% { transform: translateY(0) } }
+  @keyframes nr-out     { 0%, 86% { opacity: 1; transform: none } 100% { opacity: 0; transform: translateY(-3px) } }
+  @media (prefers-reduced-motion: reduce) {
+    .nr-line { display: none }
+    .nr-rise { animation: none; transform: none }
+    .nr-all { animation: nr-breathe 2.4s ease-in-out infinite alternate }
+    @keyframes nr-breathe { from { opacity: 1 } to { opacity: .45 } }
+  }
+</style>
+<defs><clipPath id="nr-rise-clip"><rect class="nr-rise" x="-8" y="-6" width="124" height="112"/></clipPath></defs>
+<g class="nr-all">
+  <g clip-path="url(#nr-rise-clip)"><path class="nr-ink" d="M0 100V0H18C18 22 28 36 46 40V0H64V30H84A21 21 0 0 1 89.57 71.25L106 100H88L72 72H64V100H46C46 78 36 64 18 60V100ZM64 43H82A8 8 0 0 1 82 59H64Z" fill-rule="evenodd" stroke-width="4" stroke-linejoin="round"/></g>
+  <path class="nr-line" pathLength="1" d="M0 100V0H18C18 22 28 36 46 40V0H64V30H84A21 21 0 0 1 89.57 71.25L106 100H88L72 72H64V100H46C46 78 36 64 18 60V100Z"/>
+  <path class="nr-line c" pathLength="1" d="M64 43H82A8 8 0 0 1 82 59H64Z"/>
+</g>
+</svg>

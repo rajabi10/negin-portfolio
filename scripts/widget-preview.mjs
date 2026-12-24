@@ -2,7 +2,14 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { renderDesk } from '../src/desk.mjs';
 import { icon } from '../src/desk-icons.mjs';
 
-const head = `<meta name="robots" content="noindex"><style>
+// NR monogram loader. theme.js has already decided whether the desk entrance plays; the loader rides on
+// that decision, shows once per visit, and starts the entrance as it leaves. See public/nr-loader.css.
+const MARK_OUTER = 'M0 100V0H18C18 22 28 36 46 40V0H64V30H84A21 21 0 0 1 89.57 71.25L106 100H88L72 72H64V100H46C46 78 36 64 18 60V100Z';
+const MARK_COUNTER = 'M64 43H82A8 8 0 0 1 82 59H64Z';
+const loaderGate = `<link rel="stylesheet" href="/nr-loader.css"><script>(()=>{const d=document.documentElement;try{if(!d.classList.contains('intro-play')||matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('nr-loaded'))return;sessionStorage.setItem('nr-loaded','1')}catch{return}d.classList.replace('intro-play','nr-loading')})()</script>`;
+const loader = `<div id="nr-loader" aria-hidden="true"><svg viewBox="-8 -8 124 116"><defs><clipPath id="nr-rise"><rect class="nr-rise" x="-8" y="-6" width="124" height="112"/></clipPath></defs><g class="nr-mark"><g clip-path="url(#nr-rise)"><path class="nr-fill" fill-rule="evenodd" d="${MARK_OUTER}${MARK_COUNTER}"/></g><path class="nr-line" pathLength="1" d="${MARK_OUTER}"/><path class="nr-line nr-counter" pathLength="1" d="${MARK_COUNTER}"/></g></svg></div><script>(()=>{const d=document.documentElement,el=document.getElementById('nr-loader');if(!d.classList.contains('nr-loading')){el.remove();return}const t0=performance.now();let done=false;const finish=()=>{if(done)return;done=true;d.classList.add('nr-leaving','intro-play');setTimeout(()=>{d.classList.remove('nr-loading','nr-leaving');el.remove()},500)};const ready=()=>setTimeout(finish,Math.max(0,1950-(performance.now()-t0)));if(document.readyState==='complete')ready();else addEventListener('load',ready,{once:true});setTimeout(finish,5000)})()</script>`;
+
+const head = `<meta name="robots" content="noindex">${loaderGate}<link rel="stylesheet" href="/studio-hints.css"><link rel="stylesheet" href="/motion.css"><style>
 #desk:before{background-image:radial-gradient(circle,color-mix(in srgb,var(--accent) 60%,var(--ink)) 1.4px,transparent 2px);opacity:.85}
 #stage.studio{width:min(94%,1700px);min-height:740px;height:100svh;padding:0;position:relative}
 .studio .intro{inset-inline-start:12%;top:49%;width:47%}
@@ -13,7 +20,7 @@ const head = `<meta name="robots" content="noindex"><style>
 .studio-widget{width:clamp(106px,10vw,150px);aspect-ratio:1;display:grid;align-content:space-between;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--surface);box-shadow:inset 0 1px #ffffff16}
 .studio-widget small{font:600 11px/1.3 Lato,sans-serif;letter-spacing:.02em}
 .studio-widget strong{font:600 clamp(26px,3vw,46px)/1 Manrope,sans-serif;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
-.studio-widget span{font-size:12px;line-height:1.2}.studio-date{background:#163d76;color:#fff;border-color:#345984}
+.studio-widget span{font-size:12px;line-height:1.2}.studio-avail{color:inherit;text-decoration:none}.studio-avail small{display:flex;align-items:center;gap:6px}.studio-avail strong{font-size:clamp(21px,2.3vw,34px);letter-spacing:-.04em}html[lang=fa] .studio-avail strong{letter-spacing:0}.studio-avail:is(:hover,:focus-visible){border-color:var(--accent)}.studio-date{background:var(--accent);color:#fff;border-color:color-mix(in srgb,var(--accent) 78%,#fff)}
 /* Coordinates are relative to the desktop canvas. */
 .studio-item{position:absolute;z-index:4;inset-inline-start:var(--start);top:var(--top);width:96px;display:grid;justify-items:center;gap:7px;padding:6px;text-align:center;line-height:1.2;font-family:inherit;font-size:14px;font-weight:700;color:var(--ink);touch-action:none;user-select:none;cursor:grab;border-radius:12px}
 .studio-item .folder-art{width:72px}
@@ -95,6 +102,36 @@ const head = `<meta name="robots" content="noindex"><style>
   @keyframes portrait-sway{from{transform:rotate(-2deg) translateY(1px)}to{transform:rotate(2deg) translateY(-2px)}}
 }
 @media(max-width:390px){#dock .dock-long svg{display:none}}
+/* Large desktops: use the whole screen like a real desktop. Folders line up along
+   the edge, and the intro and portrait grow and sit centred in the remaining space. */
+@media(min-width:1600px){
+  #stage.studio{width:100%}
+  #stage.studio>.studio-item:not(.studio-origin){inset-inline-start:auto;inset-inline-end:clamp(28px,2.4vw,56px);top:calc(clamp(96px,11vh,150px) + var(--row) * clamp(124px,13vh,160px))}
+  .studio .intro{inset-inline-start:10%;top:51%;translate:0 -50%;width:46%}
+  .studio .intro h1{font-size:clamp(115px,min(7.6vw,13vh),190px)}
+  .studio .intro p{font-size:clamp(21px,1.05vw,25px);max-width:36ch}
+  .studio .intro .hello>span{font-size:clamp(32px,1.75vw,42px)}
+  .studio .intro .available{font-size:clamp(14px,.75vw,17px);padding:5px 12px}
+  .studio .intro .chips span{font-size:clamp(13px,.7vw,16px);padding:6px 13px}
+  .studio-portrait{inset-inline-start:59%;width:25%;height:min(62%,880px);bottom:87px}
+  .studio-widgets{inset-inline-start:10%;top:clamp(96px,11vh,150px)}
+}
+/* Phone spacing: 8px inside a group, 16px between related blocks, 32px between sections, one 16px side margin. */
+@media(max-width:767px){
+  .studio .intro h1{margin-top:12px}
+  .studio-contact{margin-top:16px}
+  .studio-explore{margin:16px auto 32px}
+  .studio .intro .chips{margin:0 0 16px;gap:8px}
+  .studio-widgets{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:none;margin:0}
+  .studio-widget{width:auto;min-height:100px;padding:14px 16px}
+  .studio-avail{grid-column:1/-1;min-height:0;grid-template-columns:1fr auto;column-gap:16px;align-items:center;padding-block:16px}
+  .studio-avail small{grid-area:1/1}.studio-avail span{grid-area:2/1}
+  .studio-avail strong{grid-area:1/2/3/3;font-size:30px}
+  .mobile-board{margin-top:32px;padding-inline:4%;gap:12px}
+  .mobile-board>aside{margin-block:12px}
+  .mobile-projects header{margin-bottom:24px}
+  .mobile-projects>div{gap:10px}
+}
 </style>`;
 
 function stage({lang, intro, items, folder}) {
@@ -102,20 +139,21 @@ function stage({lang, intro, items, folder}) {
   const featured = ['fitters-direct','porsanto','hesabdari'];
   const projects = featured.map((slug, i) => {
     const project = items.find(item => item.slug === slug);
-    return `<a class="studio-item" draggable="false" data-item="${slug}" href="#case-${slug}" style="--folder:${project.folderColor};--start:${41+i*13}%;--top:${i%2?22:16}%">${folder}<b dir="auto">${project.name}</b></a>`;
+    return `<a class="studio-item" draggable="false" data-item="${slug}" href="#case-${slug}" style="--folder:${project.folderColor};--start:${41+i*13}%;--top:${i%2?22:16}%;--row:${i}">${folder}<b dir="auto">${project.name}</b></a>`;
   }).join('');
   const files = items.filter(project => !featured.includes(project.slug)).map(project =>
     `<div class="studio-item" data-extra data-item="${project.slug}" style="--folder:${project.folderColor}"><a class="studio-project-link" draggable="false" href="#case-${project.slug}">${folder}<bdi>${project.name}</bdi></a><button type="button" class="folder-options" aria-label="${fa?'گزینه‌های بیشتر برای':'More options for'} ${project.name}" aria-haspopup="menu" aria-controls="project-options" aria-expanded="false">${icon('more')}</button></div>`
   ).join('');
   return `<div id="stage" class="studio" tabindex="0" aria-label="${fa?'میز کار':'Desktop canvas'}">
     <div class="studio-widgets"><div class="studio-widget studio-date"><small data-day></small><strong data-date></strong><span data-month></span></div>
-    <div class="studio-widget"><small>${fa?'تهران':'Tehran'}</small><strong dir="ltr" data-tehran-clock></strong><span>${fa?'زمان محلی':'Local time'}</span></div></div>
+    <div class="studio-widget"><small data-local-city>${fa?'زمان شما':'Your time'}</small><strong dir="ltr" data-local-clock></strong><span data-overlap>${fa?'زمان محلی شما':'Your local time'}</span></div>
+    <a class="studio-widget studio-avail" href="#contact"><small><i class="status-dot"></i>${fa?'آماده همکاری':'Available now'}</small><strong>${fa?'دورکار':'Remote'}</strong><span>${fa?'سراسر جهان · تمام‌وقت':'Worldwide · Full-time'}</span></a></div>
     ${projects}
-    <button class="studio-item" data-item="more" aria-controls="studio-drawer" aria-expanded="false" style="--folder:#7494bf;--start:81%;--top:22%"><span class="studio-stack" aria-hidden="true">${folder.repeat(3)}</span><b>${fa?'پروژه‌های بیشتر':'More projects'}</b></button>
+    <button class="studio-item" data-item="more" aria-controls="studio-drawer" aria-expanded="false" style="--folder:#7494bf;--start:81%;--top:22%;--row:3"><span class="studio-stack" aria-hidden="true">${folder.repeat(3)}</span><b>${fa?'پروژه‌های بیشتر':'More projects'}</b></button>
     <section class="studio-drawer" id="studio-drawer" hidden><header><strong>${fa?'پروژه‌های بیشتر':'More projects'}</strong><button data-close-drawer aria-label="${fa?'بستن':'Close'}">${icon('close')}</button></header><div class="studio-files">${files}</div></section>
     <div id="project-options" class="studio-menu" role="menu" aria-label="${fa?'گزینه‌های پروژه':'Project options'}" hidden><button role="menuitemcheckbox" data-stack aria-checked="false" hidden>${fa?'چیدمان پشته‌ای':'Use Stacks'}</button><button role="menuitem" data-view>${fa?'مشاهده پروژه':'View project'}</button><button role="menuitem" data-remove>${fa?'حذف از میز کار':'Remove from desktop'}</button></div>
     <span class="studio-coordinates" dir="ltr" aria-hidden="true" hidden></span>
-    <script defer src="/studio-folders.js"></script>
+    <script defer src="/studio-folders.js"></script><script defer src="/studio-hints.js"></script>
     ${intro}<img class="studio-portrait" src="/assets/desk/negin-illustrated.webp" alt="${fa?'تصویر نگین':'Portrait of Negin'}">
     <div class="portrait-wrap">
       <img src="/assets/desk/negin-illustrated.webp" alt="${fa?'تصویر نگین':'Portrait of Negin'}">
@@ -124,7 +162,7 @@ function stage({lang, intro, items, folder}) {
     <a class="studio-explore" href="#mobile-projects">${fa?'برای دیدن پروژه‌ها پایین بروید':'Scroll to explore'} ↓</a></div>
     <script>
     function updateCalendar(){
-      const parts = new Intl.DateTimeFormat(document.documentElement.lang,{timeZone:'Asia/Tehran',weekday:'long',day:'numeric',month:'long',year:'numeric'}).formatToParts(new Date());
+      const parts = new Intl.DateTimeFormat(document.documentElement.lang,{weekday:'long',day:'numeric',month:'long',year:'numeric'}).formatToParts(new Date());
       const part = name => parts.find(item => item.type === name).value;
       document.querySelector('[data-day]').textContent=part('weekday');
       document.querySelector('[data-date]').textContent=part('day');
@@ -134,12 +172,18 @@ function stage({lang, intro, items, folder}) {
     </script>`;
 }
 
+// One studio page. `path` is where the two language versions live: 'studio/' for the preview, '' when the studio is the home page.
+function studioPage(lang, initial = '', path = 'studio/') {
+  const other = lang === 'en' ? 'fa' : 'en';
+  const tools = `<div class="studio-tools"><b aria-current="true">${lang==='en'?'EN':'فا'}</b><a data-lang href="/${other}/${path}" hreflang="${other}">${other==='en'?'EN':'فا'}</a><button data-theme aria-label="${lang==='en'?'Change theme':'تغییر حالت نمایش'}">${icon('sun')}</button><a class="available" href="#contact"><i></i>${lang==='en'?'Available for work':'آماده همکاری'}</a></div>`;
+  const pageHead = path ? head : head.replace('<meta name="robots" content="noindex">', '');
+  return renderDesk(lang, initial, {head: pageHead, stage, languagePath: path}).replace('<body>','<body>'+loader).replace('</main>','</main>'+tools);
+}
+
 for (const lang of ['en','fa']) {
   const directory = new URL('../dist/'+lang+'/studio/',import.meta.url);
   await mkdir(directory,{recursive:true});
-  const other = lang === 'en' ? 'fa' : 'en';
-  const tools = `<div class="studio-tools"><b aria-current="true">${lang==='en'?'EN':'فا'}</b><a data-lang href="/${other}/studio/" hreflang="${other}">${other==='en'?'EN':'فا'}</a><button data-theme aria-label="${lang==='en'?'Change theme':'تغییر حالت نمایش'}">${icon('sun')}</button><a class="available" href="#contact"><i></i>${lang==='en'?'Available for work':'آماده همکاری'}</a></div>`;
-  const html = renderDesk(lang,'',{head,stage, languagePath:'studio/'}).replace('</main>','</main>'+tools);
+  const html = studioPage(lang);
   await writeFile(new URL('index.html',directory),html);
   const phone = new URL('phone/', directory);
   await mkdir(phone, {recursive:true});
@@ -152,4 +196,38 @@ iframe { display: block; width: min(390px, 100%); height: min(844px, 100dvh); bo
 @media (max-width: 767px) { iframe { width: 100%; height: 100dvh; } }
 </style><iframe src="../" title="${title}"></iframe></html>`);
 
+}
+
+// Production: `STUDIO_LIVE=1` (npm run build:live) makes the studio the home page and the page behind every
+// published study URL, and drops the hidden /studio/ preview copies.
+if (process.env.STUDIO_LIVE) {
+  const { enhancePage, studioPaths, canonicalPaths, origin } = await import('../src/seo.mjs');
+  const { projects } = await import('../src/content.mjs');
+  const { rm } = await import('node:fs/promises');
+  const { readFileSync } = await import('node:fs');
+  const dist = new URL('../dist/', import.meta.url);
+  // Browsers keep style and script files for a week, so each link carries a tag that changes with the file.
+  const { createHash } = await import('node:crypto');
+  const tags = new Map();
+  const tagged = html => html.replace(/(href|src)="\/([\w.-]+\.(?:css|js))"/g, (whole, attr, file) => {
+    if (!tags.has(file)) {
+      try { tags.set(file, createHash('sha256').update(readFileSync(new URL(file, dist))).digest('hex').slice(0, 8)); }
+      catch { tags.set(file, ''); }
+    }
+    return tags.get(file) ? `${attr}="/${file}?v=${tags.get(file)}"` : whole;
+  });
+  const put = (path, html) => writeFile(new URL(path + 'index.html', dist), tagged(enhancePage(html, '/' + path)));
+  await put('', studioPage('en', '', ''));
+  for (const lang of ['en','fa']) {
+    await put(lang + '/', studioPage(lang, '', ''));
+    for (const project of projects) await put(lang + '/work/' + project.slug + '/', studioPage(lang, project.slug, ''));
+    for (const path of studioPaths.filter(item => item.startsWith('/' + lang + '/'))) {
+      await mkdir(new URL(path.slice(1), dist), {recursive: true});
+      await put(path.slice(1), studioPage(lang, path.split('/')[3], ''));
+    }
+    await rm(new URL(lang + '/studio/', dist), {recursive: true, force: true});
+  }
+  for (const project of projects) await put('work/' + project.slug + '/', studioPage(project.slug === 'coursera' ? 'en' : 'fa', project.slug, ''));
+  await writeFile(new URL('sitemap.xml', dist), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...canonicalPaths, ...studioPaths].map(path => `  <url><loc>${origin}${path}</loc></url>`).join('\n')}\n</urlset>\n`);
+  console.log('Studio promoted to the home page for production.');
 }

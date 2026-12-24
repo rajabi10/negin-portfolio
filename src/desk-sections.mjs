@@ -28,7 +28,7 @@ export function renderSection(lang, key) {
       <h3>${word('AI in my workflow', 'هوش مصنوعی در کار من')}</h3>
       <p>${word('At Ronexer, I use Claude to review UX flows and refine interface copy before handoff.', 'در رونکسر از کلود برای بررسی مسیرهای کاربر و بازنویسی متن‌های رابط کاربری پیش از تحویل طرح استفاده می‌کنم.')}</p>
       <a class="ds-text-link" href="#work">${t.viewWork} <span aria-hidden="true">↗</span></a></section>
-      <aside><div class="ds-portrait">${portrait('negin-illustrated')}</div><dl class="ds-facts"><dt>${word('Based in','محل زندگی')}</dt><dd>${location}</dd><dt>${word('Working with','همکاری با')}</dt><dd>Flooring Surgeons · Ronexer</dd></dl>
+      <aside><div class="ds-portrait">${portrait('negin-illustrated')}</div><dl class="ds-facts"><dt>${word('Available','نحوه همکاری')}</dt><dd>${word('Remote · Worldwide','دورکاری · سراسر جهان')}</dd><dt>${word('Working with','همکاری با')}</dt><dd>Flooring Surgeons · Ronexer</dd></dl>
       ${skills()}<a class="ds-text-link" href="#contact">${t.footerHeading} <span aria-hidden="true">↗</span></a></aside></div>`);
   }
   if (key === 'experience') {
@@ -56,7 +56,7 @@ export function renderSection(lang, key) {
        : `<details class="ds-mail"><summary><small>${c.label[+fa]}</small><bdi dir="ltr">${c.value}</bdi> ⌄</summary><div>${mailOptions.map(([label,url]) => `<a href="${url}" ${url.startsWith('https:') ? 'target="_blank" rel="noopener noreferrer"' : ''}>${label} ↗</a>`).join('')}</div></details>`}
       </div><button type="button" data-contact-copy="${i ? c.url : email}" aria-label="${word('Copy','کپی')} ${c.label[+fa]}">${word('Copy','کپی')}</button></li>`).join('')}</ul>
       <span class="ds-feedback" role="status" data-copy-status></span></section>
-      <aside class="ds-timecard"><div class="ds-avatar">${portrait('negin-contact')}</div><p>${word('Local time in Tehran','زمان محلی تهران')}</p><strong data-tehran-clock>—</strong><small data-tehran-status></small></aside></div>
+      <aside class="ds-timecard"><div class="ds-avatar">${portrait('negin-contact')}</div><p>${word('Your local time','زمان محلی شما')}</p><strong data-local-clock>—</strong><small data-overlap></small></aside></div>
     <section class="ds-form-wrap"><h3>${word('Send me a message','برایم پیام بفرستید')}</h3><form class="ds-form" method="post" action="/contact.php">
       <input type="hidden" name="lang" value="${lang}"><label class="ds-honey" aria-hidden="true">Website<input tabindex="-1" autocomplete="off" name="website"></label>
       ${fields.map(([name,label,type,auto,max]) => `<label>${label}<input type="${type}" name="${name}" maxlength="${max}" autocomplete="${auto}" ${name === 'phone' ? '' : 'required'}></label>`).join('')}
