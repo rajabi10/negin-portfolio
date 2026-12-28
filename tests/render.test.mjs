@@ -36,7 +36,9 @@ test('all local studies preserve their complete original text and native languag
         if (!retained.has(key)) continue;
         const text = translations[key] ?? original;
         if (text === 'Rbuixd@gmail.com') continue;
-        assert.ok(html.includes(escapeHtml(text)), `Missing study text in ${project.slug}: ${text.slice(0,80)}`);
+        // A leading emoji becomes one of the site's icons, so the words after it must follow an icon.
+        const [, emoji, words] = text.match(/^(🔍|💡|🎯)?([\s\S]*)$/u);
+        assert.ok(html.includes((emoji ? '</svg>' : '') + escapeHtml(words)), `Missing study text in ${project.slug}: ${text.slice(0,80)}`);
       }
       assert.ok(html.includes('../../../assets/cases/'));
       assert.ok(!html.includes(project.source));

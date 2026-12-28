@@ -410,3 +410,5 @@ html[lang=en] body{font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-
   .site-header.nav-open nav{display:flex;grid-column:1/-1;grid-row:2;width:100%;order:0;margin-top:12px}
 }
 .footer3{padding-bottom:18px}
+/* The original studies stretch every svg, so these sizes have to win. */
+.icon-inline{display:inline-block!important;width:1em!important;height:1em!important;vertical-align:-.14em}

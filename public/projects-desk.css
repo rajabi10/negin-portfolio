@@ -106,7 +106,7 @@ html[data-theme="dark"] .pc-folder {
 .pc-gallery-nav button{min-height:36px;min-width:36px;border:1px solid var(--pc-line);border-radius:8px;font-size:1.3rem}
 .pc-gallery-nav [data-slide-pause]{font-size:.75rem;margin-inline-start:auto;padding:4px 8px}
 .pc-next{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-decoration:none;border-top:1px solid var(--pc-line);padding:21px 0}
-.pc-next small{grid-column:1/-1}.pc-next bdi,.pc-next span{font-weight:650;font-size:clamp(28px,4vw,45px);line-height:1.1;letter-spacing:-.04em}
+.pc-next small{grid-column:1/-1}.pc-next bdi{justify-self:start}.pc-next bdi,.pc-next span{font-weight:650;font-size:clamp(28px,4vw,45px);line-height:1.1;letter-spacing:-.04em}
 .pc-lightbox{max-width:94vw;max-height:94dvh;padding:12px;border:1px solid #52616b;border-radius:14px;background:#10232e;color:white}
 .pc-lightbox::backdrop{background:rgb(7 16 24/.83)}
 .pc-lightbox img{max-width:87vw;max-height:76dvh;display:block;object-fit:contain;margin:auto}

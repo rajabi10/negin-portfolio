@@ -30,7 +30,7 @@ if (story) {
   story.querySelector('[data-story-prev]').addEventListener('click', () => move(-1));
   story.querySelector('[data-story-next]').addEventListener('click', () => move(1));
   story.addEventListener('keydown', event => {
-    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1); }
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); move((event.key === 'ArrowRight') === (document.dir !== 'rtl') ? 1 : -1); }
   });
   addEventListener('scroll', schedule, {passive:true});
   addEventListener('resize', schedule);
