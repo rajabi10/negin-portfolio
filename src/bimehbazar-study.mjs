@@ -43,8 +43,8 @@ export function bimehbazarSections(lang) {
     section('priorities', t('What eight hours left out', 'آنچه در هشت ساعت نگنجید'),
       t('We placed eight ideas on an impact and effort matrix. Showing instalment amounts was high impact and low effort, so it came first. Full comparison between insurers needed more work, so the design only has its starting point: the Compare button.',
         'هشت ایده را در ماتریس اثر و تلاش گذاشتیم. نمایش مبلغ اقساط اثر زیاد و تلاش کم داشت و اول شد. مقایسه کامل شرکت‌های بیمه کار بیشتری می‌خواست، پس در طرح فقط نقطه شروعش هست: دکمه مقایسه.'),
-      image('priorities', 'Impact and effort matrix · Eight ideas from the team', 'ماتریس اثر و تلاش · هشت ایده تیم') +
-      image('sketches', 'Paper sketches and first wireframes', 'اتودهای کاغذی و اولین وایرفریم‌ها')),
+      image('priorities', 'Impact and effort matrix · Eight ideas from the team', 'ماتریس اثر و تلاش · هشت ایده تیم', 'pc-wide') +
+      image('sketches', 'Paper sketches and first wireframes', 'اتودهای کاغذی و اولین وایرفریم‌ها', 'pc-wide')),
     section('status', t('What is still untested', 'آنچه هنوز آزمون نشده'),
       t('Bimeh Bazar’s product team gave positive feedback on the concept. It was not built or tested with users, so there is no result to report for drop-off.',
         'تیم محصول بیمه‌بازار بازخورد مثبتی به طرح داد. این طرح ساخته یا با کاربران آزمون نشد، پس درباره ریزش کاربران نتیجه‌ای برای گزارش وجود ندارد.'),

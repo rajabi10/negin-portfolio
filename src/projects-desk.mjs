@@ -1,6 +1,7 @@
+import { courseraSections } from './coursera-study.mjs';
+import { hesabSections } from './hesab-study.mjs';
 import { porsantoSections } from './porsanto-study.mjs';
 import { bimehbazarSections } from './bimehbazar-study.mjs';
-import { showcaseLayout } from './showcase-layout.mjs';
 import { customerSections } from './fitters-customer.mjs';
 import { fittersSections } from './fitters-study.mjs';
 import { lingomasterSections } from './lingomaster-study.mjs';
@@ -150,53 +151,18 @@ export function renderCatalog(lang='en'){
 
 // Stable text IDs reference the bilingual transcripts of the original studies.
 const transcripts = {
-  hesabdari: {
-    problem: ["245cac4b09c8a61c", "5d2c44c98f86044b", "0bee615500bf8fb0", "f96b954e4c72ff2c"],
-    research: ["2840d976f63beafe", "fcc40397ceb1f0d6", "33ddee76b2b78076", "4ef7da56e2e72e1a", "4e0b8c4f6e18bb7d", "82ffdd1a20809af4"],
-    design: ["931b731900e0c5b6", "5cd35769562b70fd", "259b66d6834b32fe", "af5a8ade56e6971b", "0d83b51a1813975b", "55937337c8c8daf5"],
-  },
-  coursera: {
-    problem: ["f6b70ae008cc6191", "f9fa2ccacae86ba1", "ec9e2fb9e8bae5e6"],
-    research: ["8e72626e6a60cac5", "ccd67e8489848ff1", "b085c9d2ad409eac", "9e7903cf4a695dbf", "852be9dcb53ef263"],
-    design: ["b4f7b4b7c2d19b53", "e7b375eac0269f23", "d392b0ce64857bec", "80afb88b2ca061c8", "b5e76c13b62b5b13"],
-    outcome: ["ce2d29bfe594cb8b", "23436fcdfe7f702f", "10648101fd9ee96c", "081fb83d155f3f4b"],
-  },
   goldtravel: {
     overview: ["da479054f3674551"],
     design: ["cc75a73eca1fb9e3", "c5eed52d1eb144fc", "875b3e5b452f2173", "fc0bdfb4276c5b96", "820b084a427bcaa4"],
   },
 };
 const publishedGallery={
-  hesabdari:[
-    screen(art+'hesabdari-en/phone-1.webp','Financial management and bank accounts','مدیریت مالی و حساب‌های بانکی'),
-    screen(art+'hesabdari-en/phone-2.webp','Balances and financial overview','موجودی و نمای کلی مالی'),
-    screen(art+'hesabdari-en/phone-3.webp','Recording transactions','ثبت تراکنش‌ها')],
-  coursera:[
-    screen(art+'7d75fcbdfc2966f649.png','Feedback on quiz mistakes','بازخورد درباره پاسخ‌های اشتباه'),
-    screen(art+'1c2d9314b4cdd4a805.png','Redesigned learning experience','تجربه یادگیری پس از بازطراحی'),
-    screen(art+'53b37f02b4718e5c75.png','Personalised learning prompts','یادآوری‌های شخصی‌سازی‌شده')],
   goldtravel:[
     screen(art+'12cc8a76dcf185aa6f.png','Hotel search and selection','جست‌وجو و انتخاب هتل'),
     screen(art+'19d73197b3b4f96ea5.png','Hotel and room details','جزئیات هتل و اتاق'),
     screen(art+'d6c993e891c040ba52.png','Flight search','جست‌وجوی پرواز'),
     screen(art+'dc070a7c7624581e6a.png','Booking vouchers and invoices','واچر رزرو و فاکتور')]
 };
-// Interview passages in the transcripts, shown as quotes with their speaker.
-const quoted = {
-  hesabdari: {ids:["245cac4b09c8a61c","5d2c44c98f86044b","0bee615500bf8fb0","f96b954e4c72ff2c"],source:both('Accounting app user','کاربر نرم‌افزار حسابداری')}
-};
-// Wording that replaces a passage here; the original studies keep their text.
-const revised = {
-  "931b731900e0c5b6": both('The app forecasts cash flow and liquidity, so users know what to expect from their finances in the coming days.','برنامه جریان نقدی و نقدینگی را پیش‌بینی می‌کند تا کاربر از وضعیت مالی روزهای آینده‌اش باخبر باشد.'),
-  "2840d976f63beafe": both('To identify challenges with accounting software, we reviewed online discussions and user feedback. This research helped us uncover the main weaknesses and unmet needs.','برای شناخت چالش‌های نرم‌افزارهای حسابداری، گفت‌وگوهای آنلاین و بازخورد کاربران را بررسی کردیم. این پژوهش ضعف‌های اصلی و نیازهای برآورده‌نشده را نشان داد.'),
-  "ce2d29bfe594cb8b": both('We reached these results after several rounds of user feedback and UI improvements.','پس از چند دور بازخورد کاربر و بهبود رابط کاربری به این نتایج رسیدیم.')
-};
-function passage(p,id,text,lang) {
-  const copy=escape(revised[id]?.[lang]??text);
-  const quotes=quoted[p.slug];
-  if(!quotes?.ids.includes(id)) return '<p>'+copy+'</p>';
-  return showcaseLayout(lang,'').quote(copy,quotes.source[lang]);
-}
 function readStudy(p,lang) {
   const srcLang=['bimehbazar','coursera'].includes(p.slug)?'en':'fa';
   const suffix=lang===srcLang?'text':lang;
@@ -231,6 +197,8 @@ function parsiaFigures(key, lang) {
 function sectionsFor(p,lang) {
   const t=labels[lang];
   if (p.slug === 'porsanto') return porsantoSections(lang);
+  if (p.slug === 'coursera') return courseraSections(lang);
+  if (p.slug === 'hesabdari') return hesabSections(lang);
   if (p.slug === 'bimehbazar') return bimehbazarSections(lang);
   if (p.slug === 'fitters-customer') return customerSections(lang);
   if (p.slug === 'fitters-direct') return fittersSections(lang);
@@ -254,7 +222,7 @@ function sectionsFor(p,lang) {
   for(const [key,ids] of Object.entries(transcripts[p.slug]??{})){
     if(key==='overview')continue;
     const passages=ids.filter(id=>text[id]);
-    if(passages.length)sections.push([key,passages.map(id=>passage(p,id,text[id],lang)).join('')]);
+    if(passages.length)sections.push([key,passages.map(id=>'<p>'+escape(text[id])+'</p>').join('')]);
   }
   if(views)sections.push(['screens',gallery(views,lang)]);
   else sections.push(['screens','<p class="pc-note">'+(p.nda?t.conf:t.pending)+'</p>']);

@@ -12,5 +12,9 @@ export function showcaseLayout(lang, media) {
   }
   const pair = (...items) => '<div class="mh-pair">'+items.join('')+'</div>';
   const quote = (text, source) => '<figure class="pc-quote"><blockquote>'+t('“','«')+text+t('”','»')+'</blockquote><figcaption>'+source+'</figcaption></figure>';
-  return { t, figure, section, pair, quote };
+  // Each row pairs a point (title and copy) with the evidence beside it.
+  const evidence = rows => '<ol class="pc-evidence">' + rows.map(([title, copy, proof]) => '<li><div><h4>'+title+'</h4><p>'+copy+'</p></div>'+proof+'</li>').join('') + '</ol>';
+  const list = items => '<ol>' + items.map(item => '<li>'+item+'</li>').join('') + '</ol>';
+  const side = (content, image) => '<div class="pc-side pc-wide"><div>'+content+'</div>'+image+'</div>';
+  return { t, figure, section, pair, quote, evidence, list, side };
 }
