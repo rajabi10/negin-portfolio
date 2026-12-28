@@ -4,7 +4,7 @@ const players = [
     copy: ['Reads the game first. Interviews and usability tests decide where the play goes.', 'اول بازی را می‌خواند. مصاحبه و تست کاربردپذیری مشخص می‌کنند حرکت بعدی کجاست.'] },
   { x: 262, y: 268, tint: '#b9d7ff', note: [10, 30, 3], name: ['Product design', 'طراحی محصول'], role: ['Shooting guard', 'گارد شوت‌زن'],
     copy: ['Turns business rules into flows and screens people can follow.', 'قوانین کسب‌وکار را به مسیرها و صفحه‌هایی قابل‌فهم تبدیل می‌کند.'] },
-  { x: 40, y: 232, tint: '#c9ebc4', note: [-22, 30, -3], name: ['Design systems', 'سیستم طراحی'], role: ['Small forward', 'فوروارد کوچک'],
+  { x: 40, y: 232, tint: '#c9ebc4', note: [-22, 30, -3], name: ['Design systems', 'دیزاین سیستم'], role: ['Small forward', 'فوروارد کوچک'],
     copy: ['Keeps every screen consistent with shared components and tokens.', 'با کامپوننت‌ها و توکن‌های مشترک، همه صفحه‌ها را هماهنگ نگه می‌دارد.'] },
   { x: 250, y: 128, tint: '#e2ccff', note: [14, 30, 4], name: ['Front-end code', 'کد فرانت‌اند'], role: ['Power forward', 'فوروارد قدرتی'],
     copy: ['HTML, CSS, JavaScript and React. I know what a design costs to build.', 'HTML، CSS، JavaScript و React. می‌دانم ساختن هر طرح چقدر کار می‌برد.'] },

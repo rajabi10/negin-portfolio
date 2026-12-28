@@ -22,7 +22,7 @@ export function customerSections(lang) {
     testing: t('Testing','آزمون')
   };
   return [
-    section('role',t('My role','نقش من'),t('As the Product Designer, I held stakeholder meetings, researched comparable websites, designed the user flows and interfaces, and built the supporting Figma design system.','به‌عنوان طراح محصول، با ذی‌نفعان جلسه داشتم، وب‌سایت‌های مشابه را بررسی کردم، مسیرهای کاربری و رابط‌ها را طراحی کردم و سیستم طراحی را در فیگما ساختم.'),
+    section('role',t('My role','نقش من'),t('As the Product Designer, I held stakeholder meetings, researched comparable websites, designed the user flows and interfaces, and built the supporting Figma design system.','به‌عنوان طراح محصول، با ذی‌نفعان جلسه داشتم، وب‌سایت‌های مشابه را بررسی کردم، مسیرهای کاربری و رابط‌ها را طراحی کردم و دیزاین سیستم را در فیگما ساختم.'),
       paragraph('The product is in development and testing is underway. Findings and measured outcomes will be added as they become available.','محصول در حال توسعه و آزمون است. یافته‌ها و نتایج اندازه‌گیری‌شده پس از آماده شدن اضافه می‌شوند.')),
     section('journey',t('Connecting discovery to a useful enquiry','از پیدا کردن نصاب تا استعلام قیمت'),
       t('Customers need to choose whom to contact and explain a job they may not know how to describe technically. I connected local search results to fitter profiles, with a route to request a quote from either place. The challenge was balancing the effort of making a request with the detail a fitter needs to respond.','مشتری باید نصاب مناسبی انتخاب کند و کاری را توضیح دهد که شاید اصطلاحات فنی آن را نداند. نتایج جست‌وجوی محلی را به پروفایل نصاب وصل کردم و از هر دو مسیر امکان درخواست قیمت گذاشتم. چالش، برقراری تعادل میان زحمت ثبت درخواست و جزئیات لازم برای پاسخ نصاب بود.')),
@@ -47,7 +47,7 @@ export function customerSections(lang) {
     section('system',t('Keeping the journey consistent','یکپارچگی مسیر مشتری'),
       t('I used the shared component library for fields, selection controls, buttons and interaction states. The radio control below lets customers give one answer about who will supply the materials.','برای فیلدها، انتخاب‌ها، دکمه‌ها و وضعیت‌های تعاملی از کتابخانه مشترک استفاده کردم. مشتری با کنترل تک‌انتخابی زیر مشخص می‌کند چه کسی مصالح را تأمین خواهد کرد.'),
       pair(image('../fitters-direct/system/choices-detail','Library · Radio control','کتابخانه · کنترل تک‌انتخابی'),image('materials-detail','Request form · Choosing the material supplier','فرم درخواست · انتخاب تأمین‌کننده مصالح'))+
-      '<a href="#case-fitters-direct">'+t('Explore the design system in the fitter quotation case study','بررسی سیستم طراحی در مطالعه موردی پیشنهاد قیمت نصاب')+'</a>'),
+      '<a href="#case-fitters-direct">'+t('Explore the design system in the fitter quotation case study','بررسی دیزاین سیستم در مطالعه موردی پیشنهاد قیمت نصاب')+'</a>'),
     section('testing',t('What testing needs to establish','آنچه باید در آزمون روشن شود'),
       t('I would follow customers from their first search to a submitted request, then ask fitters to review the resulting brief. Five questions would guide the evaluation.','مشتریان را از اولین جست‌وجو تا ارسال درخواست دنبال می‌کنم و سپس از نصاب‌ها می‌خواهم شرح پروژه را بررسی کنند. پنج پرسش راهنمای این ارزیابی است.'),
       '<ul>'+[
