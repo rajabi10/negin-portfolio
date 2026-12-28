@@ -8,12 +8,13 @@
 .pb-player .pb-name{fill:var(--ink);font:700 12px Lato,Vazirmatn,sans-serif;paint-order:stroke;stroke:var(--surface);stroke-width:4px}
 .pb-p5 circle{fill:#c4511d}
 .pb-ball{fill:#e8743b;stroke:#7d3512;stroke-width:1.4;offset-rotate:0deg;animation:pb-play 9s ease-in-out infinite}
+/* Each stop is a player's share of the route in src/playbook.mjs. */
 @keyframes pb-play{
   0%,5%{offset-distance:0;opacity:1}
-  17%,22%{offset-distance:20.5%}
-  37%,42%{offset-distance:56.5%}
-  54%,59%{offset-distance:77%}
-  69%,75%{offset-distance:81.5%}
+  17%,22%{offset-distance:16.4%}
+  37%,42%{offset-distance:42.1%}
+  54%,59%{offset-distance:67.6%}
+  69%,75%{offset-distance:86.7%}
   86%{offset-distance:100%;opacity:1}
   92%,100%{offset-distance:100%;opacity:0}
 }
