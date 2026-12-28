@@ -88,6 +88,7 @@ const head = `<meta name="robots" content="noindex">${loaderGate}<link rel="styl
     height:clamp(230px,calc(83svh - 31vw - 154px),650px);margin-top:-5vw;
     mask-image:linear-gradient(#000 57%,transparent 99%)}
   #desk > .scroll-cue{display:none}
+  .portrait-wrap picture{display:contents}
   .portrait-wrap img{height:100%;width:100%;object-fit:cover;object-position:center top;transform-origin:50% 85%}
   .studio-contact{order:2;display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 18px;
     background:var(--ink);color:var(--paper);border-radius:17px;font-size:21px;font-weight:700}
@@ -150,7 +151,7 @@ function stage({lang, intro, role, items, folder, meta}) {
     <!-- Same order as on phones, so nothing jumps while the page is still arriving. -->
     ${identity}<a class="studio-cv" href="/${cv}" download>${icon('download')}${fa?'دانلود رزومه':'Download CV'}</a>
     <div class="portrait-wrap">
-      <picture><source media="(min-width:768px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="/assets/desk/negin-illustrated-600.webp" srcset="/assets/desk/negin-illustrated-400.webp 400w, /assets/desk/negin-illustrated-500.webp 500w, /assets/desk/negin-illustrated-600.webp 600w" sizes="68vw" width="800" height="1200" fetchpriority="high" alt="${fa?'تصویر نگین':'Portrait of Negin'}"></picture>
+      <picture><source media="(min-width:768px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="/assets/desk/negin-illustrated-600.webp" srcset="/assets/desk/negin-illustrated-600.webp 600w, /assets/desk/negin-illustrated-800.webp 800w" sizes="92vw" width="800" height="1200" fetchpriority="high" alt="${fa?'تصویر نگین':'Portrait of Negin'}"></picture>
     </div>
     <a class="studio-contact" href="#contact">${fa?'بیا صحبت کنیم':'Let’s talk'}<span aria-hidden="true">${icon('arrow')}</span></a>
     <a class="studio-explore" href="#mobile-projects">${fa?'برای دیدن پروژه‌ها پایین بروید':'Scroll to explore'} ↓</a>
