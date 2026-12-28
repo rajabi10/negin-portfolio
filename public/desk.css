@@ -192,12 +192,13 @@ html[data-theme=dark] .chips span::before { background: currentColor; opacity: .
 
 .titlebar .path-nav a{font:inherit}
 
+/* On phones and tablets every page fills the screen and has its own back link. */
 @media (max-width:1024px) {
-  .page-open :is(#dock,.studio-tools,.desk-header) { display:none }
-  .page-open .window { inset:0; width:100%; border:0; border-radius:0 }
-  .page-open .window .titlebar { justify-content:flex-start; padding:0 16px; flex-shrink:0 }
-  .page-open .titlebar .path-nav { display:none }
-  .page-open .titlebar .home-return {
+  .window-open :is(#dock,.studio-tools,.desk-header) { display:none }
+  .window-open .window { inset:0; width:100%; border:0; border-radius:0 }
+  .window-open .window .titlebar { justify-content:flex-start; padding:0 16px; flex-shrink:0 }
+  .window-open .titlebar .path-nav { display:none }
+  .window-open .titlebar .home-return {
     display:inline-flex; align-items:center; gap:6px; position:static; min-height:44px; padding:0 4px;
   }
 }
