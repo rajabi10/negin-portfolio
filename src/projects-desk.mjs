@@ -1,4 +1,4 @@
-import { porsantoTesting } from './porsanto-testing.mjs';
+import { porsantoSections } from './porsanto-study.mjs';
 import { bimehbazarSections } from './bimehbazar-study.mjs';
 import { showcaseLayout } from './showcase-layout.mjs';
 import { customerSections } from './fitters-customer.mjs';
@@ -150,12 +150,6 @@ export function renderCatalog(lang='en'){
 
 // Stable text IDs reference the bilingual transcripts of the original studies.
 const transcripts = {
-  porsanto: {
-    research: ["fc6143510ad70882", "5bd1aa08e34e117d", "aae3064093439c86", "ad93b4e917a2d9bf"],
-    problem: ["1eedf05ab9046399", "2f142f11585a834c", "21abc5c882ab1a92", "08c4d76c18efa9d1"],
-    design: ["f07b007a281eb2ca", "28b460f04d77e3a9", "e57191b8ab2c513b", "5752f1d5caee5e39", "8b66a115a60bc686", "2a5180f4601db2a2"],
-    outcome: ["e370643014e0a418", "e347a2f37903a3f8", "e5c047991c30c1c0"],
-  },
   hesabdari: {
     problem: ["245cac4b09c8a61c", "5d2c44c98f86044b", "0bee615500bf8fb0", "f96b954e4c72ff2c"],
     research: ["2840d976f63beafe", "fcc40397ceb1f0d6", "33ddee76b2b78076", "4ef7da56e2e72e1a", "4e0b8c4f6e18bb7d", "82ffdd1a20809af4"],
@@ -173,9 +167,6 @@ const transcripts = {
   },
 };
 const publishedGallery={
-  porsanto:[
-    screen(art+'porsanto-en/screen-dashboard.webp','Commission dashboard','داشبورد مدیریت پورسانت'),
-    screen(art+'porsanto-en/screen-allocation.webp','Allocating commission credits','تخصیص اعتبار پورسانت')],
   hesabdari:[
     screen(art+'hesabdari-en/phone-1.webp','Financial management and bank accounts','مدیریت مالی و حساب‌های بانکی'),
     screen(art+'hesabdari-en/phone-2.webp','Balances and financial overview','موجودی و نمای کلی مالی'),
@@ -190,10 +181,8 @@ const publishedGallery={
     screen(art+'d6c993e891c040ba52.png','Flight search','جست‌وجوی پرواز'),
     screen(art+'dc070a7c7624581e6a.png','Booking vouchers and invoices','واچر رزرو و فاکتور')]
 };
-const storyboards=[1,2,3,4].map((n,i)=>screen(art+'porsanto-en/story-'+n+'.webp',['A beneficiary calls about a delayed payment','The manager traces the payment in a spreadsheet','Checking the records','Deciding how to follow up'][i],['تماس ذی‌نفع درباره تأخیر پرداخت','پیگیری پرداخت در فایل اکسل','بررسی سوابق پرداخت','تصمیم درباره پیگیری بعدی'][i]));
 // Interview passages in the transcripts, shown as quotes with their speaker.
 const quoted = {
-  porsanto: {ids:["5bd1aa08e34e117d","aae3064093439c86","ad93b4e917a2d9bf"],source:both('Marketing manager, interview','مدیر بازاریابی، مصاحبه')},
   hesabdari: {ids:["245cac4b09c8a61c","5d2c44c98f86044b","0bee615500bf8fb0","f96b954e4c72ff2c"],source:both('Accounting app user','کاربر نرم‌افزار حسابداری')}
 };
 // Wording that replaces a passage here; the original studies keep their text.
@@ -241,6 +230,7 @@ function parsiaFigures(key, lang) {
 }
 function sectionsFor(p,lang) {
   const t=labels[lang];
+  if (p.slug === 'porsanto') return porsantoSections(lang);
   if (p.slug === 'bimehbazar') return bimehbazarSections(lang);
   if (p.slug === 'fitters-customer') return customerSections(lang);
   if (p.slug === 'fitters-direct') return fittersSections(lang);
@@ -265,15 +255,12 @@ function sectionsFor(p,lang) {
     if(key==='overview')continue;
     const passages=ids.filter(id=>text[id]);
     if(passages.length)sections.push([key,passages.map(id=>passage(p,id,text[id],lang)).join('')]);
-    if(key==='problem'&&p.slug==='porsanto') sections.push(['story',gallery(storyboards,lang)]);
   }
   if(views)sections.push(['screens',gallery(views,lang)]);
   else sections.push(['screens','<p class="pc-note">'+(p.nda?t.conf:t.pending)+'</p>']);
   const outcome=sections.findIndex(([key])=>key==='outcome');
   if(outcome>=0)sections.push(...sections.splice(outcome,1));
-  const result=sections.map(([key,html])=>({key,title:t[key],html}));
-  if(p.slug==='porsanto')result.splice(result.findIndex(({key})=>key==='outcome'),0,porsantoTesting(lang));
-  return result;
+  return sections.map(([key,html])=>({key,title:t[key],html}));
 }
 const details = {
   bimehbazar: [both('Five product designers','پنج طراح محصول'), both('Insurance Offer page · eight-hour challenge','صفحه پیشنهادهای بیمه · چالش هشت‌ساعته')],
