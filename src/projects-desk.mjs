@@ -1,3 +1,4 @@
+import { porsantoTesting } from './porsanto-testing.mjs';
 import { bimehbazarSections } from './bimehbazar-study.mjs';
 import { showcaseLayout } from './showcase-layout.mjs';
 import { customerSections } from './fitters-customer.mjs';
@@ -153,7 +154,7 @@ const transcripts = {
     research: ["fc6143510ad70882", "5bd1aa08e34e117d", "aae3064093439c86", "ad93b4e917a2d9bf"],
     problem: ["1eedf05ab9046399", "2f142f11585a834c", "21abc5c882ab1a92", "08c4d76c18efa9d1"],
     design: ["f07b007a281eb2ca", "28b460f04d77e3a9", "e57191b8ab2c513b", "5752f1d5caee5e39", "8b66a115a60bc686", "2a5180f4601db2a2"],
-    outcome: ["4f5effad8b337933", "e370643014e0a418", "e347a2f37903a3f8", "e5c047991c30c1c0"],
+    outcome: ["e370643014e0a418", "e347a2f37903a3f8", "e5c047991c30c1c0"],
   },
   hesabdari: {
     problem: ["245cac4b09c8a61c", "5d2c44c98f86044b", "0bee615500bf8fb0", "f96b954e4c72ff2c"],
@@ -174,8 +175,7 @@ const transcripts = {
 const publishedGallery={
   porsanto:[
     screen(art+'porsanto-en/screen-dashboard.webp','Commission dashboard','داشبورد مدیریت پورسانت'),
-    screen(art+'porsanto-en/screen-allocation.webp','Allocating commission credits','تخصیص اعتبار پورسانت'),
-    screen(art+'porsanto-en/screen-release.webp','Releasing approved credit','آزادسازی اعتبار تأییدشده')],
+    screen(art+'porsanto-en/screen-allocation.webp','Allocating commission credits','تخصیص اعتبار پورسانت')],
   hesabdari:[
     screen(art+'hesabdari-en/phone-1.webp','Financial management and bank accounts','مدیریت مالی و حساب‌های بانکی'),
     screen(art+'hesabdari-en/phone-2.webp','Balances and financial overview','موجودی و نمای کلی مالی'),
@@ -198,7 +198,6 @@ const quoted = {
 };
 // Wording that replaces a passage here; the original studies keep their text.
 const revised = {
-  "4f5effad8b337933": both('We ran usability tests with two marketing companies, including Ofogh Darou. Marketing and finance managers used the prototype to work through allocation and release flows, then shared their experiences with us.','تست کاربردپذیری را با دو شرکت بازاریابی، از جمله افق دارو، اجرا کردیم. مدیران بازاریابی و مالی با پروتوتایپ، مسیرهای تخصیص و آزادسازی پورسانت را طی کردند و تجربه‌شان را با ما در میان گذاشتند.'),
   "931b731900e0c5b6": both('The app forecasts cash flow and liquidity, so users know what to expect from their finances in the coming days.','برنامه جریان نقدی و نقدینگی را پیش‌بینی می‌کند تا کاربر از وضعیت مالی روزهای آینده‌اش باخبر باشد.'),
   "2840d976f63beafe": both('To identify challenges with accounting software, we reviewed online discussions and user feedback. This research helped us uncover the main weaknesses and unmet needs.','برای شناخت چالش‌های نرم‌افزارهای حسابداری، گفت‌وگوهای آنلاین و بازخورد کاربران را بررسی کردیم. این پژوهش ضعف‌های اصلی و نیازهای برآورده‌نشده را نشان داد.'),
   "ce2d29bfe594cb8b": both('We reached these results after several rounds of user feedback and UI improvements.','پس از چند دور بازخورد کاربر و بهبود رابط کاربری به این نتایج رسیدیم.')
@@ -272,7 +271,9 @@ function sectionsFor(p,lang) {
   else sections.push(['screens','<p class="pc-note">'+(p.nda?t.conf:t.pending)+'</p>']);
   const outcome=sections.findIndex(([key])=>key==='outcome');
   if(outcome>=0)sections.push(...sections.splice(outcome,1));
-  return sections.map(([key,html])=>({key,title:t[key],html}));
+  const result=sections.map(([key,html])=>({key,title:t[key],html}));
+  if(p.slug==='porsanto')result.splice(result.findIndex(({key})=>key==='outcome'),0,porsantoTesting(lang));
+  return result;
 }
 const details = {
   bimehbazar: [both('Five product designers','پنج طراح محصول'), both('Insurance Offer page · eight-hour challenge','صفحه پیشنهادهای بیمه · چالش هشت‌ساعته')],

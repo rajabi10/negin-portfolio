@@ -317,3 +317,5 @@ html:not([data-theme=dark]) .pc-tags span {
 .pc-quote{margin:1.1rem 0;padding-inline-start:1rem;border-inline-start:3px solid var(--pc-line);max-width:67ch}
 .pc-quote blockquote{margin:0;line-height:1.65;color:var(--pc-body)}
 .pc-quote figcaption{margin-block-start:.3rem;font-size:.875rem;color:var(--pc-mute,var(--muted))}
+.pc-study section h4{margin-block:28px 0}
+.pc-study section h4+p{margin-top:6px}
