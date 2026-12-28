@@ -336,3 +336,6 @@ html:not([data-theme=dark]) .pc-tags span {
 @media(max-width:760px){.pc-side{grid-template-columns:1fr;gap:0}.pc-evidence>li{grid-template-columns:1fr;gap:10px}.pc-story{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pc-phones .mh-screen img{max-width:300px;margin-inline:auto}
 .pc-phones .mh-screen>a:has(img){background:#e9ebf8}
+
+/* A project title takes focus when its window opens, for screen readers. It is not a control, so no ring. */
+:is(h1,h2)[tabindex="-1"]:focus-visible{outline:none}

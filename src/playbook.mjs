@@ -105,12 +105,12 @@ function court(lang) {
   const air = route(legs, 'pb-air'), ground = route(legs.map(leg => leg.map(([x, y]) => [x, y, 0])), 'pb-ground');
   const [bx, by] = at(rim.x, rim.y);
 
-  return `<svg class="pb-court" viewBox="0 0 770 610" aria-hidden="true"><style>${air.css}${ground.css}</style><defs>
-    <linearGradient id="pb-wood" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#f3cd98"/><stop offset="1" stop-color="#dc9b56"/></linearGradient>
-    <radialGradient id="pb-glow"><stop offset="0" stop-color="#101a2c" stop-opacity=".32"/><stop offset="1" stop-color="#101a2c" stop-opacity="0"/></radialGradient>
-    <radialGradient id="pb-ball" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffab6b"/><stop offset=".55" stop-color="#ec7430"/><stop offset="1" stop-color="#a94212"/></radialGradient></defs>
-    <ellipse cx="385" cy="398" rx="375" ry="205" fill="url(#pb-glow)"/>${floor}${passes}<ellipse class="pb-ball-shade" rx="10" ry="6" style="offset-path:path('${ground.path}')"/><ellipse class="pb-shade" cx="${bx}" cy="${by}" rx="18" ry="10"/>${hoop}${figures}${notes}
-    <g class="pb-ball" style="offset-path:path('${air.path}')"><circle r="12.5" fill="url(#pb-ball)"/><path d="M-12.5 0H12.5M0-12.5V12.5M-8.8-8.8C-3.5-4-3.5 4-8.8 8.8M8.8-8.8C3.5-4 3.5 4 8.8 8.8"/></g></svg>`;
+  // The ball has its own layer, so its motion never repaints the glowing court under it.
+  return `<span class="pb-court" aria-hidden="true"><svg viewBox="0 0 770 610"><defs>
+    <linearGradient id="pb-wood" x1="0" y1="0" x2=".3" y2="1"><stop class="pb-wood-far" offset="0"/><stop class="pb-wood-near" offset="1"/></linearGradient>
+    <radialGradient id="pb-glow"><stop class="pb-glow-in" offset="0"/><stop class="pb-glow-out" offset="1"/></radialGradient></defs>
+    <ellipse cx="385" cy="398" rx="375" ry="205" fill="url(#pb-glow)"/>${floor}${passes}<ellipse class="pb-shade" cx="${bx}" cy="${by}" rx="18" ry="10"/>${hoop}${figures}${notes}</svg>
+    <svg class="pb-air" viewBox="0 0 770 610"><style>${air.css}${ground.css}</style><defs><radialGradient id="pb-ball" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffab6b"/><stop offset=".55" stop-color="#ec7430"/><stop offset="1" stop-color="#a94212"/></radialGradient></defs><ellipse class="pb-ball-shade" rx="10" ry="6" style="offset-path:path('${ground.path}')"/><g class="pb-ball" style="offset-path:path('${air.path}')"><circle r="12.5" fill="url(#pb-ball)"/><path d="M-12.5 0H12.5M0-12.5V12.5M-8.8-8.8C-3.5-4-3.5 4-8.8 8.8M8.8-8.8C3.5-4 3.5 4 8.8 8.8"/></g></svg></span>`;
 }
 
 export function playbookCard(lang) {

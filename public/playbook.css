@@ -1,5 +1,9 @@
 /* The playbook: a coach's board on the desk, and the full board in its window. */
-.pb-court{display:block;width:100%;height:auto;overflow:visible}
+.pb-court{position:relative;display:block}
+.pb-court svg{display:block;width:100%;height:auto;overflow:visible;will-change:transform}
+.pb-court .pb-air{position:absolute;inset:0}
+.pb-wood-far{stop-color:#f3cd98}.pb-wood-near{stop-color:#dc9b56}
+.pb-glow-in{stop-color:#101a2c;stop-opacity:.32}.pb-glow-out{stop-color:#101a2c;stop-opacity:0}
 .pb-edge{fill:#24406f}.pb-side{fill:#1a2f55}.pb-side-dark{fill:#13233f}
 .pb-planks{fill:none;stroke:#a8672c;stroke-width:1;opacity:.28}
 .pb-paint{fill:#e0672c;opacity:.88}
@@ -22,6 +26,31 @@
 .pb-ball,.pb-ball-shade{offset-rotate:0deg;animation:pb-air 10s ease-in-out infinite}
 .pb-ball-shade{animation-name:pb-ground}
 @media(prefers-reduced-motion:reduce){.pb-ball,.pb-ball-shade{animation:none;offset-distance:0%}}
+
+/* Dark mode: the lights go off and the court lines, passes and hoop glow. */
+[data-theme=dark] .pb-court{--ice:#8fc0ff;--fire:#ff8a3d}
+[data-theme=dark] .pb-wood-far{stop-color:#1a2950}
+[data-theme=dark] .pb-wood-near{stop-color:#0b1228}
+[data-theme=dark] .pb-glow-in{stop-color:#3f6fd6;stop-opacity:.34}
+[data-theme=dark] .pb-glow-out{stop-color:#3f6fd6}
+[data-theme=dark] .pb-edge{fill:#101a35;stroke:#4d86e8;stroke-width:2;filter:drop-shadow(0 0 7px #3b78ef)}
+[data-theme=dark] :is(.pb-side,.pb-side-dark){stroke:#3b6fd0;stroke-width:1.2;stroke-linejoin:round}
+[data-theme=dark] .pb-side{fill:#1b3166}
+[data-theme=dark] .pb-side-dark{fill:#122147}
+[data-theme=dark] .pb-planks{stroke:#7ea2e6;opacity:.13}
+[data-theme=dark] .pb-paint{fill:#ff6a1f;opacity:.2}
+[data-theme=dark] .pb-lines{stroke:var(--ice);stroke-width:2.4;opacity:1;filter:drop-shadow(0 0 3px #4b8dff) drop-shadow(0 0 9px #2f6df0)}
+[data-theme=dark] :is(.pb-pass,.pb-tip){stroke:var(--fire);filter:drop-shadow(0 0 3px #ff6a1f) drop-shadow(0 0 9px #ff5a0a)}
+[data-theme=dark] .pb-post{stroke:#2c3d66}
+[data-theme=dark] .pb-board-face{fill:#0f1a36;fill-opacity:.85;stroke:var(--ice);stroke-width:3;filter:drop-shadow(0 0 6px #2f6df0)}
+[data-theme=dark] :is(.pb-board-box,.pb-rim){stroke:var(--fire);filter:drop-shadow(0 0 4px #ff6a1f) drop-shadow(0 0 10px #ff5a0a)}
+[data-theme=dark] .pb-net{stroke:#c9dcff}
+[data-theme=dark] :is(.pb-shade,.pb-ball-shade){fill:#000;opacity:.42}
+[data-theme=dark] .pb-shirt{fill:#223b7a}
+[data-theme=dark] .pb-trim{stroke:var(--ice);filter:drop-shadow(0 0 4px #3b78ef)}
+[data-theme=dark] .pb-p5 .pb-shirt{fill:#e8541c}
+[data-theme=dark] .pb-p5 .pb-trim{stroke:#ffd0ab;filter:drop-shadow(0 0 7px #ff6a1f)}
+[data-theme=dark] .pb-ball{filter:drop-shadow(0 0 7px #ff7a2a)}
 
 .studio-playbook{position:absolute;z-index:1;inset-inline-start:43.5%;bottom:104px;width:min(48%,calc((100svh - 356px) * 1.262));display:block;border-radius:24px;transition:translate .25s}
 .studio-playbook:is(:hover,:focus-visible){translate:0 -4px}
