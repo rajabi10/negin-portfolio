@@ -312,3 +312,8 @@ html:not([data-theme=dark]) .pc-tags span {
 /* Small print under screenshots, and short full-width screens that need no crop. */
 .pc-data-note{margin:.25rem 0 1.5rem;font-size:.8125rem;color:var(--pc-mute,var(--muted))}
 @media(max-width:700px){.mh-short .mh-scroll{max-height:none;-webkit-mask-image:none;mask-image:none}}
+
+/* Interview quotes: set apart from the designer's own voice, with the speaker named. */
+.pc-quote{margin:1.1rem 0;padding-inline-start:1rem;border-inline-start:3px solid var(--pc-line);max-width:67ch}
+.pc-quote blockquote{margin:0;line-height:1.65;color:var(--pc-body)}
+.pc-quote figcaption{margin-block-start:.3rem;font-size:.875rem;color:var(--pc-mute,var(--muted))}

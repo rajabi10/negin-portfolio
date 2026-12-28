@@ -11,5 +11,6 @@ export function showcaseLayout(lang, media) {
     return {key, title, html:(copy ? '<p>'+copy+'</p>' : '')+content};
   }
   const pair = (...items) => '<div class="mh-pair">'+items.join('')+'</div>';
-  return { t, figure, section, pair };
+  const quote = (text, source) => '<figure class="pc-quote"><blockquote>'+t('“','«')+text+t('”','»')+'</blockquote><figcaption>'+source+'</figcaption></figure>';
+  return { t, figure, section, pair, quote };
 }
