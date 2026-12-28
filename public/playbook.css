@@ -52,11 +52,28 @@
 [data-theme=dark] .pb-p5 .pb-trim{stroke:#ffd0ab;filter:drop-shadow(0 0 7px #ff6a1f)}
 [data-theme=dark] .pb-ball{filter:drop-shadow(0 0 7px #ff7a2a)}
 
-.studio-playbook{position:absolute;z-index:1;inset-inline-start:43.5%;bottom:104px;width:min(48%,calc((100svh - 356px) * 1.262));display:block;border-radius:24px;transition:translate .25s}
+/* Phones get one soft glow per line instead of two, which is far cheaper to paint. */
+@media(max-width:767px){
+  [data-theme=dark] .pb-lines{filter:drop-shadow(0 0 5px #3b78ef)}
+  [data-theme=dark] :is(.pb-pass,.pb-tip,.pb-board-box,.pb-rim){filter:drop-shadow(0 0 5px #ff6a1f)}
+  [data-theme=dark] :is(.pb-edge,.pb-board-face,.pb-trim,.pb-p5 .pb-trim,.pb-ball){filter:none}
+}
+
+.studio-playbook{position:absolute;z-index:1;inset-inline-start:45%;bottom:104px;width:min(54%,calc((100svh - 386px) * 1.262));display:block;border-radius:24px;transition:translate .25s}
 .studio-playbook:is(:hover,:focus-visible){translate:0 -4px}
 .studio-playbook b{position:absolute;inset-inline-start:4%;top:9%;display:inline-flex;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:100px;background:var(--surface);font-size:14px;line-height:1.3}
 .studio-playbook i{font-style:normal}
-@media(min-width:1025px){.studio .studio-portrait{inset-inline-start:auto;inset-inline-end:-1%;width:13%;height:27%;z-index:2}}
+/* The portrait sits beside the name; the availability badge goes above the greeting. */
+.studio-face{border-radius:50%;object-fit:cover;background:linear-gradient(#dfe7f6,#b9c8e8);border:2px solid var(--surface);box-shadow:0 0 0 2px var(--accent)}
+[data-theme=dark] .studio-face{background:linear-gradient(#23376d,#111b38);border-color:#0b1228;box-shadow:0 0 0 2px #8fc0ff,0 0 16px #2f6df0}
+@media(min-width:768px){
+  .studio .hello{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:18px;row-gap:5px}
+  .studio-face{grid-row:1/3;width:clamp(76px,6.2vw,120px);height:auto;aspect-ratio:1}
+  .studio .hello .available{order:-1;grid-column:2;grid-row:1;justify-self:start;align-self:end}
+  .studio .hello>span{grid-column:2;grid-row:2;align-self:start}
+}
+@media(min-width:768px) and (max-width:1024px){.studio .hello{justify-content:center;text-align:start}}
+@media(max-width:767px){.studio-face{display:none}}
 .studio-item small{font-size:11.5px;font-weight:400;color:var(--muted)}
 .studio .intro .studio-role{font-size:15px;margin:-4px 0 14px;max-width:none;color:var(--muted)}
 .studio-role b{color:var(--ink)}
@@ -64,13 +81,13 @@
 .studio-cv svg{width:16px;height:16px}
 .studio-cv:is(:hover,:focus-visible){border-color:var(--accent)}
 @media(min-width:1600px){
-  .studio-playbook{inset-inline-start:45%;bottom:112px;width:min(46%,calc((100svh - 320px) * 1.262))}
-  .studio .studio-portrait{inset-inline-end:1.5%;width:12%;height:24%}
+  .studio-playbook{inset-inline-start:47%;bottom:112px;width:min(48%,calc((100svh - 320px) * 1.262))}
   .studio-cv{inset-inline-end:clamp(28px,2.4vw,56px)}
 }
 @media(max-width:1024px){
   .studio-cv,.studio .intro .studio-role{display:none}
-  .studio-playbook{position:relative;inset:auto;order:6;width:100%;max-width:620px;margin:20px auto 0}
+  .studio-playbook{position:relative;inset:auto;order:6;width:100%;max-width:620px;margin:20px auto 28px}
+  .studio .intro .chips{margin-bottom:18px}
   .studio-playbook b{top:0;inset-inline-start:0}
 }
 
@@ -91,3 +108,4 @@ html[lang=fa] .playbook h2{letter-spacing:0}
 .playbook footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
 .playbook footer li{padding:5px 13px;border:1px solid var(--line);border-radius:100px;font-size:14px}
 @media(max-width:760px){.pb-roster{grid-template-columns:minmax(0,1fr)}.playbook{grid-template-columns:minmax(0,1fr);padding:22px 16px}}
+@media(max-width:767px){.studio-playbook{margin-bottom:0}}

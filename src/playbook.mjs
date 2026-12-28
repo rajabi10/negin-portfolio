@@ -31,7 +31,8 @@ function camera(mirror) {
   };
 }
 
-function court(lang) {
+// `where` keeps gradient ids unique, because the desk and the window both hold a court.
+function court(lang, where) {
   const fa = lang === 'fa' ? 1 : 0;
   const at = camera(fa);
   const point = (...floor) => at(...floor).slice(0, 2).join(' ');
@@ -46,7 +47,7 @@ function court(lang) {
 
   const planks = Array.from({ length: 19 }, (_, i) => line([[(i + 1) * 15, 0], [(i + 1) * 15, l]])).join('');
   const floor = `<path class="pb-side" d="${shape([[0, l], [w, l], [w, l, -slab], [0, l, -slab]])}"/><path class="pb-side pb-side-dark" d="${shape([[w, 0], [w, l], [w, l, -slab], [w, 0, -slab]])}"/><path class="pb-side pb-side-dark" d="${shape([[0, 0], [0, l], [0, l, -slab], [0, 0, -slab]])}"/>
-    <path class="pb-edge" d="${shape(box(0, 0, w, l))}"/><path fill="url(#pb-wood)" d="${shape(box(9, 9, w - 9, l - 9))}"/><path class="pb-planks" d="${planks}"/>
+    <path class="pb-edge" d="${shape(box(0, 0, w, l))}"/><path fill="url(#pb-wood-${where})" d="${shape(box(9, 9, w - 9, l - 9))}"/><path class="pb-planks" d="${planks}"/>
     <path class="pb-paint" d="${shape(box(104, 9, 196, 142))}"/><path class="pb-paint" d="${shape(arc(150, l - 9, 46, 180, 360))}"/>
     <path class="pb-lines" d="${shape(box(9, 9, w - 9, l - 9))}${line([[104, 9], [104, 142], [196, 142], [196, 9]])}${line(arc(150, 142, 46, 0, 180))}${line([[28, 9], [28, 86], ...arc(150, 86, 122, 180, 0), [272, 86], [272, 9]])}${line(arc(150, l - 9, 46, 180, 360))}"/>`;
 
@@ -107,22 +108,22 @@ function court(lang) {
 
   // The ball has its own layer, so its motion never repaints the glowing court under it.
   return `<span class="pb-court" aria-hidden="true"><svg viewBox="0 0 770 610"><defs>
-    <linearGradient id="pb-wood" x1="0" y1="0" x2=".3" y2="1"><stop class="pb-wood-far" offset="0"/><stop class="pb-wood-near" offset="1"/></linearGradient>
-    <radialGradient id="pb-glow"><stop class="pb-glow-in" offset="0"/><stop class="pb-glow-out" offset="1"/></radialGradient></defs>
-    <ellipse cx="385" cy="398" rx="375" ry="205" fill="url(#pb-glow)"/>${floor}${passes}<ellipse class="pb-shade" cx="${bx}" cy="${by}" rx="18" ry="10"/>${hoop}${figures}${notes}</svg>
-    <svg class="pb-air" viewBox="0 0 770 610"><style>${air.css}${ground.css}</style><defs><radialGradient id="pb-ball" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffab6b"/><stop offset=".55" stop-color="#ec7430"/><stop offset="1" stop-color="#a94212"/></radialGradient></defs><ellipse class="pb-ball-shade" rx="10" ry="6" style="offset-path:path('${ground.path}')"/><g class="pb-ball" style="offset-path:path('${air.path}')"><circle r="12.5" fill="url(#pb-ball)"/><path d="M-12.5 0H12.5M0-12.5V12.5M-8.8-8.8C-3.5-4-3.5 4-8.8 8.8M8.8-8.8C3.5-4 3.5 4 8.8 8.8"/></g></svg></span>`;
+    <linearGradient id="pb-wood-${where}" x1="0" y1="0" x2=".3" y2="1"><stop class="pb-wood-far" offset="0"/><stop class="pb-wood-near" offset="1"/></linearGradient>
+    <radialGradient id="pb-glow-${where}"><stop class="pb-glow-in" offset="0"/><stop class="pb-glow-out" offset="1"/></radialGradient></defs>
+    <ellipse cx="385" cy="398" rx="375" ry="205" fill="url(#pb-glow-${where})"/>${floor}${passes}<ellipse class="pb-shade" cx="${bx}" cy="${by}" rx="18" ry="10"/>${hoop}${figures}${notes}</svg>
+    <svg class="pb-air" viewBox="0 0 770 610"><style>${air.css}${ground.css}</style><defs><radialGradient id="pb-ball-${where}" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffab6b"/><stop offset=".55" stop-color="#ec7430"/><stop offset="1" stop-color="#a94212"/></radialGradient></defs><ellipse class="pb-ball-shade" rx="10" ry="6" style="offset-path:path('${ground.path}')"/><g class="pb-ball" style="offset-path:path('${air.path}')"><circle r="12.5" fill="url(#pb-ball-${where})"/><path d="M-12.5 0H12.5M0-12.5V12.5M-8.8-8.8C-3.5-4-3.5 4-8.8 8.8M8.8-8.8C3.5-4 3.5 4 8.8 8.8"/></g></svg></span>`;
 }
 
 export function playbookCard(lang) {
   const t = (en, fa) => lang === 'fa' ? fa : en;
-  return `<a class="studio-playbook" href="#playbook">${court(lang)}<b>${t('My starting five', 'پنج بازیکن اصلی من')} <i aria-hidden="true">${t('→', '←')}</i></b></a>`;
+  return `<a class="studio-playbook" href="#playbook">${court(lang, 'desk')}<b>${t('My starting five', 'پنج بازیکن اصلی من')} <i aria-hidden="true">${t('→', '←')}</i></b></a>`;
 }
 
 export function renderPlaybook(lang) {
   const t = (en, fa) => lang === 'fa' ? fa : en;
   const fa = lang === 'fa' ? 1 : 0;
   return `<div class="playbook"><header><h2>${t('My starting five', 'پنج بازیکن اصلی من')}</h2><p>${t('I play basketball, and I work the same way. The ball starts with research and moves until there is a real product.', 'من بسکتبال بازی می‌کنم و کارم هم همین‌طور پیش می‌رود. توپ از پژوهش شروع می‌شود و تا رسیدن به یک محصول واقعی دست‌به‌دست می‌شود.')}</p></header>
-  <div class="pb-board">${court(lang)}</div>
+  <div class="pb-board">${court(lang, 'window')}</div>
   <ol class="pb-roster">${players.map((player, i) => `<li data-player="${i + 1}"><span aria-hidden="true">${fa ? '۱۲۳۴۵'[i] : i + 1}</span><div><h3>${player.name[fa]} <small>${player.role[fa]}</small></h3><p>${player.copy[fa]}</p></div></li>`).join('')}</ol>
   <footer><h3>${t('On the bench, ready to come in', 'روی نیمکت، آماده ورود به بازی')}</h3><ul>${bench.map(name => `<li dir="ltr">${name}</li>`).join('')}</ul></footer></div>`;
 }

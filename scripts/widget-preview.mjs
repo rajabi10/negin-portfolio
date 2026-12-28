@@ -17,7 +17,6 @@ const head = `<meta name="robots" content="noindex">${loaderGate}<link rel="styl
 .studio .intro{inset-inline-start:12%;top:auto;bottom:100px;width:42%}
 .studio .intro h1{font-size:clamp(60px,min(7vw,10vh),115px);margin:14px 0}
 .studio .intro p{max-width:39ch}
-.studio-portrait{position:absolute;inset-inline-start:55%;bottom:100px;width:24%;height:44%;object-fit:contain;object-position:center bottom}
 .studio-widgets{position:absolute;inset-inline-start:3%;top:114px;display:flex;gap:10px}
 .studio-widget{width:clamp(106px,10vw,150px);aspect-ratio:1;display:grid;align-content:space-between;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--surface);box-shadow:inset 0 1px #ffffff16}
 .studio-widget small{font:600 11px/1.3 Lato,sans-serif;letter-spacing:.02em}
@@ -61,7 +60,6 @@ const head = `<meta name="robots" content="noindex">${loaderGate}<link rel="styl
 #stage.studio{min-height:0;height:auto;display:flex;flex-direction:column;width:100%;padding:22px 6% 0}
 .studio .intro{position:relative;inset:auto;width:100%;text-align:center;order:0}
 .studio .intro h1{font-size:clamp(50px,11vw,84px)}.studio .intro p{margin-inline:auto}
-.studio-portrait{position:relative;inset:auto;width:70%;height:clamp(180px,29svh,310px);order:1;margin:10px auto 0}
 .studio-widgets{position:relative;inset:auto;order:2;width:100%;max-width:470px;justify-content:center;margin:0 auto 10px;gap:8px}
 .studio-widget{width:50%;aspect-ratio:auto;min-height:86px;padding:11px 14px;gap:4px}.studio-widget strong{font-size:26px}
 .studio-projects{display:none}.studio+.scroll-cue{display:none}
@@ -77,7 +75,7 @@ const head = `<meta name="robots" content="noindex">${loaderGate}<link rel="styl
   #stage.studio{padding:clamp(12px,3svh,30px) 4% 0;align-items:stretch}
   .studio .intro{text-align:start;z-index:0}
   .studio .hello{justify-content:flex-start}
-  .studio .intro :is(p,.available),.studio-portrait{display:none}
+  .studio .intro :is(p,.available){display:none}
   .studio .intro,.studio .intro h1{position:static}
   .studio .intro{display:contents}
   .studio .intro .hello,.studio .intro h1{order:0}
@@ -109,13 +107,12 @@ const head = `<meta name="robots" content="noindex">${loaderGate}<link rel="styl
 @media(min-width:1600px){
   #stage.studio{width:100%}
   #stage.studio>.studio-item:not(.studio-origin){inset-inline-start:auto;inset-inline-end:clamp(28px,2.4vw,56px);top:calc(clamp(96px,11vh,150px) + var(--row) * clamp(146px,15vh,176px))}
-  .studio .intro{inset-inline-start:10%;top:51%;bottom:auto;translate:0 -50%;width:46%}
+  .studio .intro{inset-inline-start:10%;top:55%;bottom:auto;translate:0 -50%;width:46%}
   .studio .intro h1{font-size:clamp(115px,min(7.6vw,13vh),190px)}
   .studio .intro p{font-size:clamp(21px,1.05vw,25px);max-width:36ch}
   .studio .intro .hello>span{font-size:clamp(32px,1.75vw,42px)}
   .studio .intro .available{font-size:clamp(14px,.75vw,17px);padding:5px 12px}
   .studio .intro .chips span{font-size:clamp(13px,.7vw,16px);padding:6px 13px}
-  .studio-portrait{inset-inline-start:59%;width:25%;height:min(62%,880px);bottom:87px}
   .studio-widgets{inset-inline-start:10%;top:clamp(96px,11vh,150px)}
 }
 /* Phone spacing: 8px inside a group, 16px between related blocks, 32px between sections, one 16px side margin. */
@@ -147,8 +144,16 @@ function stage({lang, intro, role, items, folder, meta}) {
     `<div class="studio-item" data-extra data-item="${project.slug}" style="--folder:${project.folderColor}"><a class="studio-project-link" draggable="false" href="#case-${project.slug}">${folder}<bdi>${project.name}</bdi></a><button type="button" class="folder-options" aria-label="${fa?'گزینه‌های بیشتر برای':'More options for'} ${project.name}" aria-haspopup="menu" aria-controls="project-options" aria-expanded="false">${icon('more')}</button></div>`
   ).join('');
   // The desktop has no notes below the fold, so the current role sits under the introduction.
-  const identity = intro.replace('<div class="chips">', `<p class="studio-role">${role}</p><div class="chips">`);
+  const face = `<img class="studio-face" src="/assets/desk/negin-face.webp" width="96" height="96" loading="lazy" alt="${fa?'تصویر نگین':'Portrait of Negin'}">`;
+  const identity = intro.replace('<div class="hello">', `<div class="hello">${face}`).replace('<div class="chips">', `<p class="studio-role">${role}</p><div class="chips">`);
   return `<div id="stage" class="studio" tabindex="0" aria-label="${fa?'میز کار':'Desktop canvas'}">
+    <!-- Same order as on phones, so nothing jumps while the page is still arriving. -->
+    ${identity}<a class="studio-cv" href="/${cv}" download>${icon('download')}${fa?'دانلود رزومه':'Download CV'}</a>
+    <div class="portrait-wrap">
+      <picture><source media="(min-width:768px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="/assets/desk/negin-illustrated-600.webp" srcset="/assets/desk/negin-illustrated-400.webp 400w, /assets/desk/negin-illustrated-500.webp 500w, /assets/desk/negin-illustrated-600.webp 600w" sizes="68vw" width="800" height="1200" fetchpriority="high" alt="${fa?'تصویر نگین':'Portrait of Negin'}"></picture>
+    </div>
+    <a class="studio-contact" href="#contact">${fa?'بیا صحبت کنیم':'Let’s talk'}<span aria-hidden="true">${icon('arrow')}</span></a>
+    <a class="studio-explore" href="#mobile-projects">${fa?'برای دیدن پروژه‌ها پایین بروید':'Scroll to explore'} ↓</a>
     <div class="studio-widgets"><div class="studio-widget studio-date"><small data-day></small><strong data-date></strong><span data-month></span></div>
     <div class="studio-widget"><small data-local-city>${fa?'زمان شما':'Your time'}</small><strong dir="ltr" data-local-clock></strong><span data-overlap>${fa?'زمان محلی شما':'Your local time'}</span></div>
     <a class="studio-widget studio-avail" href="#contact"><small><i class="status-dot"></i>${fa?'آماده همکاری':'Available now'}</small><strong>${fa?'دورکار':'Remote'}</strong><span>${fa?'سراسر جهان · تمام‌وقت':'Worldwide · Full-time'}</span></a></div>
@@ -158,12 +163,7 @@ function stage({lang, intro, role, items, folder, meta}) {
     <div id="project-options" class="studio-menu" role="menu" aria-label="${fa?'گزینه‌های پروژه':'Project options'}" hidden><button role="menuitemcheckbox" data-stack aria-checked="false" hidden>${fa?'چیدمان پشته‌ای':'Use Stacks'}</button><button role="menuitem" data-view>${fa?'مشاهده پروژه':'View project'}</button><button role="menuitem" data-remove>${fa?'حذف از میز کار':'Remove from desktop'}</button></div>
     <span class="studio-coordinates" dir="ltr" aria-hidden="true" hidden></span>
     <script defer src="/studio-folders.js"></script><script defer src="/studio-hints.js"></script>
-    ${identity}${playbookCard(lang)}<a class="studio-cv" href="/${cv}" download>${icon('download')}${fa?'دانلود رزومه':'Download CV'}</a><img class="studio-portrait" src="/assets/desk/negin-illustrated.webp" alt="${fa?'تصویر نگین':'Portrait of Negin'}">
-    <div class="portrait-wrap">
-      <img src="/assets/desk/negin-illustrated.webp" alt="${fa?'تصویر نگین':'Portrait of Negin'}">
-    </div>
-    <a class="studio-contact" href="#contact">${fa?'بیا صحبت کنیم':'Let’s talk'}<span aria-hidden="true">${icon('arrow')}</span></a>
-    <a class="studio-explore" href="#mobile-projects">${fa?'برای دیدن پروژه‌ها پایین بروید':'Scroll to explore'} ↓</a></div>
+    ${playbookCard(lang)}</div>
     <script>
     function updateCalendar(){
       const parts = new Intl.DateTimeFormat(document.documentElement.lang,{weekday:'long',day:'numeric',month:'long',year:'numeric'}).formatToParts(new Date());
@@ -182,7 +182,9 @@ function studioPage(lang, initial = '', path = 'studio/') {
   const tools = `<div class="studio-tools"><b aria-current="true">${lang==='en'?'EN':'فا'}</b><a data-lang href="/${other}/${path}" hreflang="${other}">${other==='en'?'EN':'فا'}</a><button data-theme aria-label="${lang==='en'?'Change theme':'تغییر حالت نمایش'}">${icon('sun')}</button><a class="available" href="#contact"><i></i>${lang==='en'?'Available for work':'آماده همکاری'}</a></div>`;
   const windows = (language, win) => win('playbook', language === 'fa' ? 'ترکیب اصلی' : 'Playbook', renderPlaybook(language));
   const pageHead = path ? head : head.replace('<meta name="robots" content="noindex">', '');
-  return renderDesk(lang, initial, {head: pageHead, stage, windows, languagePath: path}).replace('<body>','<body>'+loader).replace('</main>','</main>'+tools);
+  const page = renderDesk(lang, initial, {head: pageHead, stage, windows, languagePath: path}).replace('<body>','<body>'+loader).replace('</main>','</main>'+tools);
+  // On a study page the desk is behind the window, so its portrait must not compete with the cover.
+  return initial ? page.replace(' fetchpriority="high" alt', ' fetchpriority="low" alt') : page;
 }
 
 for (const lang of ['en','fa']) {
