@@ -118,8 +118,8 @@
     const real = event => {
       if (!event.isTrusted) return;
       // Browsers send pointermove when content moves under a still mouse; only real movement counts.
-      // A small nudge of the mouse or trackpad shouldn't cut the demo short.
-      if (event.type === 'pointermove' && lastPointer && Math.hypot(event.clientX - lastPointer.x, event.clientY - lastPointer.y) < 40) return;
+      // Someone moving the mouse while they read shouldn't cut the demo short; a click, scroll or key does.
+      if (event.type === 'pointermove' && lastPointer && Math.hypot(event.clientX - lastPointer.x, event.clientY - lastPointer.y) < 240) return;
       stop();
     };
     const listeners = ['pointermove','pointerdown','wheel','keydown','touchstart'];
@@ -139,20 +139,20 @@
 
       const target = centre(more.querySelector('.studio-stack') || more);
       const start = {x:target.x - 160 * (fa ? -1 : 1), y:target.y + 210};
-      await play(cursor, [{transform:at(start.x, start.y), opacity:0}, {transform:at(start.x, start.y), opacity:1}], {duration:250}, signal);
-      await play(cursor, [{transform:at(start.x, start.y)}, {transform:at(target.x, target.y)}], {duration:800}, signal);
+      await play(cursor, [{transform:at(start.x, start.y), opacity:0}, {transform:at(start.x, start.y), opacity:1}], {duration:180}, signal);
+      await play(cursor, [{transform:at(start.x, start.y)}, {transform:at(target.x, target.y)}], {duration:520}, signal);
       cursor.classList.add('is-pressed');
-      await wait(140, signal);
+      await wait(100, signal);
       cursor.classList.remove('is-pressed');
       if (drawer.hidden) { more.click(); openedDrawer = true; }
-      await wait(420, signal);
+      await wait(280, signal);
 
       const file = files.querySelector('[data-item]');
       if (!file) return;
       const from = centre(file);
-      await play(cursor, [{transform:at(target.x, target.y)}, {transform:at(from.x, from.y)}], {duration:600}, signal);
+      await play(cursor, [{transform:at(target.x, target.y)}, {transform:at(from.x, from.y)}], {duration:400}, signal);
       cursor.classList.add('is-pressed');
-      await wait(160, signal);
+      await wait(110, signal);
 
       // A visual copy of the folder follows the cursor; the real layout is never touched.
       const ghost = document.createElement('div');
@@ -189,13 +189,13 @@
       const tipFrom = fa ? (x, y) => `translate(calc(${x - 22}px - 100%),${y + 58}px)` : tipAt;
 
       await Promise.all([
-        play(ghost, [{transform:'none'}, {transform:`translate(${dx}px,${dy}px) rotate(-5deg) scale(${grow * 1.06})`}], {duration:950}, signal),
-        play(cursor, [{transform:at(from.x, from.y)}, {transform:at(drop.x, drop.y)}], {duration:950}, signal),
-        play(tip, [{transform:tipFrom(from.x, from.y), opacity:0}, {transform:tipFrom(drop.x, drop.y), opacity:1}], {duration:950}, signal)
+        play(ghost, [{transform:'none'}, {transform:`translate(${dx}px,${dy}px) rotate(-5deg) scale(${grow * 1.06})`}], {duration:720}, signal),
+        play(cursor, [{transform:at(from.x, from.y)}, {transform:at(drop.x, drop.y)}], {duration:720}, signal),
+        play(tip, [{transform:tipFrom(from.x, from.y), opacity:0}, {transform:tipFrom(drop.x, drop.y), opacity:1}], {duration:720}, signal)
       ]);
       cursor.classList.remove('is-pressed');
       await play(ghost, [{transform:`translate(${dx}px,${dy}px) rotate(-5deg) scale(${grow * 1.06})`}, {transform:`translate(${dx}px,${dy}px) scale(${grow})`}], {duration:200}, signal);
-      await wait(1100, signal);
+      await wait(900, signal);
 
       // Tidy up: the copy flies back into the drawer.
       await Promise.all([
@@ -217,11 +217,10 @@
     }
   }
 
-  // Start once the mouse has rested for a moment, or after a few seconds on the desk at the latest.
+  // Start right after the court's entrance. A moving mouse can hold it back for a moment, not for long.
   const pending = () => forced || store.get(keys.demo) !== 'done';
   if (pending() && !discovered) {
-    let idle;
-    const loaded = performance.now();
+    let idle, shown = 0;
     const start = () => {
       if (demo || discovered || !pending()) return;
       if (!desktop.matches || calm() || document.hidden || !onDesk() || !drawer.hidden) { arm(); return; }
@@ -229,11 +228,19 @@
       runDemo();
     };
     const arm = () => {
-      const late = performance.now() - loaded > 6000;
+      const late = performance.now() - shown > 600;
       if (late && idle) return;
       clearTimeout(idle);
-      idle = setTimeout(() => { idle = null; start(); }, late ? 300 : 1200);
+      idle = setTimeout(() => { idle = null; start(); }, 150);
     };
-    setTimeout(() => { addEventListener('pointermove', arm, {passive:true}); arm(); }, 1500);
+    const begin = () => {
+      if (root.classList.contains('nr-loading') && !root.classList.contains('nr-leaving')) { setTimeout(begin, 80); return; }
+      setTimeout(() => {
+        shown = performance.now();
+        addEventListener('pointermove', arm, {passive:true});
+        arm();
+      }, 800);
+    };
+    begin();
   }
 })();

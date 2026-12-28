@@ -23,9 +23,42 @@
 .pb-note-shade{fill:#2a1505;opacity:.22}
 .pb-tape{fill:#fff;opacity:.62}
 .pb-ball path{fill:none;stroke:#5f260b;stroke-width:1.5}
-.pb-ball,.pb-ball-shade{offset-rotate:0deg;animation:pb-air 10s ease-in-out infinite}
+.pb-ball,.pb-ball-shade{offset-rotate:0deg;animation:pb-air 10s ease-in-out var(--tip-off,0s) infinite both}
 .pb-ball-shade{animation-name:pb-ground}
-@media(prefers-reduced-motion:reduce){.pb-ball,.pb-ball-shade{animation:none;offset-distance:0%}}
+.pb-ring,.pb-score{fill:none;stroke:#ff7a2a;stroke-width:2.5;opacity:0;transform-box:fill-box;transform-origin:center;animation:pb-ring 10s ease-out var(--tip-off,0s) infinite}
+.pb-score{stroke-width:4;animation-name:pb-score}
+@keyframes pb-ring{0%{opacity:.9;transform:none}6%,100%{opacity:0;transform:scale(2.8)}}
+@keyframes pb-score{0%,88%{opacity:0;transform:none}90%{opacity:1}98%,100%{opacity:0;transform:scale(2.4)}}
+
+/* The entrance: the lines draw themselves, the players step in one by one and the ball drops to player one.
+   playbook.js adds .pb-enter once the court is on screen, so phones see it when they scroll to it. */
+@media(prefers-reduced-motion:no-preference){
+  html:is(.intro-play,.nr-loading) .studio-playbook:not(.pb-enter){visibility:hidden}
+  .studio-playbook.pb-enter{--tip-off:1.9s}
+  .pb-enter :is(.pb-edge,.pb-lines){animation:pb-draw .9s cubic-bezier(.5,0,.2,1) backwards}
+  .pb-enter :is(.pb-side,.pb-planks,.pb-paint){animation:pb-show .5s .1s backwards}
+  .pb-enter :is(.pb-post,.pb-board-face,.pb-board-box,.pb-net,.pb-rim){animation:pb-lights .6s .45s linear backwards}
+  .pb-enter :is(.pb-pass,.pb-tip){animation:pb-lights .5s 1.2s linear backwards}
+  .pb-enter :is(.pb-player,.pb-pop){transform-box:fill-box;transform-origin:50% 100%;animation:pb-step .42s calc(.5s + var(--turn)*.12s) cubic-bezier(.2,.9,.3,1.4) backwards}
+  .pb-enter .pb-pop{animation-delay:calc(.62s + var(--turn)*.12s)}
+  .pb-enter .pb-ball-shade{animation:pb-ground 10s ease-in-out var(--tip-off) infinite both,pb-wait 1.1s backwards}
+  .pb-enter .pb-drop{animation:pb-drop .95s .95s backwards}
+}
+@keyframes pb-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes pb-wait{from,to{visibility:hidden}}
+@keyframes pb-show{from{opacity:0}}
+@keyframes pb-lights{0%{opacity:0}20%{opacity:.9}35%{opacity:.15}55%{opacity:1}70%{opacity:.4}}
+@keyframes pb-step{from{opacity:0;transform:translateY(-26px) scale(.7)}}
+@keyframes pb-drop{
+  0%{opacity:0;transform:translateY(-420px);animation-timing-function:cubic-bezier(.5,0,1,.6)}
+  8%{opacity:1}
+  46%{transform:translateY(22px);animation-timing-function:cubic-bezier(0,.5,.5,1)}
+  64%{transform:translateY(-70px);animation-timing-function:cubic-bezier(.5,0,1,.5)}
+  82%{transform:translateY(22px);animation-timing-function:cubic-bezier(0,.5,.5,1)}
+  100%{transform:none}
+}
+html[data-motion=paused] .pb-court *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.pb-court *{animation:none!important}}
 
 /* Dark mode: the lights go off and the court lines, passes and hoop glow. */
 [data-theme=dark] .pb-court{--ice:#8fc0ff;--fire:#ff8a3d}
@@ -61,8 +94,9 @@
 
 .studio-playbook{position:absolute;z-index:1;inset-inline-start:45%;bottom:104px;width:min(54%,calc((100svh - 386px) * 1.262));display:block;border-radius:24px;transition:translate .25s}
 .studio-playbook:is(:hover,:focus-visible){translate:0 -4px}
-.studio-playbook b{position:absolute;inset-inline-start:4%;top:9%;display:inline-flex;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:100px;background:var(--surface);font-size:14px;line-height:1.3}
-.studio-playbook i{font-style:normal}
+.is-shooting :is(.pb-ball,.pb-ball-shade){opacity:0!important;visibility:hidden}
+.pb-shot path{fill:none;stroke:#5f260b;stroke-width:1.5}
+[data-theme=dark] .pb-shot{filter:drop-shadow(0 0 7px #ff7a2a)}
 /* The portrait sits beside the name; the availability badge goes above the greeting. */
 .studio-face{border-radius:50%;object-fit:cover;background:linear-gradient(#dfe7f6,#b9c8e8);border:2px solid var(--surface);box-shadow:0 0 0 2px var(--accent)}
 [data-theme=dark] .studio-face{background:linear-gradient(#23376d,#111b38);border-color:#0b1228;box-shadow:0 0 0 2px #8fc0ff,0 0 16px #2f6df0}
@@ -88,8 +122,7 @@
   .studio-cv,.studio .intro .studio-role{display:none}
   .studio-playbook{position:relative;inset:auto;order:6;width:100%;max-width:620px;margin:20px auto 28px}
   .studio .intro .chips{margin-bottom:18px}
-  .studio-playbook b{top:0;inset-inline-start:0}
-}
+  }
 
 .playbook{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,4vw,52px);padding:clamp(22px,4vw,44px)}
 .playbook header,.playbook footer{grid-column:1/-1}

@@ -21,7 +21,7 @@ const head = `<meta name="robots" content="noindex">${loaderGate}<link rel="styl
 .studio-widget{width:clamp(106px,10vw,150px);aspect-ratio:1;display:grid;align-content:space-between;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--surface);box-shadow:inset 0 1px #ffffff16}
 .studio-widget small{font:600 11px/1.3 Lato,sans-serif;letter-spacing:.02em}
 .studio-widget strong{font:600 clamp(26px,3vw,46px)/1 Manrope,sans-serif;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
-.studio-widget span{font-size:12px;line-height:1.2}.studio-avail{color:inherit;text-decoration:none}.studio-avail small{display:flex;align-items:center;gap:6px}.studio-avail strong{font-size:clamp(21px,2.3vw,34px);letter-spacing:-.04em}html[lang=fa] .studio-avail strong{letter-spacing:0}.studio-avail:is(:hover,:focus-visible){border-color:var(--accent)}.studio-date{background:var(--accent);color:#fff;border-color:color-mix(in srgb,var(--accent) 78%,#fff)}
+.studio-widget span{font-size:12px;line-height:1.2}.studio-avail{color:inherit;text-decoration:none}.studio-avail small{display:flex;align-items:center;gap:6px}.studio-avail strong{font-size:clamp(21px,2.3vw,34px);letter-spacing:-.04em}html[lang=fa] .studio-avail strong{letter-spacing:0}.studio-avail:is(:hover,:focus-visible){border-color:var(--accent)}
 /* Coordinates are relative to the desktop canvas. */
 .studio-item{position:absolute;z-index:4;inset-inline-start:var(--start);top:var(--top);width:96px;display:grid;justify-items:center;gap:7px;padding:6px;text-align:center;line-height:1.2;font-family:inherit;font-size:14px;font-weight:700;color:var(--ink);touch-action:none;user-select:none;cursor:grab;border-radius:12px}
 .studio-item .folder-art{width:72px}
@@ -124,9 +124,6 @@ const head = `<meta name="robots" content="noindex">${loaderGate}<link rel="styl
   .studio .intro .chips{margin:0 0 16px;gap:8px}
   .studio-widgets{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:none;margin:0}
   .studio-widget{width:auto;min-height:100px;padding:14px 16px}
-  .studio-avail{grid-column:1/-1;min-height:0;grid-template-columns:1fr auto;column-gap:16px;align-items:center;padding-block:16px}
-  .studio-avail small{grid-area:1/1}.studio-avail span{grid-area:2/1}
-  .studio-avail strong{grid-area:1/2/3/3;font-size:30px}
   .mobile-board{margin-top:32px;padding-inline:4%;gap:12px}
   .mobile-board>aside{margin-block:12px}
   .mobile-projects header{margin-bottom:24px}
@@ -155,26 +152,15 @@ function stage({lang, intro, role, items, folder, meta}) {
     </div>
     <a class="studio-contact" href="#contact">${fa?'بیا صحبت کنیم':'Let’s talk'}<span aria-hidden="true">${icon('arrow')}</span></a>
     <a class="studio-explore" href="#mobile-projects">${fa?'برای دیدن پروژه‌ها پایین بروید':'Scroll to explore'} ↓</a>
-    <div class="studio-widgets"><div class="studio-widget studio-date"><small data-day></small><strong data-date></strong><span data-month></span></div>
-    <div class="studio-widget"><small data-local-city>${fa?'زمان شما':'Your time'}</small><strong dir="ltr" data-local-clock></strong><span data-overlap>${fa?'زمان محلی شما':'Your local time'}</span></div>
+    <div class="studio-widgets"><div class="studio-widget"><small data-local-city>${fa?'زمان شما':'Your time'}</small><strong dir="ltr" data-local-clock></strong><span data-overlap>${fa?'زمان محلی شما':'Your local time'}</span></div>
     <a class="studio-widget studio-avail" href="#contact"><small><i class="status-dot"></i>${fa?'آماده همکاری':'Available now'}</small><strong>${fa?'دورکار':'Remote'}</strong><span>${fa?'سراسر جهان · تمام‌وقت':'Worldwide · Full-time'}</span></a></div>
     ${projects}
     <button class="studio-item" data-item="more" aria-controls="studio-drawer" aria-expanded="false" style="--folder:#7494bf;--start:81%;--top:22%;--row:3"><span class="studio-stack" aria-hidden="true">${folder.repeat(3)}</span><b>${fa?'پروژه‌های بیشتر':'More projects'}</b></button>
     <section class="studio-drawer" id="studio-drawer" hidden><header><strong>${fa?'پروژه‌های بیشتر':'More projects'}</strong><button data-close-drawer aria-label="${fa?'بستن':'Close'}">${icon('close')}</button></header><div class="studio-files">${files}</div></section>
     <div id="project-options" class="studio-menu" role="menu" aria-label="${fa?'گزینه‌های پروژه':'Project options'}" hidden><button role="menuitemcheckbox" data-stack aria-checked="false" hidden>${fa?'چیدمان پشته‌ای':'Use Stacks'}</button><button role="menuitem" data-view>${fa?'مشاهده پروژه':'View project'}</button><button role="menuitem" data-remove>${fa?'حذف از میز کار':'Remove from desktop'}</button></div>
     <span class="studio-coordinates" dir="ltr" aria-hidden="true" hidden></span>
-    <script defer src="/studio-folders.js"></script><script defer src="/studio-hints.js"></script>
-    ${playbookCard(lang)}</div>
-    <script>
-    function updateCalendar(){
-      const parts = new Intl.DateTimeFormat(document.documentElement.lang,{weekday:'long',day:'numeric',month:'long',year:'numeric'}).formatToParts(new Date());
-      const part = name => parts.find(item => item.type === name).value;
-      document.querySelector('[data-day]').textContent=part('weekday');
-      document.querySelector('[data-date]').textContent=part('day');
-      document.querySelector('[data-month]').textContent=part('month')+' '+part('year');
-    }
-    updateCalendar();setInterval(updateCalendar,60000);
-    </script>`;
+    <script defer src="/studio-folders.js"></script><script defer src="/studio-hints.js"></script><script defer src="/playbook.js"></script>
+    ${playbookCard(lang)}</div>`;
 }
 
 // One studio page. `path` is where the two language versions live: 'studio/' for the preview, '' when the studio is the home page.

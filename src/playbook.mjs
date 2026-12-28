@@ -47,9 +47,9 @@ function court(lang, where) {
 
   const planks = Array.from({ length: 19 }, (_, i) => line([[(i + 1) * 15, 0], [(i + 1) * 15, l]])).join('');
   const floor = `<path class="pb-side" d="${shape([[0, l], [w, l], [w, l, -slab], [0, l, -slab]])}"/><path class="pb-side pb-side-dark" d="${shape([[w, 0], [w, l], [w, l, -slab], [w, 0, -slab]])}"/><path class="pb-side pb-side-dark" d="${shape([[0, 0], [0, l], [0, l, -slab], [0, 0, -slab]])}"/>
-    <path class="pb-edge" d="${shape(box(0, 0, w, l))}"/><path fill="url(#pb-wood-${where})" d="${shape(box(9, 9, w - 9, l - 9))}"/><path class="pb-planks" d="${planks}"/>
+    <path class="pb-edge" pathLength="1" d="${shape(box(0, 0, w, l))}"/><path fill="url(#pb-wood-${where})" d="${shape(box(9, 9, w - 9, l - 9))}"/><path class="pb-planks" d="${planks}"/>
     <path class="pb-paint" d="${shape(box(104, 9, 196, 142))}"/><path class="pb-paint" d="${shape(arc(150, l - 9, 46, 180, 360))}"/>
-    <path class="pb-lines" d="${shape(box(9, 9, w - 9, l - 9))}${line([[104, 9], [104, 142], [196, 142], [196, 9]])}${line(arc(150, 142, 46, 0, 180))}${line([[28, 9], [28, 86], ...arc(150, 86, 122, 180, 0), [272, 86], [272, 9]])}${line(arc(150, l - 9, 46, 180, 360))}"/>`;
+    <path class="pb-lines" pathLength="1" d="${shape(box(9, 9, w - 9, l - 9))}${line([[104, 9], [104, 142], [196, 142], [196, 9]])}${line(arc(150, 142, 46, 0, 180))}${line([[28, 9], [28, 86], ...arc(150, 86, 122, 180, 0), [272, 86], [272, 9]])}${line(arc(150, l - 9, 46, 180, 360))}"/>`;
 
   // Backboard, post and net stand behind every player.
   const net = Array.from({ length: 9 }, (_, i) => {
@@ -70,13 +70,13 @@ function court(lang, where) {
   const figures = players.map((player, i) => {
     const [x, y, scale] = at(player.x, player.y);
     const s = round(scale / 1.42 * 100) / 100, number = fa ? digits[i] : i + 1;
-    return { depth: y, svg: `<g class="pb-player pb-p${i + 1}"><ellipse class="pb-shade" cx="${x}" cy="${y}" rx="${round(27 * s)}" ry="${round(15 * s)}"/><g transform="translate(${x} ${y}) scale(${s})"><path class="pb-shirt" d="M-13-66C-9-57 9-57 13-66L21-63C20-52 23-47 29-44L27-4C12 1-12 1-27-4L-29-44C-23-47-20-52-21-63Z"/><path class="pb-trim" d="M-13-66C-9-57 9-57 13-66M21-63C20-52 23-47 29-44M-21-63C-20-52-23-47-29-44M-27-9C-12-4 12-4 27-9"/><text class="pb-number" y="-20">${number}</text></g></g>` };
+    return { depth: y, svg: `<g class="pb-player pb-p${i + 1}" style="--turn:${i}"><ellipse class="pb-shade" cx="${x}" cy="${y}" rx="${round(27 * s)}" ry="${round(15 * s)}"/><g transform="translate(${x} ${y}) scale(${s})"><path class="pb-shirt" d="M-13-66C-9-57 9-57 13-66L21-63C20-52 23-47 29-44L27-4C12 1-12 1-27-4L-29-44C-23-47-20-52-21-63Z"/><path class="pb-trim" d="M-13-66C-9-57 9-57 13-66M21-63C20-52 23-47 29-44M-21-63C-20-52-23-47-29-44M-27-9C-12-4 12-4 27-9"/><text class="pb-number" y="-20">${number}</text></g></g>` };
   }).sort((a, b) => a.depth - b.depth).map(figure => figure.svg).join('');
 
   const notes = players.map((player, i) => {
     const [x, y] = at(player.x, player.y), [dx, dy, lean] = player.note, name = player.name[fa];
     const width = round(name.length * (fa ? 8.2 : 8.6) + 26), flip = fa ? -1 : 1;
-    return `<g class="pb-note" transform="translate(${round(x + dx * flip)} ${round(y + dy)}) rotate(${lean * flip})"><rect class="pb-note-shade" x="${-width / 2 + 2}" y="-12" width="${width}" height="30" rx="3"/><rect x="${-width / 2}" y="-15" width="${width}" height="30" rx="3" fill="${player.tint}"/><rect class="pb-tape" x="-15" y="-20" width="30" height="9" rx="1"/><text y="6">${name}</text></g>`;
+    return `<g class="pb-pop" style="--turn:${i}"><g class="pb-note" transform="translate(${round(x + dx * flip)} ${round(y + dy)}) rotate(${lean * flip})"><rect class="pb-note-shade" x="${-width / 2 + 2}" y="-12" width="${width}" height="30" rx="3"/><rect x="${-width / 2}" y="-15" width="${width}" height="30" rx="3" fill="${player.tint}"/><rect class="pb-tape" x="-15" y="-20" width="30" height="9" rx="1"/><text y="6">${name}</text></g></g>`;
   }).join('');
 
   // The ball: one arc per pass, then a drop through the net. A shadow follows it on the floor.
@@ -104,19 +104,19 @@ function court(lang, where) {
     return { path, css: `@keyframes ${name}{0%{offset-distance:0%;opacity:1}${frames}91%{offset-distance:100%;opacity:1}95%,100%{offset-distance:100%;opacity:0}}` };
   };
   const air = route(legs, 'pb-air'), ground = route(legs.map(leg => leg.map(([x, y]) => [x, y, 0])), 'pb-ground');
-  const [bx, by] = at(rim.x, rim.y);
+  const [bx, by] = at(rim.x, rim.y), [rx, ry] = at(rim.x, rim.y, rim.z);
 
   // The ball has its own layer, so its motion never repaints the glowing court under it.
   return `<span class="pb-court" aria-hidden="true"><svg viewBox="0 0 770 610"><defs>
     <linearGradient id="pb-wood-${where}" x1="0" y1="0" x2=".3" y2="1"><stop class="pb-wood-far" offset="0"/><stop class="pb-wood-near" offset="1"/></linearGradient>
     <radialGradient id="pb-glow-${where}"><stop class="pb-glow-in" offset="0"/><stop class="pb-glow-out" offset="1"/></radialGradient></defs>
     <ellipse cx="385" cy="398" rx="375" ry="205" fill="url(#pb-glow-${where})"/>${floor}${passes}<ellipse class="pb-shade" cx="${bx}" cy="${by}" rx="18" ry="10"/>${hoop}${figures}${notes}</svg>
-    <svg class="pb-air" viewBox="0 0 770 610"><style>${air.css}${ground.css}</style><defs><radialGradient id="pb-ball-${where}" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffab6b"/><stop offset=".55" stop-color="#ec7430"/><stop offset="1" stop-color="#a94212"/></radialGradient></defs><ellipse class="pb-ball-shade" rx="10" ry="6" style="offset-path:path('${ground.path}')"/><g class="pb-ball" style="offset-path:path('${air.path}')"><circle r="12.5" fill="url(#pb-ball-${where})"/><path d="M-12.5 0H12.5M0-12.5V12.5M-8.8-8.8C-3.5-4-3.5 4-8.8 8.8M8.8-8.8C3.5-4 3.5 4 8.8 8.8"/></g></svg></span>`;
+    <svg class="pb-air" viewBox="0 0 770 610" data-rim="${rx} ${ry}"><style>${air.css}${ground.css}</style><defs><radialGradient id="pb-ball-${where}" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffab6b"/><stop offset=".55" stop-color="#ec7430"/><stop offset="1" stop-color="#a94212"/></radialGradient></defs><ellipse class="pb-ball-shade" rx="10" ry="6" style="offset-path:path('${ground.path}')"/><ellipse class="pb-score" cx="${rx}" cy="${ry}" rx="24" ry="15"/><g class="pb-ball" style="offset-path:path('${air.path}')"><circle class="pb-ring" r="13"/><g class="pb-drop"><circle r="12.5" fill="url(#pb-ball-${where})"/><path d="M-12.5 0H12.5M0-12.5V12.5M-8.8-8.8C-3.5-4-3.5 4-8.8 8.8M8.8-8.8C3.5-4 3.5 4 8.8 8.8"/></g></g></svg></span>`;
 }
 
 export function playbookCard(lang) {
   const t = (en, fa) => lang === 'fa' ? fa : en;
-  return `<a class="studio-playbook" href="#playbook">${court(lang, 'desk')}<b>${t('My starting five', 'پنج بازیکن اصلی من')} <i aria-hidden="true">${t('→', '←')}</i></b></a>`;
+  return `<a class="studio-playbook" href="#playbook" aria-label="${t('My starting five: see how I work', 'پنج بازیکن اصلی من: ببینید چطور کار می‌کنم')}">${court(lang, 'desk')}</a>`;
 }
 
 export function renderPlaybook(lang) {
