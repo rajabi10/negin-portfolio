@@ -235,3 +235,9 @@ html[data-theme=dark] :is(.pc-tags span.pc-nda, .pc-tab-nda, .nda, .mobile-proje
 /* scale, not transform, so hover movement on the same icon still works. */
 [dir=rtl] .icon-directional{scale:-1 1}
 .icon-inline{display:inline-block;width:1em;height:1em;vertical-align:-.14em}
+/* About, Experience and Contact on phones and tablets: the page runs behind the dock to the
+   bottom edge, so the home page never shows through, and the dock floats on top of it. */
+@media (max-width:1024px) {
+  .window-open:not(.page-open) .window { inset-block:0 }
+  .window-open:not(.page-open) .window-body { padding-bottom:calc(84px + env(safe-area-inset-bottom)) }
+}
