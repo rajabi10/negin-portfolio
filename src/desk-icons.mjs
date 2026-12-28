@@ -46,6 +46,9 @@ const icons = {
   linkedin: Linkedin01,
 };
 
+// These point sideways, so right-to-left pages mirror them (see .icon-directional in desk.css).
+const directional = new Set(['arrow', 'external']);
+
 export function icon(key, className = '') {
   const shapes = icons[key].map(([tag, props]) => {
     const attributes = Object.entries(props)
@@ -56,5 +59,6 @@ export function icon(key, className = '') {
       });
     return `<${tag} ${attributes.join(' ')}/>`;
   });
-  return `<svg aria-hidden="true" class="${className}" viewBox="0 0 24 24" fill="none">${shapes.join('')}</svg>`;
+  const classes = [className, directional.has(key) && 'icon-directional'].filter(Boolean).join(' ');
+  return `<svg aria-hidden="true" class="${classes}" viewBox="0 0 24 24" fill="none">${shapes.join('')}</svg>`;
 }

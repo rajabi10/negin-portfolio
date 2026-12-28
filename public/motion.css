@@ -47,7 +47,6 @@ html:not(.theme-vt)::view-transition-new(root) { animation-duration: .32s; }
   .pc-cta svg { transition: transform .22s cubic-bezier(.2,.8,.2,1); }
   .pc-cta:is(:hover, :focus-visible) { transform: translateY(-1px); box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 35%, transparent); }
   .pc-cta:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
-  [dir=rtl] .pc-cta:is(:hover, :focus-visible) svg { transform: translate(-2px, -2px); }
   .pc-cta:active { transform: translateY(0) scale(.97); box-shadow: none; }
   .pc-folder > .pc-sheet { transition: translate .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
   .pc-folder:hover > .pc-sheet { translate: 0 -3px; box-shadow: 0 14px 30px #0000001f; }
@@ -55,6 +54,7 @@ html:not(.theme-vt)::view-transition-new(root) { animation-duration: .32s; }
   .pc-filters button { transition: color .18s, box-shadow .25s; }
   .pc-next span { display: inline-block; transition: transform .22s cubic-bezier(.2,.8,.2,1); }
   .pc-next:is(:hover, :focus-visible) span { transform: translate(3px, -3px); }
+  [dir=rtl] .pc-next:is(:hover, :focus-visible) span { transform: translate(-3px, -3px); }
   .pc-toc button { transition: color .18s, background-color .18s; }
 }
 @keyframes desk-rise { from { opacity: 0; translate: 0 16px; } }

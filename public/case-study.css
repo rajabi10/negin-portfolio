@@ -26,7 +26,7 @@
 .story-character svg{max-width:none}.story-character p{font-size:10px!important}
 .story-controls{display:flex;gap:16px;align-items:center;justify-content:end;margin-top:12px;font-size:14px;color:var(--muted)}
 .story-controls button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--text);font-size:22px}
-.story-controls button:hover{border-color:var(--coral);color:var(--soft)}
+[dir=rtl] .story-controls button{scale:-1 1}.story-controls button:hover{border-color:var(--coral);color:var(--soft)}
 .story-scroll.is-scroll-linked{height:150vh}
 .story-scroll.is-scroll-linked .story-stage{position:sticky;top:8vh}
 .story-scroll.is-scroll-linked .story-rail{overflow:hidden}

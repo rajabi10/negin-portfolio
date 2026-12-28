@@ -93,7 +93,6 @@ const head = `<meta name="robots" content="noindex">${loaderGate}<link rel="styl
   .studio-contact{order:2;display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 18px;
     background:var(--ink);color:var(--paper);border-radius:17px;font-size:21px;font-weight:700}
   .studio-contact span{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--paper);color:var(--ink)}
-  [dir=rtl] .studio-contact svg{transform:scaleX(-1)}
   .studio-explore{display:block;order:3;text-align:center;margin:18px auto 26px;color:var(--muted);font-size:12px}
   .studio-widgets{order:5}
 }
