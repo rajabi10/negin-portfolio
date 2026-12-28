@@ -11,7 +11,7 @@
 .study-original p.framer-text{--framer-line-height:1.65!important}
 .study-original .framer-text strong,.study-original .framer-text span{color:inherit}
 .translated-to-en .study-original .framer-text{font-family:Lato,Arial,sans-serif!important;direction:ltr!important;text-transform:none!important}
-.translated-to-fa .study-original .framer-text{font-family:Vazirmatn,Tahoma,sans-serif!important;direction:rtl!important;text-transform:none!important}
+.translated-to-fa .study-original .framer-text{font-family:IRANSansX,Lato,Tahoma,sans-serif!important;direction:rtl!important;text-transform:none!important}
 .translated-to-en .study-original [style*="--framer-text-alignment:right"],.translated-to-en .study-original [style*="--framer-text-alignment: right"]{--framer-text-alignment:left!important}
 .translated-to-fa .study-original [style*="--framer-text-alignment:left"],.translated-to-fa .study-original [style*="--framer-text-alignment: left"]{--framer-text-alignment:right!important}
 .study-page .contact-section{margin-top:64px}

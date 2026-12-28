@@ -18,8 +18,8 @@
 .pb-shade,.pb-ball-shade{fill:#3b1e08;opacity:.26}
 .pb-shirt{fill:#24406f}.pb-p5 .pb-shirt{fill:#e8541c}
 .pb-trim{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
-.pb-number{fill:#fff;font:800 28px Manrope,Vazirmatn,sans-serif;text-anchor:middle}
-.pb-note text{fill:#1d2433;font:700 16px Lato,Vazirmatn,sans-serif;text-anchor:middle}
+.pb-number{fill:#fff;font:800 28px Manrope,IRANSansX,sans-serif;text-anchor:middle}
+.pb-note text{fill:#1d2433;font:700 16px Lato,IRANSansX,sans-serif;text-anchor:middle}
 .pb-note-shade{fill:#2a1505;opacity:.22}
 .pb-tape{fill:#fff;opacity:.62}
 .pb-ball path{fill:none;stroke:#5f260b;stroke-width:1.5}
@@ -126,13 +126,13 @@ html[data-motion=paused] .pb-court *{animation:none!important}
 
 .playbook{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,4vw,52px);padding:clamp(22px,4vw,44px)}
 .playbook header,.playbook footer{grid-column:1/-1}
-.playbook h2{margin:0;font:700 clamp(32px,4vw,50px)/1.1 Manrope,Vazirmatn,sans-serif;letter-spacing:-.045em}
+.playbook h2{margin:0;font:700 clamp(32px,4vw,50px)/1.1 Manrope,IRANSansX,sans-serif;letter-spacing:-.045em}
 html[lang=fa] .playbook h2{letter-spacing:0}
 .playbook header p{margin:10px 0 0;max-width:62ch;color:var(--muted);font-size:17px}
 .pb-board{grid-column:1/-1;max-width:680px;width:100%;margin-inline:auto}
 .pb-roster{grid-column:1/-1;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;margin:0;padding:0;align-self:start}
 .pb-roster li{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
-.pb-roster li>span{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font:700 15px Manrope,Vazirmatn,sans-serif}
+.pb-roster li>span{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font:700 15px Manrope,IRANSansX,sans-serif}
 .pb-roster li:last-child>span{background:#c4511d}
 .pb-roster h3{margin:0;font-size:17px;line-height:1.4}
 .pb-roster small{margin-inline-start:6px;font-size:13px;font-weight:400;color:var(--muted)}
