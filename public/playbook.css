@@ -1,0 +1,144 @@
+/* The playbook: a coach's board on the desk, and the full board in its window. */
+.pb-court{position:relative;display:block}
+.pb-court svg{display:block;width:100%;height:auto;overflow:visible;will-change:transform}
+.pb-court .pb-air{position:absolute;inset:0}
+.pb-wood-far{stop-color:#f3cd98}.pb-wood-near{stop-color:#dc9b56}
+.pb-glow-in{stop-color:#101a2c;stop-opacity:.32}.pb-glow-out{stop-color:#101a2c;stop-opacity:0}
+.pb-edge{fill:#24406f}.pb-side{fill:#1a2f55}.pb-side-dark{fill:#13233f}
+.pb-planks{fill:none;stroke:#a8672c;stroke-width:1;opacity:.28}
+.pb-paint{fill:#e0672c;opacity:.88}
+.pb-lines{fill:none;stroke:#fff;stroke-width:3;stroke-linejoin:round;opacity:.92}
+.pb-pass{fill:none;stroke:#1a2f55;stroke-width:3.4;stroke-dasharray:8 8;stroke-linecap:round}
+.pb-tip{fill:none;stroke:#1a2f55;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.pb-post{fill:none;stroke:#3c4a63;stroke-width:9;stroke-linejoin:round;stroke-linecap:round}
+.pb-board-face{fill:#f9fbff;stroke:#24406f;stroke-width:4;stroke-linejoin:round}
+.pb-board-box{fill:none;stroke:#e0672c;stroke-width:3}
+.pb-net{fill:none;stroke:#8592a8;stroke-width:1.8}
+.pb-rim{fill:none;stroke:#e8541c;stroke-width:5}
+.pb-shade,.pb-ball-shade{fill:#3b1e08;opacity:.26}
+.pb-shirt{fill:#24406f}.pb-p5 .pb-shirt{fill:#e8541c}
+.pb-trim{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
+.pb-number{fill:#fff;font:800 28px Manrope,Vazirmatn,sans-serif;text-anchor:middle}
+.pb-note text{fill:#1d2433;font:700 16px Lato,Vazirmatn,sans-serif;text-anchor:middle}
+.pb-note-shade{fill:#2a1505;opacity:.22}
+.pb-tape{fill:#fff;opacity:.62}
+.pb-ball path{fill:none;stroke:#5f260b;stroke-width:1.5}
+.pb-ball,.pb-ball-shade{offset-rotate:0deg;animation:pb-air 10s ease-in-out var(--tip-off,0s) infinite both}
+.pb-ball-shade{animation-name:pb-ground}
+.pb-ring,.pb-score{fill:none;stroke:#ff7a2a;stroke-width:2.5;opacity:0;transform-box:fill-box;transform-origin:center;animation:pb-ring 10s ease-out var(--tip-off,0s) infinite}
+.pb-score{stroke-width:4;animation-name:pb-score}
+@keyframes pb-ring{0%{opacity:.9;transform:none}6%,100%{opacity:0;transform:scale(2.8)}}
+@keyframes pb-score{0%,88%{opacity:0;transform:none}90%{opacity:1}98%,100%{opacity:0;transform:scale(2.4)}}
+
+/* The entrance: the lines draw themselves, the players step in one by one and the ball drops to player one.
+   playbook.js adds .pb-enter once the court is on screen, so phones see it when they scroll to it. */
+@media(prefers-reduced-motion:no-preference){
+  html:is(.intro-play,.nr-loading) .studio-playbook:not(.pb-enter){visibility:hidden}
+  .studio-playbook.pb-enter{--tip-off:1.9s}
+  .pb-enter :is(.pb-edge,.pb-lines){animation:pb-draw .9s cubic-bezier(.5,0,.2,1) backwards}
+  .pb-enter :is(.pb-side,.pb-planks,.pb-paint){animation:pb-show .5s .1s backwards}
+  .pb-enter :is(.pb-post,.pb-board-face,.pb-board-box,.pb-net,.pb-rim){animation:pb-lights .6s .45s linear backwards}
+  .pb-enter :is(.pb-pass,.pb-tip){animation:pb-lights .5s 1.2s linear backwards}
+  .pb-enter :is(.pb-player,.pb-pop){transform-box:fill-box;transform-origin:50% 100%;animation:pb-step .42s calc(.5s + var(--turn)*.12s) cubic-bezier(.2,.9,.3,1.4) backwards}
+  .pb-enter .pb-pop{animation-delay:calc(.62s + var(--turn)*.12s)}
+  .pb-enter .pb-ball-shade{animation:pb-ground 10s ease-in-out var(--tip-off) infinite both,pb-wait 1.1s backwards}
+  .pb-enter .pb-drop{animation:pb-drop .95s .95s backwards}
+}
+@keyframes pb-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes pb-wait{from,to{visibility:hidden}}
+@keyframes pb-show{from{opacity:0}}
+@keyframes pb-lights{0%{opacity:0}20%{opacity:.9}35%{opacity:.15}55%{opacity:1}70%{opacity:.4}}
+@keyframes pb-step{from{opacity:0;transform:translateY(-26px) scale(.7)}}
+@keyframes pb-drop{
+  0%{opacity:0;transform:translateY(-420px);animation-timing-function:cubic-bezier(.5,0,1,.6)}
+  8%{opacity:1}
+  46%{transform:translateY(22px);animation-timing-function:cubic-bezier(0,.5,.5,1)}
+  64%{transform:translateY(-70px);animation-timing-function:cubic-bezier(.5,0,1,.5)}
+  82%{transform:translateY(22px);animation-timing-function:cubic-bezier(0,.5,.5,1)}
+  100%{transform:none}
+}
+html[data-motion=paused] .pb-court *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.pb-court *{animation:none!important}}
+
+/* Dark mode: the lights go off and the court lines, passes and hoop glow. */
+[data-theme=dark] .pb-court{--ice:#8fc0ff;--fire:#ff8a3d}
+[data-theme=dark] .pb-wood-far{stop-color:#1a2950}
+[data-theme=dark] .pb-wood-near{stop-color:#0b1228}
+[data-theme=dark] .pb-glow-in{stop-color:#3f6fd6;stop-opacity:.34}
+[data-theme=dark] .pb-glow-out{stop-color:#3f6fd6}
+[data-theme=dark] .pb-edge{fill:#101a35;stroke:#4d86e8;stroke-width:2;filter:drop-shadow(0 0 7px #3b78ef)}
+[data-theme=dark] :is(.pb-side,.pb-side-dark){stroke:#3b6fd0;stroke-width:1.2;stroke-linejoin:round}
+[data-theme=dark] .pb-side{fill:#1b3166}
+[data-theme=dark] .pb-side-dark{fill:#122147}
+[data-theme=dark] .pb-planks{stroke:#7ea2e6;opacity:.13}
+[data-theme=dark] .pb-paint{fill:#ff6a1f;opacity:.2}
+[data-theme=dark] .pb-lines{stroke:var(--ice);stroke-width:2.4;opacity:1;filter:drop-shadow(0 0 3px #4b8dff) drop-shadow(0 0 9px #2f6df0)}
+[data-theme=dark] :is(.pb-pass,.pb-tip){stroke:var(--fire);filter:drop-shadow(0 0 3px #ff6a1f) drop-shadow(0 0 9px #ff5a0a)}
+[data-theme=dark] .pb-post{stroke:#2c3d66}
+[data-theme=dark] .pb-board-face{fill:#0f1a36;fill-opacity:.85;stroke:var(--ice);stroke-width:3;filter:drop-shadow(0 0 6px #2f6df0)}
+[data-theme=dark] :is(.pb-board-box,.pb-rim){stroke:var(--fire);filter:drop-shadow(0 0 4px #ff6a1f) drop-shadow(0 0 10px #ff5a0a)}
+[data-theme=dark] .pb-net{stroke:#c9dcff}
+[data-theme=dark] :is(.pb-shade,.pb-ball-shade){fill:#000;opacity:.42}
+[data-theme=dark] .pb-shirt{fill:#223b7a}
+[data-theme=dark] .pb-trim{stroke:var(--ice);filter:drop-shadow(0 0 4px #3b78ef)}
+[data-theme=dark] .pb-p5 .pb-shirt{fill:#e8541c}
+[data-theme=dark] .pb-p5 .pb-trim{stroke:#ffd0ab;filter:drop-shadow(0 0 7px #ff6a1f)}
+[data-theme=dark] .pb-ball{filter:drop-shadow(0 0 7px #ff7a2a)}
+
+/* Phones get one soft glow per line instead of two, which is far cheaper to paint. */
+@media(max-width:767px){
+  [data-theme=dark] .pb-lines{filter:drop-shadow(0 0 5px #3b78ef)}
+  [data-theme=dark] :is(.pb-pass,.pb-tip,.pb-board-box,.pb-rim){filter:drop-shadow(0 0 5px #ff6a1f)}
+  [data-theme=dark] :is(.pb-edge,.pb-board-face,.pb-trim,.pb-p5 .pb-trim,.pb-ball){filter:none}
+}
+
+.studio-playbook{position:absolute;z-index:1;inset-inline-start:45%;bottom:104px;width:min(54%,calc((100svh - 386px) * 1.262));display:block;border-radius:24px;transition:translate .25s}
+.studio-playbook:is(:hover,:focus-visible){translate:0 -4px}
+.is-shooting :is(.pb-ball,.pb-ball-shade){opacity:0!important;visibility:hidden}
+.pb-shot path{fill:none;stroke:#5f260b;stroke-width:1.5}
+[data-theme=dark] .pb-shot{filter:drop-shadow(0 0 7px #ff7a2a)}
+/* The portrait sits beside the name; the availability badge goes above the greeting. */
+.studio-face{border-radius:50%;object-fit:cover;background:linear-gradient(#dfe7f6,#b9c8e8);border:2px solid var(--surface);box-shadow:0 0 0 2px var(--accent)}
+[data-theme=dark] .studio-face{background:linear-gradient(#23376d,#111b38);border-color:#0b1228;box-shadow:0 0 0 2px #8fc0ff,0 0 16px #2f6df0}
+@media(min-width:768px){
+  .studio .hello{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:18px;row-gap:5px}
+  .studio-face{grid-row:1/3;width:clamp(76px,6.2vw,120px);height:auto;aspect-ratio:1}
+  .studio .hello .available{order:-1;grid-column:2;grid-row:1;justify-self:start;align-self:end}
+  .studio .hello>span{grid-column:2;grid-row:2;align-self:start}
+}
+@media(min-width:768px) and (max-width:1024px){.studio .hello{justify-content:center;text-align:start}}
+@media(max-width:767px){.studio-face{display:none}}
+.studio-item small{font-size:11.5px;font-weight:400;color:var(--muted)}
+.studio .intro .studio-role{font-size:15px;margin:-4px 0 14px;max-width:none;color:var(--muted)}
+.studio-role b{color:var(--ink)}
+.studio-cv{position:absolute;z-index:12;inset-inline-end:0;top:26px;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--line);border-radius:100px;background:var(--surface);font-size:14px;font-weight:700}
+.studio-cv svg{width:16px;height:16px}
+.studio-cv:is(:hover,:focus-visible){border-color:var(--accent)}
+@media(min-width:1600px){
+  .studio-playbook{inset-inline-start:47%;bottom:112px;width:min(48%,calc((100svh - 320px) * 1.262))}
+  .studio-cv{inset-inline-end:clamp(28px,2.4vw,56px)}
+}
+@media(max-width:1024px){
+  .studio-cv,.studio .intro .studio-role{display:none}
+  .studio-playbook{position:relative;inset:auto;order:6;width:100%;max-width:620px;margin:20px auto 28px}
+  .studio .intro .chips{margin-bottom:18px}
+  }
+
+.playbook{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,4vw,52px);padding:clamp(22px,4vw,44px)}
+.playbook header,.playbook footer{grid-column:1/-1}
+.playbook h2{margin:0;font:700 clamp(32px,4vw,50px)/1.1 Manrope,Vazirmatn,sans-serif;letter-spacing:-.045em}
+html[lang=fa] .playbook h2{letter-spacing:0}
+.playbook header p{margin:10px 0 0;max-width:62ch;color:var(--muted);font-size:17px}
+.pb-board{grid-column:1/-1;max-width:680px;width:100%;margin-inline:auto}
+.pb-roster{grid-column:1/-1;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;margin:0;padding:0;align-self:start}
+.pb-roster li{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.pb-roster li>span{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font:700 15px Manrope,Vazirmatn,sans-serif}
+.pb-roster li:last-child>span{background:#c4511d}
+.pb-roster h3{margin:0;font-size:17px;line-height:1.4}
+.pb-roster small{margin-inline-start:6px;font-size:13px;font-weight:400;color:var(--muted)}
+.pb-roster p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.playbook footer h3{margin:0 0 10px;font-size:15px}
+.playbook footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.playbook footer li{padding:5px 13px;border:1px solid var(--line);border-radius:100px;font-size:14px}
+@media(max-width:760px){.pb-roster{grid-template-columns:minmax(0,1fr)}.playbook{grid-template-columns:minmax(0,1fr);padding:22px 16px}}
+@media(max-width:767px){.studio-playbook{margin-bottom:0}}

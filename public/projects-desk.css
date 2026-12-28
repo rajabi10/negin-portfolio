@@ -312,3 +312,30 @@ html:not([data-theme=dark]) .pc-tags span {
 /* Small print under screenshots, and short full-width screens that need no crop. */
 .pc-data-note{margin:.25rem 0 1.5rem;font-size:.8125rem;color:var(--pc-mute,var(--muted))}
 @media(max-width:700px){.mh-short .mh-scroll{max-height:none;-webkit-mask-image:none;mask-image:none}}
+
+/* Interview quotes: set apart from the designer's own voice, with the speaker named. */
+.pc-quote{margin:1.1rem 0;padding-inline-start:1rem;border-inline-start:3px solid var(--pc-line);max-width:67ch}
+.pc-quote blockquote{margin:0;line-height:1.65;color:var(--pc-body)}
+.pc-quote figcaption{margin-block-start:.3rem;font-size:.875rem;color:var(--pc-mute,var(--muted))}
+.pc-study section h4{margin-block:28px 0}
+.pc-study section h4+p{margin-top:6px}
+
+.pc-evidence,.pc-story{list-style:none;padding:0;margin:20px 0 0}
+.pc-evidence>li{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px;padding:16px 0;border-top:1px solid var(--pc-line)}
+.pc-study .pc-evidence h4{margin:0}
+.pc-evidence .pc-quote{margin:0}
+.pc-story{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:story}
+.pc-story>li{counter-increment:story;font-size:.875rem;line-height:1.5}
+.pc-story img{display:block;width:100%;aspect-ratio:1;object-fit:contain;padding:12px 12px 0;background:#edf1f1;border-radius:12px;margin-bottom:8px}
+.pc-story span::before{content:counter(story) ". "}
+[dir=rtl] .pc-story span::before{content:counter(story,persian) ". "}
+/* A slimmer menu gives screens more room while they keep the same edge as the text. */
+@media(min-width:761px){.pc-article-layout:has(.pc-wide){grid-template-columns:136px minmax(0,1fr);gap:32px}}
+.pc-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:32px;align-items:start}
+.pc-side>div>p:first-child{margin-top:20px}
+@media(max-width:760px){.pc-side{grid-template-columns:1fr;gap:0}.pc-evidence>li{grid-template-columns:1fr;gap:10px}.pc-story{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pc-phones .mh-screen img{max-width:300px;margin-inline:auto}
+.pc-phones .mh-screen>a:has(img){background:#e9ebf8}
+
+/* A project title takes focus when its window opens, for screen readers. It is not a control, so no ring. */
+:is(h1,h2)[tabindex="-1"]:focus-visible{outline:none}
