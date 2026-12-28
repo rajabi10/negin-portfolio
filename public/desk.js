@@ -241,7 +241,8 @@
       else old.hidden = true;
     }
     document.body.classList.toggle('window-open', Boolean(pane));
-    document.body.classList.toggle('projects-open', underlying(next) === 'work');
+    // On phones and tablets these fill the screen and carry their own back link.
+    document.body.classList.toggle('page-open', ['work','playbook'].includes(underlying(next)));
     if (shade) shade.hidden = !pane;
     desk.inert = Boolean(pane);
     if (pane) {
