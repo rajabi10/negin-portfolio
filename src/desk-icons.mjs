@@ -18,6 +18,11 @@ import Menu01 from '@hugeicons/core-free-icons/Menu01Icon';
 import Cancel01 from '@hugeicons/core-free-icons/Cancel01Icon';
 import ArrowUpRight01 from '@hugeicons/core-free-icons/ArrowUpRight01Icon';
 import File01 from '@hugeicons/core-free-icons/File01Icon';
+import ArrowLeft02 from '@hugeicons/core-free-icons/ArrowLeft02Icon';
+import ArrowDown02 from '@hugeicons/core-free-icons/ArrowDown02Icon';
+import Search01 from '@hugeicons/core-free-icons/Search01Icon';
+import Idea01 from '@hugeicons/core-free-icons/Idea01Icon';
+import Target02 from '@hugeicons/core-free-icons/Target02Icon';
 import ArrowDown01 from '@hugeicons/core-free-icons/ArrowDown01Icon';
 import Linkedin01 from '@hugeicons/core-free-icons/Linkedin01Icon';
 
@@ -44,10 +49,15 @@ const icons = {
   file: File01,
   chevron: ArrowDown01,
   linkedin: Linkedin01,
+  back: ArrowLeft02,
+  down: ArrowDown02,
+  search: Search01,
+  idea: Idea01,
+  target: Target02,
 };
 
 // These point sideways, so right-to-left pages mirror them (see .icon-directional in desk.css).
-const directional = new Set(['arrow', 'external']);
+const directional = new Set(['arrow', 'external', 'back']);
 
 export function icon(key, className = '') {
   const shapes = icons[key].map(([tag, props]) => {
@@ -62,3 +72,7 @@ export function icon(key, className = '') {
   const classes = [className, directional.has(key) && 'icon-directional'].filter(Boolean).join(' ');
   return `<svg aria-hidden="true" class="${classes}" viewBox="0 0 24 24" fill="none">${shapes.join('')}</svg>`;
 }
+
+// Sits in a line of text at the size of the text. Use it instead of characters such as
+// U+2197, which phones draw as a coloured emoji.
+export const inlineIcon = key => icon(key, 'icon-inline');

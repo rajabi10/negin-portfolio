@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { renderDesk } from '../src/desk.mjs';
-import { icon } from '../src/desk-icons.mjs';
+import { icon, inlineIcon } from '../src/desk-icons.mjs';
 import { cv } from '../src/content.mjs';
 import { playbookCard, renderPlaybook } from '../src/playbook.mjs';
 
@@ -150,7 +150,7 @@ function stage({lang, intro, role, items, folder, meta}) {
       <picture><source media="(min-width:768px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="/assets/desk/negin-illustrated-600.webp" srcset="/assets/desk/negin-illustrated-600.webp 600w, /assets/desk/negin-illustrated-800.webp 800w" sizes="92vw" width="800" height="1200" fetchpriority="high" alt="${fa?'تصویر نگین':'Portrait of Negin'}"></picture>
     </div>
     <a class="studio-contact" href="#contact">${fa?'بیا صحبت کنیم':'Let’s talk'}<span aria-hidden="true">${icon('arrow')}</span></a>
-    <a class="studio-explore" href="#mobile-projects">${fa?'برای دیدن پروژه‌ها پایین بروید':'Scroll to explore'} ↓</a>
+    <a class="studio-explore" href="#mobile-projects">${fa?'برای دیدن پروژه‌ها پایین بروید':'Scroll to explore'} ${inlineIcon('down')}</a>
     <div class="studio-widgets"><div class="studio-widget"><small data-local-city>${fa?'زمان شما':'Your time'}</small><strong dir="ltr" data-local-clock></strong><span data-overlap>${fa?'زمان محلی شما':'Your local time'}</span></div>
     <a class="studio-widget studio-avail" href="#contact"><small><i class="status-dot"></i>${fa?'آماده همکاری':'Available now'}</small><strong>${fa?'دورکار':'Remote'}</strong><span>${fa?'سراسر جهان · تمام‌وقت':'Worldwide · Full-time'}</span></a></div>
     ${projects}

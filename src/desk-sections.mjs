@@ -1,4 +1,4 @@
-import { icon } from './desk-icons.mjs';
+import { icon, inlineIcon } from './desk-icons.mjs';
 import { copy, cv, email } from './content.mjs';
 import { profileUrls } from './seo.mjs';
 
@@ -27,9 +27,9 @@ export function renderSection(lang, key) {
       <h3>${word('Beyond the screen', 'بیرون از دنیای طراحی')}</h3><p>${t.personal}</p>
       <h3>${word('AI in my workflow', 'هوش مصنوعی در کار من')}</h3>
       <p>${word('At Ronexer, I use Claude to review UX flows and refine interface copy before handoff.', 'در رونکسر از کلود برای بررسی مسیرهای کاربر و بازنویسی متن‌های رابط کاربری پیش از تحویل طرح استفاده می‌کنم.')}</p>
-      <a class="ds-text-link" href="#work">${t.viewWork} <span aria-hidden="true">${fa ? '↖' : '↗'}</span></a></section>
+      <a class="ds-text-link" href="#work">${t.viewWork} <span aria-hidden="true">${inlineIcon('external')}</span></a></section>
       <aside><div class="ds-portrait">${portrait('negin-illustrated')}</div><dl class="ds-facts"><dt>${word('Available','نحوه همکاری')}</dt><dd>${word('Remote · Worldwide','دورکاری · سراسر جهان')}</dd><dt>${word('Working with','همکاری با')}</dt><dd>Flooring Surgeons · Ronexer</dd></dl>
-      ${skills()}<a class="ds-text-link" href="#contact">${t.footerHeading} <span aria-hidden="true">${fa ? '↖' : '↗'}</span></a></aside></div>`);
+      ${skills()}<a class="ds-text-link" href="#contact">${t.footerHeading} <span aria-hidden="true">${inlineIcon('external')}</span></a></aside></div>`);
   }
   if (key === 'experience') {
     const jobs = t.jobs.map((job,i) => {
@@ -38,7 +38,7 @@ export function renderSection(lang, key) {
         details: [word('Developed web interfaces with React and Bootstrap for study planning and exam preparation.', 'رابط‌های وب برنامه‌ریزی درسی و آمادگی آزمون را با React و Bootstrap توسعه دادم.'), ...job.details] };
     });
     return wrap(title(word('Résumé','رزومه'),t.experienceTitle) + `<div class="ds-intro"><p class="ds-lead">${t.bio}</p><a href="/${cv}" download="Negin-Rajabi-CV.pdf" class="ds-button">${t.resume} ${icon('download')}</a></div><div class="ds-jobs">
-      ${jobs.map((job,i) => `<details${i === 0 ? ' open' : ''}><summary><span><strong>${job.company}</strong><small>${job.role}</small></span><span class="ds-dates">${job.dates}</span><span class="ds-chevron" aria-hidden="true">⌄</span></summary><div class="ds-job-body"><p>${job.mode}</p><ul>${job.details.map(s => `<li>${s}</li>`).join('')}</ul></div></details>`).join('')}</div>
+      ${jobs.map((job,i) => `<details${i === 0 ? ' open' : ''}><summary><span><strong>${job.company}</strong><small>${job.role}</small></span><span class="ds-dates">${job.dates}</span><span class="ds-chevron" aria-hidden="true">${inlineIcon('chevron')}</span></summary><div class="ds-job-body"><p>${job.mode}</p><ul>${job.details.map(s => `<li>${s}</li>`).join('')}</ul></div></details>`).join('')}</div>
       <div class="ds-resume-details">${skills()}<section><h3>${t.educationTitle}</h3>${t.education.map(([degree,school,years]) => `<div class="ds-degree"><h4>${degree}</h4><p>${school}</p><small>${years}</small></div>`).join('')}
       <h3>${word('Languages','زبان‌ها')}</h3><p>${word('Persian · English','فارسی · انگلیسی')}</p></section></div>`);
   }
@@ -52,8 +52,8 @@ export function renderSection(lang, key) {
   ];
   return wrap(title('',t.footerHeading) + `
     <div class="ds-columns"><section><p class="ds-lead">${t.contactText}</p><ul class="ds-channels">${contacts.map((c,i) => `<li><div>
-      ${i ? `<a href="${c.url}" target="_blank" rel="noopener noreferrer"><small>${c.label[+fa]}</small><bdi dir="ltr">${c.value}</bdi> ${fa ? '↖' : '↗'}</a>`
-       : `<details class="ds-mail"><summary><small>${c.label[+fa]}</small><bdi dir="ltr">${c.value}</bdi> ⌄</summary><div>${mailOptions.map(([label,url]) => `<a href="${url}" ${url.startsWith('https:') ? 'target="_blank" rel="noopener noreferrer"' : ''}>${label} ${fa ? '↖' : '↗'}</a>`).join('')}</div></details>`}
+      ${i ? `<a href="${c.url}" target="_blank" rel="noopener noreferrer"><small>${c.label[+fa]}</small><bdi dir="ltr">${c.value}</bdi> ${inlineIcon('external')}</a>`
+       : `<details class="ds-mail"><summary><small>${c.label[+fa]}</small><bdi dir="ltr">${c.value}</bdi> ${inlineIcon('chevron')}</summary><div>${mailOptions.map(([label,url]) => `<a href="${url}" ${url.startsWith('https:') ? 'target="_blank" rel="noopener noreferrer"' : ''}>${label} ${inlineIcon('external')}</a>`).join('')}</div></details>`}
       </div><button type="button" data-contact-copy="${i ? c.url : email}" aria-label="${word('Copy','کپی')} ${c.label[+fa]}">${word('Copy','کپی')}</button></li>`).join('')}</ul>
       <span class="ds-feedback" role="status" data-copy-status></span></section>
       <aside class="ds-timecard"><div class="ds-avatar">${portrait('negin-contact')}</div><p>${word('Your local time','زمان محلی شما')}</p><strong data-local-clock>—</strong><small data-overlap></small></aside></div>
@@ -61,6 +61,6 @@ export function renderSection(lang, key) {
       <input type="hidden" name="lang" value="${lang}"><label class="ds-honey" aria-hidden="true">Website<input tabindex="-1" autocomplete="off" name="website"></label>
       ${fields.map(([name,label,type,auto,max]) => `<label>${label}<input type="${type}" name="${name}" maxlength="${max}" autocomplete="${auto}" ${name === 'phone' ? '' : 'required'}></label>`).join('')}
       <label class="ds-wide">${word('Message','پیام')}<textarea required name="message" rows="5" maxlength="4000"></textarea></label>
-      <div class="ds-form-end"><button class="ds-button" type="submit">${word('Send message','ارسال پیام')} ${fa ? '↖' : '↗'}</button><a class="ds-text-link" data-email-draft hidden href="mailto:${email}">${word('Open in my email app','باز کردن در برنامه ایمیل')}</a></div>
+      <div class="ds-form-end"><button class="ds-button" type="submit">${word('Send message','ارسال پیام')} ${inlineIcon('external')}</button><a class="ds-text-link" data-email-draft hidden href="mailto:${email}">${word('Open in my email app','باز کردن در برنامه ایمیل')}</a></div>
       <p role="status" aria-live="polite" class="ds-feedback ds-wide" data-form-status></p></form></section>`);
 }

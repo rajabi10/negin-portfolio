@@ -1,3 +1,4 @@
+import { inlineIcon } from './desk-icons.mjs';
 import { showcaseLayout } from './showcase-layout.mjs';
 
 export function fittersSections(lang) {
@@ -16,7 +17,7 @@ export function fittersSections(lang) {
     const base = '/assets/project-media/fitters-direct/system/' + file;
     return `<a class="fitters-component" href="${base}.webp" target="_blank" rel="noopener" aria-label="${t('Open full sheet','مشاهده تصویر کامل')} · ${title}">
       <div class="fitters-sample" data-sheet="${file}"><img src="${base}-detail.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="fitters-component-label"><strong>${title}</strong><small>${detail}</small><span aria-hidden="true">${t('↗','↖')}</span></div></a>`;
+      <div class="fitters-component-label"><strong>${title}</strong><small>${detail}</small><span aria-hidden="true">${inlineIcon('external')}</span></div></a>`;
   }).join('') + '</div>';
   const rows = [
     [t('Deposit','پیش‌پرداخت'), t('Quote accepted','پذیرش پیشنهاد'), t('Fixed amount set by the fitter','مبلغ ثابتی که نصاب تعیین می‌کند')],
