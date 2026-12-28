@@ -329,6 +329,6 @@ html:not([data-theme=dark]) .pc-tags span {
 .pc-story img{display:block;width:100%;aspect-ratio:1;object-fit:contain;padding:12px 12px 0;background:#edf1f1;border-radius:12px;margin-bottom:8px}
 .pc-story span::before{content:counter(story) ". "}
 [dir=rtl] .pc-story span::before{content:counter(story,persian) ". "}
-/* Wide figures reach across the contents column and pass over the sticky menu. */
-@media(min-width:761px){.pc-wide{position:relative;z-index:1;background:var(--pc-paper);margin-inline-start:calc(-31% - clamp(18px,4vw,56px))}}
+/* A slimmer menu gives screens more room while they keep the same edge as the text. */
+@media(min-width:761px){.pc-article-layout:has(.pc-wide){grid-template-columns:136px minmax(0,1fr);gap:32px}}
 @media(max-width:760px){.pc-evidence>li{grid-template-columns:1fr;gap:10px}.pc-story{grid-template-columns:repeat(2,minmax(0,1fr))}}
