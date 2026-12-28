@@ -17,6 +17,7 @@
   const socialButtons = [...document.querySelectorAll('[data-social], [data-mobile-social]')];
   const dockLinks = [...dock.querySelectorAll('a[data-nav]')];
   const keyboardOrder = ['desk', 'work', 'about', 'experience', 'contact'];
+  const navLinks = [...dockLinks, ...document.querySelectorAll('#tabs a')];
   const dockOrder = dockLinks.map(link => link.hash.slice(1));
   const positions = new Map();
   const draggables = [...stage.querySelectorAll('[data-folder], [data-note], [data-draggable-project]')];
@@ -264,7 +265,7 @@
       source.focus({preventScroll: true});
       returnFocus = null;
     }
-    for (const link of dockLinks) {
+    for (const link of navLinks) {
       const active = link.hash === '#' + underlying(route);
       link.toggleAttribute('data-active', active);
       if (active) link.setAttribute('aria-current', 'page');

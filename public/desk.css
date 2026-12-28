@@ -193,7 +193,7 @@ html[data-theme=dark] .chips span::before { background: currentColor; opacity: .
 .titlebar .path-nav a{font:inherit}
 
 @media (max-width:1024px) {
-  .page-open :is(#dock,.studio-tools,.desk-header) { display:none }
+  .page-open :is(.studio-tools,.desk-header) { display:none }
   .page-open .window { inset:0; width:100%; border:0; border-radius:0 }
   .page-open .window .titlebar { justify-content:flex-start; padding:0 16px; flex-shrink:0 }
   .page-open .titlebar .path-nav { display:none }
@@ -235,9 +235,39 @@ html[data-theme=dark] :is(.pc-tags span.pc-nda, .pc-tab-nda, .nda, .mobile-proje
 /* scale, not transform, so hover movement on the same icon still works. */
 [dir=rtl] .icon-directional{scale:-1 1}
 .icon-inline{display:inline-block;width:1em;height:1em;vertical-align:-.14em}
-/* About, Experience and Contact on phones and tablets: the page runs behind the dock to the
-   bottom edge, so the home page never shows through, and the dock floats on top of it. */
+/* Every page on phones and tablets runs behind the navigation to the bottom edge, so the home
+   page never shows through, and its last lines scroll clear of the bar. */
 @media (max-width:1024px) {
-  .window-open:not(.page-open) .window { inset-block:0 }
-  .window-open:not(.page-open) .window-body { padding-bottom:calc(84px + env(safe-area-inset-bottom)) }
+  .window-open .window { inset-block:0 }
+  .window-open .window-body { padding-bottom:calc(88px + env(safe-area-inset-bottom)) }
+  #dock { display:flex }
+  #dock>a,#dock>button,#dock .theme-pair { height:48px }
+  #dock .dock-key { width:48px }
+}
+
+/* Phone tab bar: five equal targets, edge to edge, at least 60px tall. */
+#tabs { display:none }
+@media (max-width:767px) {
+  #dock { display:none }
+  #tabs {
+    position:fixed; inset:auto 0 0; z-index:11; display:grid; grid-template-columns:repeat(5,minmax(0,1fr));
+    padding:0 4px env(safe-area-inset-bottom); border-top:1px solid var(--line);
+    background:var(--dock); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
+  }
+  #tabs a {
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:60px;
+    color:var(--muted); font-size:11.5px; font-weight:600; line-height:1.3; white-space:nowrap;
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  }
+  #tabs i { display:grid; place-items:center; width:52px; height:28px; border-radius:14px; transition:background-color .18s }
+  #tabs svg { width:22px; height:22px }
+  #tabs [data-active] { color:var(--ink) }
+  #tabs [data-active] i { background:var(--accent); color:#fff }
+  #tabs a:active i { background:var(--soft) }
+  #tabs [data-active]:active i { background:var(--accent) }
+  #tabs a:focus-visible { outline:2px solid var(--ink); outline-offset:-4px; border-radius:12px }
+}
+/* Sheets open above the tab bar, never on it. The script sets the links menu inline. */
+@media (max-width:767px) {
+  #peek,#social-menu { bottom:calc(72px + env(safe-area-inset-bottom)) !important }
 }
