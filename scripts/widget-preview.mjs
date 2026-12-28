@@ -54,7 +54,7 @@ const head = `<meta name="robots" content="noindex">${loaderGate}<link rel="styl
 @media(max-width:1024px){.studio-item,.studio-drawer{display:none}}
 .studio-tools{position:fixed;inset-block-start:14px;inset-inline-end:3vw;z-index:14;display:none;align-items:center;gap:6px;border:1px solid var(--line);background:var(--dock);border-radius:20px;padding:3px 7px}.studio-tools a,.studio-tools button{padding:5px;display:inline-flex;align-items:center;gap:5px;min-height:32px}.studio-tools b{font-size:12px}.studio-tools [aria-current=true]{color:var(--ink)}.studio-tools a{font-size:12px;color:var(--muted)}.studio-tools svg{width:16px;height:16px}
 .mobile-top{display:none}
-@media(max-width:767px){.studio-tools{display:flex}#dock .theme-pair,#dock [data-lang],#dock .divider{display:none}}
+@media(max-width:767px){.studio-tools{display:flex}}
 @media(max-width:1024px){
 .studio-files{display:none}
 #stage.studio{min-height:0;height:auto;display:flex;flex-direction:column;width:100%;padding:22px 6% 0}
@@ -64,7 +64,7 @@ const head = `<meta name="robots" content="noindex">${loaderGate}<link rel="styl
 .studio-widget{width:50%;aspect-ratio:auto;min-height:86px;padding:11px 14px;gap:4px}.studio-widget strong{font-size:26px}
 .studio-projects{display:none}.studio+.scroll-cue{display:none}
 .mobile-board{margin-bottom:100px}.studio-tools{inset-block-start:7px}.window,.window.fullscreen{inset-block:0 65px}
-#dock{display:flex;bottom:max(6px,env(safe-area-inset-bottom));gap:3px;padding:4px;max-width:98vw;border-radius:16px}#dock>a,#dock>button{height:39px;padding:0 7px;font-size:12px}#dock .dock-key{width:33px}#dock .dock-talk{padding-inline:8px}#dock .dock-talk svg{display:none}
+#dock{bottom:max(6px,env(safe-area-inset-bottom));gap:4px;padding:5px;max-width:98vw;border-radius:18px}#dock>a,#dock>button{padding:0 10px;font-size:13px}#dock .dock-talk svg{display:none}
 .window-open .titlebar samp{max-width:33%}
 }
 .portrait-wrap,.studio-contact,.studio-explore{display:none}
@@ -101,7 +101,6 @@ const head = `<meta name="robots" content="noindex">${loaderGate}<link rel="styl
   html:not([data-motion=paused]) .portrait-wrap:active img{animation-play-state:paused;rotate:3deg}
   @keyframes portrait-sway{from{transform:rotate(-2deg) translateY(1px)}to{transform:rotate(2deg) translateY(-2px)}}
 }
-@media(max-width:390px){#dock .dock-long svg{display:none}}
 /* Large desktops: use the whole screen like a real desktop. Folders line up along
    the edge, and the intro and portrait grow and sit centred in the remaining space. */
 @media(min-width:1600px){

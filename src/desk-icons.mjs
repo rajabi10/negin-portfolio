@@ -23,6 +23,7 @@ import ArrowDown02 from '@hugeicons/core-free-icons/ArrowDown02Icon';
 import Search01 from '@hugeicons/core-free-icons/Search01Icon';
 import Idea01 from '@hugeicons/core-free-icons/Idea01Icon';
 import Target02 from '@hugeicons/core-free-icons/Target02Icon';
+import Mail01 from '@hugeicons/core-free-icons/Mail01Icon';
 import ArrowDown01 from '@hugeicons/core-free-icons/ArrowDown01Icon';
 import Linkedin01 from '@hugeicons/core-free-icons/Linkedin01Icon';
 
@@ -49,6 +50,7 @@ const icons = {
   file: File01,
   chevron: ArrowDown01,
   linkedin: Linkedin01,
+  mail: Mail01,
   back: ArrowLeft02,
   down: ArrowDown02,
   search: Search01,
