@@ -52,8 +52,8 @@ export function renderSection(lang, key) {
   ];
   return wrap(title('',t.footerHeading) + `
     <div class="ds-columns"><section><p class="ds-lead">${t.contactText}</p><ul class="ds-channels">${contacts.map((c,i) => `<li><div>
-      ${i ? `<a href="${c.url}" target="_blank" rel="noopener noreferrer"><small>${c.label[+fa]}</small><bdi dir="ltr">${c.value}</bdi> ${inlineIcon('external')}</a>`
-       : `<details class="ds-mail"><summary><small>${c.label[+fa]}</small><bdi dir="ltr">${c.value}</bdi> ${inlineIcon('chevron')}</summary><div>${mailOptions.map(([label,url]) => `<a href="${url}" ${url.startsWith('https:') ? 'target="_blank" rel="noopener noreferrer"' : ''}>${label} ${inlineIcon('external')}</a>`).join('')}</div></details>`}
+      ${i ? `<a href="${c.url}" target="_blank" rel="noopener noreferrer"><small>${c.label[+fa]}</small><bdi dir="ltr">${c.value}</bdi></a>`
+       : `<details class="ds-mail"><summary><small>${c.label[+fa]}</small><bdi dir="ltr">${c.value}</bdi> ${inlineIcon('chevron')}</summary><div>${mailOptions.map(([label,url]) => `<a href="${url}" ${url.startsWith('https:') ? 'target="_blank" rel="noopener noreferrer"' : ''}>${label}</a>`).join('')}</div></details>`}
       </div><button type="button" data-contact-copy="${i ? c.url : email}" aria-label="${word('Copy','کپی')} ${c.label[+fa]}">${word('Copy','کپی')}</button></li>`).join('')}</ul>
       <span class="ds-feedback" role="status" data-copy-status></span></section>
       <aside class="ds-timecard"><div class="ds-avatar">${portrait('negin-contact')}</div><p>${word('Your local time','زمان محلی شما')}</p><strong data-local-clock>—</strong><small data-overlap></small></aside></div>
@@ -61,6 +61,6 @@ export function renderSection(lang, key) {
       <input type="hidden" name="lang" value="${lang}"><label class="ds-honey" aria-hidden="true">Website<input tabindex="-1" autocomplete="off" name="website"></label>
       ${fields.map(([name,label,type,auto,max]) => `<label>${label}<input type="${type}" name="${name}" maxlength="${max}" autocomplete="${auto}" ${name === 'phone' ? '' : 'required'}></label>`).join('')}
       <label class="ds-wide">${word('Message','پیام')}<textarea required name="message" rows="5" maxlength="4000"></textarea></label>
-      <div class="ds-form-end"><button class="ds-button" type="submit">${word('Send message','ارسال پیام')} ${inlineIcon('external')}</button><a class="ds-text-link" data-email-draft hidden href="mailto:${email}">${word('Open in my email app','باز کردن در برنامه ایمیل')}</a></div>
+      <div class="ds-form-end"><button class="ds-button" type="submit">${word('Send message','ارسال پیام')}</button><a class="ds-text-link" data-email-draft hidden href="mailto:${email}">${word('Open in my email app','باز کردن در برنامه ایمیل')}</a></div>
       <p role="status" aria-live="polite" class="ds-feedback ds-wide" data-form-status></p></form></section>`);
 }
