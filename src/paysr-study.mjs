@@ -33,9 +33,17 @@ export function paysrSections(lang) {
         'داشبورد ادمین خلاصه تراکنش‌ها، روند نرخ تأیید، سلامت ارائه‌دهنده‌ها و ارائه‌دهنده‌های در معرض خطر، دسترس‌پذیری و رخدادهای PSP، ترکیب روش‌های پرداخت و کارت، کشورهای برتر و عملکرد 3DS را پوشش می‌دهد و برای ارائه‌دهنده، مسیریابی، پذیرنده‌ها و عملیات ادمین زبانه‌های جدا دارد.'),
       image('admin-dashboard', 'Admin dashboard · Transaction summary, approval trend, provider health, uptime and payment mix', 'داشبورد ادمین · خلاصه تراکنش‌ها، روند تأیید، سلامت ارائه‌دهنده‌ها، دسترس‌پذیری و ترکیب پرداخت') + placeholder),
     section('reconciliation', t('Turning reconciliation into something you can act on', 'مغایرت‌گیری که بشود بر اساسش اقدام کرد'),
-      t('Reconciliation shows matched, mismatched and unreconciled transactions with amounts, open exceptions and time to reconcile, filtered by PSP, currency, merchant and payment method. Trend charts and a breakdown of mismatches by type (amount, fee, FX, missing or duplicate transaction) point the team to the cause, not only the count.',
-        'صفحه مغایرت‌گیری تراکنش‌های منطبق، مغایر و تطبیق‌نشده را با مبلغ، استثناهای باز و زمان تطبیق نشان می‌دهد و بر اساس PSP، ارز، پذیرنده و روش پرداخت فیلتر می‌شود. نمودارهای روند و تفکیک مغایرت‌ها بر اساس نوع (مبلغ، کارمزد، نرخ ارز، تراکنش گم‌شده یا تکراری) تیم را به علت می‌رسانند، نه فقط به تعداد.'),
-      image('reconciliation', 'Reconciliation overview · Matched, mismatched and unreconciled totals with trends and mismatches by type', 'نمای کلی مغایرت‌گیری · مجموع منطبق، مغایر و تطبیق‌نشده با روندها و مغایرت‌ها بر اساس نوع') + placeholder),
+      t('A finance team opens this report with one question: did the money we expected arrive?',
+        'تیم مالی این گزارش را با یک سؤال باز می‌کند: آیا مبلغی که انتظارش را داشتیم رسیده است؟'),
+      paragraph('<strong>The answer comes first.</strong> Five figures sit at the top: match rate, mismatches, unreconciled amount, time to reconcile and open exceptions. Each has one plain sentence under it, so nobody has to guess what a number means.',
+        '<strong>اول، جواب.</strong> پنج عدد بالای صفحه می‌آید: درصد تطبیق، تعداد مغایرت‌ها، مبلغ تطبیق‌نشده، زمان تطبیق و استثناهای باز. زیر هر عدد یک جمله ساده هست تا کسی مجبور نباشد معنی آن را حدس بزند.') +
+      image('reconciliation-figures', 'Reconciliation report · Five figures, each explained in one sentence', 'گزارش مغایرت‌گیری · پنج عدد، هر کدام با یک جمله توضیح', true) +
+      paragraph('<strong>Then the cause.</strong> Mismatches are split by type, such as amount, fees or a transaction missing on one side, so the team knows where to look.',
+        '<strong>بعد، علت.</strong> مغایرت‌ها بر اساس نوع جدا می‌شوند، مثل مبلغ، کارمزد یا تراکنشی که در یکی از دو طرف نیست، تا تیم بداند کجا را بررسی کند.') +
+      paragraph('<strong>Then the urgency.</strong> Open exceptions are grouped by age, so the oldest ones are not lost in a total.',
+        '<strong>و بعد، فوریت.</strong> استثناهای باز بر اساس مدت باز ماندن گروه‌بندی می‌شوند تا قدیمی‌ترین‌ها در عدد کل گم نشوند.') +
+      image('reconciliation-causes', 'Reconciliation report · Mismatches by type and open exceptions by age', 'گزارش مغایرت‌گیری · مغایرت‌ها بر اساس نوع و استثناهای باز بر اساس مدت', true) +
+      image('reconciliation-report', 'Reconciliation report · The full page with figures, trends and breakdowns', 'گزارش مغایرت‌گیری · صفحه کامل با عددها، روندها و تفکیک‌ها') + placeholder),
     section('system', t('Design system and handoff', 'دیزاین سیستم و تحویل به توسعه'),
       t('Both panels share one component library: tables with search, filters and export, metric cards, charts and tooltips, status badges, dialogs and side navigation. Every flow was specified with empty, loading, error and permission states, and I reviewed builds with engineering before release.',
         'هر دو پنل از یک کتابخانه مؤلفه مشترک استفاده می‌کنند: جدول با جست‌وجو، فیلتر و خروجی، کارت شاخص، نمودار و راهنمای ابزار، نشان وضعیت، دیالوگ و ناوبری کناری. هر مسیر با حالت‌های خالی، بارگذاری، خطا و سطح دسترسی مشخص شد و پیش از انتشار، نسخه‌های ساخته‌شده را با تیم مهندسی مرور کردم.')),
